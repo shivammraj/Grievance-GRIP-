@@ -1,0 +1,5 @@
+id,pattern_id,district,area_name,category,action,intervention_date,expected_effect
+INT-HIST-01,P1_BHOPAL_GARBAGE_ROUTE,Bhopal,Ward 12 Arera Colony,Garbage,Assigned backup compactor van on Mon/Thu Ward 12 beat,2026-10-16,strong_drop
+INT-HIST-02,P2_INDORE_WATER_LEAK,Indore,Ward 7 Vijay Nagar,Water,Replaced 150m corroded distribution joint in Vijay Nagar,2026-10-21,strong_drop
+INT-HIST-03,P3_JABALPUR_STREETLIGHT_REPAIR,Jabalpur,Ward 5 Napier Town,Streetlight,Issued warning to streetlamp maintenance contractor,2026-10-26,weak_drop
+INT-HIST-04,P4_GWALIOR_DRAINAGE_RAIN,Gwalior,Ward 3 Lashkar,Drainage,Surface sweeping without desilting main storm chamber,2026-10-31,no_change

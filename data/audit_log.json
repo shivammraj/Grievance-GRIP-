@@ -1,0 +1,799 @@
+[
+  {
+    "id": 29,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796072973157",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "gta 7",
+      "related_clusters": []
+    },
+    "created_at": "2026-11-30T21:09:51.082Z"
+  },
+  {
+    "id": 28,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796072973157",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "Why are garbage complaints increasing in Ward 12?",
+      "related_clusters": [
+        "CL-003",
+        "CL-006",
+        "CL-009",
+        "CL-020",
+        "CL-025",
+        "CL-027",
+        "CL-028",
+        "CL-037"
+      ]
+    },
+    "created_at": "2026-11-30T21:09:33.163Z"
+  },
+  {
+    "id": 27,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796072960359",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "Why are garbage complaints increasing in Ward 12?",
+      "related_clusters": [
+        "CL-003",
+        "CL-006",
+        "CL-009",
+        "CL-020",
+        "CL-025",
+        "CL-027",
+        "CL-028",
+        "CL-037"
+      ]
+    },
+    "created_at": "2026-11-30T21:09:20.363Z"
+  },
+  {
+    "id": 26,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796072768695",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "gta 6",
+      "related_clusters": []
+    },
+    "created_at": "2026-11-30T21:06:25.903Z"
+  },
+  {
+    "id": 25,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796072768695",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "hii",
+      "related_clusters": []
+    },
+    "created_at": "2026-11-30T21:06:08.699Z"
+  },
+  {
+    "id": 24,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_intervention_status",
+    "entity": "interventions",
+    "entity_id": "INT-HIST-03",
+    "before": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "In Progress",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": "2026-11-30T20:54:51.928Z",
+      "outcome": null
+    },
+    "after": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "Closed",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": "2026-11-30T20:54:51.928Z",
+      "outcome": "Effective (11 -> 0 complaints in 28d)"
+    },
+    "created_at": "2026-11-30T20:55:04.725Z"
+  },
+  {
+    "id": 23,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_intervention_status",
+    "entity": "interventions",
+    "entity_id": "INT-HIST-03",
+    "before": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "Monitoring",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": "2026-11-30T20:54:51.928Z",
+      "outcome": null
+    },
+    "after": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "In Progress",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": "2026-11-30T20:54:51.928Z",
+      "outcome": null
+    },
+    "created_at": "2026-11-30T20:54:59.996Z"
+  },
+  {
+    "id": 22,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_intervention_status",
+    "entity": "interventions",
+    "entity_id": "INT-HIST-03",
+    "before": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "In Progress",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": null,
+      "outcome": null
+    },
+    "after": {
+      "id": "INT-HIST-03",
+      "cluster_id": "CL-001",
+      "hypothesis_id": null,
+      "action": "Issued warning to streetlamp maintenance contractor",
+      "owner_unit": "Field Operations Unit - Jabalpur",
+      "priority": "high",
+      "due_date": "2026-10-26",
+      "status": "Monitoring",
+      "created_at": "2026-10-26T09:00:00",
+      "monitoring_start": "2026-11-30T20:54:51.928Z",
+      "outcome": null
+    },
+    "created_at": "2026-11-30T20:54:51.930Z"
+  },
+  {
+    "id": 21,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "add_work_log",
+    "entity": "work_log",
+    "entity_id": "2",
+    "before": null,
+    "after": {
+      "id": 2,
+      "intervention_id": "INT-HIST-03",
+      "note": "Field evidence attached: IMG_3842.HEIC",
+      "created_at": "2026-11-30T20:54:47.454Z"
+    },
+    "created_at": "2026-11-30T20:54:47.457Z"
+  },
+  {
+    "id": 20,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "add_work_log",
+    "entity": "work_log",
+    "entity_id": "1",
+    "before": null,
+    "after": {
+      "id": 1,
+      "intervention_id": "INT-HIST-03",
+      "note": "done",
+      "created_at": "2026-11-30T20:54:25.555Z"
+    },
+    "created_at": "2026-11-30T20:54:25.558Z"
+  },
+  {
+    "id": 19,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "hypothesis_decision",
+    "entity": "hypotheses",
+    "entity_id": "HYP-0006",
+    "before": {
+      "id": "HYP-0006",
+      "cluster_id": "CL-003",
+      "label": "Superficial closure or non-durable field repair",
+      "evidence_tags": [
+        "fail_after_fix",
+        "generic_closure"
+      ],
+      "supporting_count": 77,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442",
+        "CMP-02438",
+        "CMP-02437",
+        "CMP-02436",
+        "CMP-02461"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+      "verify_checklist": [
+        "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+        "verify: require photo/field-test closure remark instead of generic 'disposed'"
+      ],
+      "officer_decision": "pending",
+      "officer_note": null,
+      "decided_at": null
+    },
+    "after": {
+      "id": "HYP-0006",
+      "cluster_id": "CL-003",
+      "label": "Superficial closure or non-durable field repair",
+      "evidence_tags": [
+        "fail_after_fix",
+        "generic_closure"
+      ],
+      "supporting_count": 77,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442",
+        "CMP-02438",
+        "CMP-02437",
+        "CMP-02436",
+        "CMP-02461"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+      "verify_checklist": [
+        "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+        "verify: require photo/field-test closure remark instead of generic 'disposed'"
+      ],
+      "officer_decision": "rejected",
+      "officer_note": "",
+      "decided_at": "2026-11-30T20:12:52.860Z"
+    },
+    "created_at": "2026-11-30T20:12:52.866Z"
+  },
+  {
+    "id": 18,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "hypothesis_decision",
+    "entity": "hypotheses",
+    "entity_id": "HYP-0005",
+    "before": {
+      "id": "HYP-0005",
+      "cluster_id": "CL-003",
+      "label": "Missed scheduled collection beat on specific weekdays",
+      "evidence_tags": [
+        "weekday_gap",
+        "generic_closure"
+      ],
+      "supporting_count": 80,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02405",
+        "CMP-02411",
+        "CMP-02410",
+        "CMP-02409",
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+        "verify: inspect contractor attendance and backup vehicle deployment records"
+      ],
+      "officer_decision": "rejected",
+      "officer_note": "",
+      "decided_at": "2026-11-30T20:12:24.038Z"
+    },
+    "after": {
+      "id": "HYP-0005",
+      "cluster_id": "CL-003",
+      "label": "Missed scheduled collection beat on specific weekdays",
+      "evidence_tags": [
+        "weekday_gap",
+        "generic_closure"
+      ],
+      "supporting_count": 80,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02405",
+        "CMP-02411",
+        "CMP-02410",
+        "CMP-02409",
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+        "verify: inspect contractor attendance and backup vehicle deployment records"
+      ],
+      "officer_decision": "rejected",
+      "officer_note": "",
+      "decided_at": "2026-11-30T20:12:41.801Z"
+    },
+    "created_at": "2026-11-30T20:12:41.808Z"
+  },
+  {
+    "id": 17,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "hypothesis_decision",
+    "entity": "hypotheses",
+    "entity_id": "HYP-0005",
+    "before": {
+      "id": "HYP-0005",
+      "cluster_id": "CL-003",
+      "label": "Missed scheduled collection beat on specific weekdays",
+      "evidence_tags": [
+        "weekday_gap",
+        "generic_closure"
+      ],
+      "supporting_count": 80,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02405",
+        "CMP-02411",
+        "CMP-02410",
+        "CMP-02409",
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+        "verify: inspect contractor attendance and backup vehicle deployment records"
+      ],
+      "officer_decision": "pending",
+      "officer_note": null,
+      "decided_at": null
+    },
+    "after": {
+      "id": "HYP-0005",
+      "cluster_id": "CL-003",
+      "label": "Missed scheduled collection beat on specific weekdays",
+      "evidence_tags": [
+        "weekday_gap",
+        "generic_closure"
+      ],
+      "supporting_count": 80,
+      "total_count": 81,
+      "cited_complaint_ids": [
+        "CMP-02405",
+        "CMP-02411",
+        "CMP-02410",
+        "CMP-02409",
+        "CMP-02416",
+        "CMP-02419",
+        "CMP-02415",
+        "CMP-02426",
+        "CMP-02435",
+        "CMP-02442"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+        "verify: inspect contractor attendance and backup vehicle deployment records"
+      ],
+      "officer_decision": "rejected",
+      "officer_note": "",
+      "decided_at": "2026-11-30T20:12:24.038Z"
+    },
+    "created_at": "2026-11-30T20:12:24.044Z"
+  },
+  {
+    "id": 16,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "simulate_two_weeks_later",
+    "entity": "complaints",
+    "entity_id": "simulation",
+    "before": null,
+    "after": {
+      "added_count": 12
+    },
+    "created_at": "2026-11-30T20:10:38.756Z"
+  },
+  {
+    "id": 15,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "simulate_two_weeks_later",
+    "entity": "complaints",
+    "entity_id": "simulation",
+    "before": null,
+    "after": {
+      "added_count": 12
+    },
+    "created_at": "2026-11-30T20:10:37.458Z"
+  },
+  {
+    "id": 14,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "hypothesis_decision",
+    "entity": "hypotheses",
+    "entity_id": "HYP-0002",
+    "before": {
+      "id": "HYP-0002",
+      "cluster_id": "CL-001",
+      "label": "Chronic capacity shortfall or recurring infrastructure wear",
+      "evidence_tags": [
+        "fail_after_fix",
+        "generic_closure"
+      ],
+      "supporting_count": 111,
+      "total_count": 111,
+      "cited_complaint_ids": [
+        "CMP-03118",
+        "CMP-03121",
+        "CMP-03123",
+        "CMP-03124",
+        "CMP-03126",
+        "CMP-03134",
+        "CMP-03131",
+        "CMP-03136",
+        "CMP-03135",
+        "CMP-03142"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: audit asset capacity vs current household count in this grid cell",
+        "verify: check maintenance schedule and pressure/load readings"
+      ],
+      "officer_decision": "pending",
+      "officer_note": null,
+      "decided_at": null
+    },
+    "after": {
+      "id": "HYP-0002",
+      "cluster_id": "CL-001",
+      "label": "Chronic capacity shortfall or recurring infrastructure wear",
+      "evidence_tags": [
+        "fail_after_fix",
+        "generic_closure"
+      ],
+      "supporting_count": 111,
+      "total_count": 111,
+      "cited_complaint_ids": [
+        "CMP-03118",
+        "CMP-03121",
+        "CMP-03123",
+        "CMP-03124",
+        "CMP-03126",
+        "CMP-03134",
+        "CMP-03131",
+        "CMP-03136",
+        "CMP-03135",
+        "CMP-03142"
+      ],
+      "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+      "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+      "verify_checklist": [
+        "verify: audit asset capacity vs current household count in this grid cell",
+        "verify: check maintenance schedule and pressure/load readings"
+      ],
+      "officer_decision": "accepted",
+      "officer_note": "",
+      "decided_at": "2026-11-30T20:09:38.514Z"
+    },
+    "created_at": "2026-11-30T20:09:38.518Z"
+  },
+  {
+    "id": 13,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T20:06:41.534Z"
+  },
+  {
+    "id": 12,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T20:06:41.194Z"
+  },
+  {
+    "id": 11,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T20:06:40.940Z"
+  },
+  {
+    "id": 10,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T20:06:40.708Z"
+  },
+  {
+    "id": 9,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T20:06:40.210Z"
+  },
+  {
+    "id": 8,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T19:48:01.306Z"
+  },
+  {
+    "id": 7,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "created_at": "2026-11-30T19:48:00.197Z"
+  },
+  {
+    "id": 6,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:56.613Z"
+  },
+  {
+    "id": 5,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:56.256Z"
+  },
+  {
+    "id": 4,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:54.897Z"
+  },
+  {
+    "id": 3,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:53.808Z"
+  },
+  {
+    "id": 2,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:52.906Z"
+  },
+  {
+    "id": 1,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "update_settings",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.75,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 1
+    },
+    "created_at": "2026-11-30T19:47:49.116Z"
+  }
+]

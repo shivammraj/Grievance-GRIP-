@@ -1,0 +1,54 @@
+[
+  {
+    "id": "INT-HIST-01",
+    "cluster_id": "CL-003",
+    "hypothesis_id": null,
+    "action": "Assigned backup compactor van on Mon/Thu Ward 12 beat",
+    "owner_unit": "Field Operations Unit - Bhopal",
+    "priority": "high",
+    "due_date": "2026-10-16",
+    "status": "Monitoring",
+    "created_at": "2026-10-16T09:00:00",
+    "monitoring_start": "2026-10-16T09:00:00",
+    "outcome": null
+  },
+  {
+    "id": "INT-HIST-02",
+    "cluster_id": "CL-008",
+    "hypothesis_id": null,
+    "action": "Replaced 150m corroded distribution joint in Vijay Nagar",
+    "owner_unit": "Field Operations Unit - Indore",
+    "priority": "high",
+    "due_date": "2026-10-21",
+    "status": "Monitoring",
+    "created_at": "2026-10-21T09:00:00",
+    "monitoring_start": "2026-10-21T09:00:00",
+    "outcome": null
+  },
+  {
+    "id": "INT-HIST-03",
+    "cluster_id": "CL-001",
+    "hypothesis_id": null,
+    "action": "Issued warning to streetlamp maintenance contractor",
+    "owner_unit": "Field Operations Unit - Jabalpur",
+    "priority": "high",
+    "due_date": "2026-10-26",
+    "status": "Closed",
+    "created_at": "2026-10-26T09:00:00",
+    "monitoring_start": "2026-11-30T20:54:51.928Z",
+    "outcome": "Effective (11 -> 0 complaints in 28d)"
+  },
+  {
+    "id": "INT-HIST-04",
+    "cluster_id": "CL-005",
+    "hypothesis_id": null,
+    "action": "Surface sweeping without desilting main storm chamber",
+    "owner_unit": "Field Operations Unit - Gwalior",
+    "priority": "high",
+    "due_date": "2026-10-31",
+    "status": "In Progress",
+    "created_at": "2026-10-31T09:00:00",
+    "monitoring_start": null,
+    "outcome": null
+  }
+]

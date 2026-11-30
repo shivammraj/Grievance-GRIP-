@@ -1,0 +1,50 @@
+{
+  "total_rows": 4000,
+  "accepted_rows": 4000,
+  "rejected_count": 0,
+  "rejected_rows": [],
+  "redaction_counts": {
+    "email": 0,
+    "id": 96,
+    "phone": 450,
+    "pin": 0,
+    "name": 363
+  },
+  "language_counts": {
+    "hi": 1792,
+    "hinglish": 1219,
+    "en": 989
+  },
+  "samples": [
+    {
+      "id": "CMP-01509",
+      "before": "Morning tap water supply did not arrive today; residents are facing shortage. Caller श्री मोहन लाल, mob 9716252737.",
+      "after": "Morning tap water supply did not arrive today; residents are facing shortage. Caller [NAME], mob [PHONE].",
+      "language": "en"
+    },
+    {
+      "id": "CMP-01880",
+      "before": "वार्ड में डोर-टू-डोर कचरा संग्रहण वाहन नियमित नहीं आ रहा, गंदगी फैल रही है। शिकायतकर्ता Suresh Yadav, mob 6584910302.",
+      "after": "वार्ड में डोर-टू-डोर कचरा संग्रहण वाहन नियमित नहीं आ रहा, गंदगी फैल रही है। शिकायतकर्ता [NAME], mob [PHONE].",
+      "language": "hi"
+    },
+    {
+      "id": "CMP-02402",
+      "before": "Garbage truck has not arrived on scheduled days, causing unhygienic conditions. Contact 6115253302.",
+      "after": "Garbage truck has not arrived on scheduled days, causing unhygienic conditions. Contact [PHONE].",
+      "language": "en"
+    },
+    {
+      "id": "CMP-01190",
+      "before": "जंक्शन के पास पाइप में लीकेज है, रोज़ सुबह पानी सड़क पर भर जाता है। शिकायतकर्ता Priya Tiwari, mob 6436192432.",
+      "after": "जंक्शन के पास पाइप में लीकेज है, रोज़ सुबह पानी सड़क पर भर जाता है। शिकायतकर्ता [NAME], mob [PHONE].",
+      "language": "hi"
+    },
+    {
+      "id": "CMP-00365",
+      "before": "Repair ke kuch din baad hi street light phir se kharab ho gayi. Caller Rajesh Dubey, mob 9496450063.",
+      "after": "Repair ke kuch din baad hi street light phir se kharab ho gayi. Caller [NAME], mob [PHONE].",
+      "language": "hinglish"
+    }
+  ]
+}

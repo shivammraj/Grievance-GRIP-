@@ -1,0 +1,76 @@
+{
+  "department": {
+    "en": "Urban Administration",
+    "hi": "नगरीय प्रशासन"
+  },
+  "categories": {
+    "Garbage": {
+      "en": "Garbage & Solid Waste",
+      "hi": "कचरा एवं ठोस अपशिष्ट",
+      "subcategories": {
+        "missed collection": {
+          "en": "Missed Collection",
+          "hi": "कचरा संग्रहण छूटना"
+        },
+        "overflowing bin": {
+          "en": "Overflowing Bin",
+          "hi": "कचरा पेटी ओवरफ्लो"
+        },
+        "illegal dumping": {
+          "en": "Illegal Dumping",
+          "hi": "अवैध कचरा डंपिंग"
+        }
+      }
+    },
+    "Water": {
+      "en": "Water Supply",
+      "hi": "पेयजल आपूर्ति",
+      "subcategories": {
+        "no supply": {
+          "en": "No Supply",
+          "hi": "पानी की आपूर्ति बंद"
+        },
+        "low pressure": {
+          "en": "Low Pressure",
+          "hi": "कम दबाव से पानी"
+        },
+        "leakage": {
+          "en": "Pipeline Leakage",
+          "hi": "पाइपलाइन लीकेज"
+        },
+        "contamination": {
+          "en": "Water Contamination",
+          "hi": "दूषित पानी"
+        }
+      }
+    },
+    "Drainage": {
+      "en": "Drainage & Sewerage",
+      "hi": "जल निकासी एवं सीवरेज",
+      "subcategories": {
+        "blocked": {
+          "en": "Blocked Drain",
+          "hi": "नाली जाम"
+        },
+        "overflow": {
+          "en": "Drainage Overflow",
+          "hi": "नाला ओवरफ्लो"
+        }
+      }
+    },
+    "Streetlight": {
+      "en": "Street Lighting",
+      "hi": "स्ट्रीट लाइट",
+      "subcategories": {
+        "not working": {
+          "en": "Not Working",
+          "hi": "लाइट बंद"
+        },
+        "flickering": {
+          "en": "Flickering",
+          "hi": "लाइट टिमटिमाना"
+        }
+      }
+    }
+  }
+}

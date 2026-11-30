@@ -1,0 +1,71 @@
+{
+  "department": "Urban Administration",
+  "districts": {
+    "Bhopal": {
+      "zone_office": "Bhopal Municipal Corporation — Central Zone",
+      "escalation_path": [
+        "Ward Sanitation / Engineering Unit",
+        "Zonal Executive Engineer, Bhopal",
+        "Additional Commissioner (Operations), Bhopal"
+      ],
+      "blocks": {
+        "Bhopal Urban": "Field Operations Unit — Bhopal Urban"
+      }
+    },
+    "Indore": {
+      "zone_office": "Indore Municipal Corporation — Water & Works",
+      "escalation_path": [
+        "Zonal Sub-Engineer Unit",
+        "Executive Engineer (Water Supply), Indore",
+        "Chief Engineer, Indore Municipal Corporation"
+      ],
+      "blocks": {
+        "Indore Zone 1": "Field Operations Unit — Indore Zone 1",
+        "Indore Zone 2": "Field Operations Unit — Indore Zone 2",
+        "Indore Zone 3": "Field Operations Unit — Indore Zone 3",
+        "Indore Zone 4": "Field Operations Unit — Indore Zone 4"
+      }
+    },
+    "Jabalpur": {
+      "zone_office": "Jabalpur Municipal Corporation — Electrical & Maintenance",
+      "escalation_path": [
+        "Ward Electrical Maintenance Unit",
+        "Assistant Engineer (Streetlight), Jabalpur",
+        "Superintending Engineer, Jabalpur"
+      ],
+      "blocks": {
+        "Jabalpur Central": "Field Operations Unit — Jabalpur Central",
+        "Jabalpur East": "Field Operations Unit — Jabalpur East",
+        "Jabalpur West": "Field Operations Unit — Jabalpur West",
+        "Jabalpur South": "Field Operations Unit — Jabalpur South"
+      }
+    },
+    "Gwalior": {
+      "zone_office": "Gwalior Municipal Corporation — Stormwater & Drainage",
+      "escalation_path": [
+        "Ward Drainage Desilting Unit",
+        "Zonal Engineer (Drainage), Gwalior",
+        "City Engineer, Gwalior Municipal Corporation"
+      ],
+      "blocks": {
+        "Gwalior Zone A": "Field Operations Unit — Gwalior Zone A",
+        "Gwalior Zone B": "Field Operations Unit — Gwalior Zone B",
+        "Gwalior Zone C": "Field Operations Unit — Gwalior Zone C"
+      }
+    },
+    "Ujjain": {
+      "zone_office": "Ujjain Municipal Corporation — Solid Waste Management",
+      "escalation_path": [
+        "Ward Solid Waste Collection Unit",
+        "Health & Sanitation Officer, Ujjain",
+        "Municipal Commissioner Office, Ujjain"
+      ],
+      "blocks": {
+        "Ujjain North": "Field Operations Unit — Ujjain North",
+        "Ujjain South": "Field Operations Unit — Ujjain South",
+        "Ujjain Central": "Field Operations Unit — Ujjain Central",
+        "Ujjain West": "Field Operations Unit — Ujjain West"
+      }
+    }
+  }
+}

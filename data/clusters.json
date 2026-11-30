@@ -1,0 +1,1757 @@
+[
+  {
+    "id": "CL-001",
+    "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+    "category": "Streetlight",
+    "department": "Urban Administration",
+    "district": "Jabalpur",
+    "grid_cell_ids": [
+      "CELL_23.16_79.93"
+    ],
+    "complaint_count": 111,
+    "unique_count": 97,
+    "reopened_count": 61,
+    "repeat_after_closure_count": 105,
+    "reopen_rate": 0.5495,
+    "first_seen": "2026-06-04T15:29:00+00:00",
+    "last_seen": "2026-11-29T16:35:00+00:00",
+    "risk_score": 97.6,
+    "risk_breakdown": {
+      "volume": 30.0,
+      "reopen_rate": 22.9,
+      "repeat_after_closure": 20.0,
+      "recency": 14.85,
+      "duration": 9.89,
+      "duration_days": 178
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-002",
+    "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+    "category": "Streetlight",
+    "department": "Urban Administration",
+    "district": "Jabalpur",
+    "grid_cell_ids": [
+      "CELL_23.16_79.93"
+    ],
+    "complaint_count": 93,
+    "unique_count": 76,
+    "reopened_count": 54,
+    "repeat_after_closure_count": 87,
+    "reopen_rate": 0.5806,
+    "first_seen": "2026-06-06T12:02:00+00:00",
+    "last_seen": "2026-11-27T13:34:00+00:00",
+    "risk_score": 92.8,
+    "risk_breakdown": {
+      "volume": 25.14,
+      "reopen_rate": 24.19,
+      "repeat_after_closure": 20.0,
+      "recency": 13.78,
+      "duration": 9.67,
+      "duration_days": 174
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-003",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 81,
+    "unique_count": 67,
+    "reopened_count": 41,
+    "repeat_after_closure_count": 77,
+    "reopen_rate": 0.5062,
+    "first_seen": "2026-06-05T13:07:00+00:00",
+    "last_seen": "2026-11-27T10:50:00+00:00",
+    "risk_score": 86.4,
+    "risk_breakdown": {
+      "volume": 21.89,
+      "reopen_rate": 21.09,
+      "repeat_after_closure": 20.0,
+      "recency": 13.73,
+      "duration": 9.67,
+      "duration_days": 174
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-004",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 78,
+    "unique_count": 68,
+    "reopened_count": 6,
+    "repeat_after_closure_count": 73,
+    "reopen_rate": 0.0769,
+    "first_seen": "2026-06-05T09:57:00+00:00",
+    "last_seen": "2026-11-27T08:55:00+00:00",
+    "risk_score": 67.6,
+    "risk_breakdown": {
+      "volume": 21.08,
+      "reopen_rate": 3.2,
+      "repeat_after_closure": 20.0,
+      "recency": 13.69,
+      "duration": 9.67,
+      "duration_days": 174
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-005",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 45,
+    "unique_count": 25,
+    "reopened_count": 15,
+    "repeat_after_closure_count": 43,
+    "reopen_rate": 0.3333,
+    "first_seen": "2026-06-30T02:07:30+00:00",
+    "last_seen": "2026-11-25T14:02:00+00:00",
+    "risk_score": 67.1,
+    "risk_breakdown": {
+      "volume": 12.16,
+      "reopen_rate": 13.89,
+      "repeat_after_closure": 20.0,
+      "recency": 12.79,
+      "duration": 8.22,
+      "duration_days": 148
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-006",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 44,
+    "unique_count": 40,
+    "reopened_count": 25,
+    "repeat_after_closure_count": 42,
+    "reopen_rate": 0.5682,
+    "first_seen": "2026-06-05T05:03:00+00:00",
+    "last_seen": "2026-11-27T13:02:00+00:00",
+    "risk_score": 79.1,
+    "risk_breakdown": {
+      "volume": 11.89,
+      "reopen_rate": 23.68,
+      "repeat_after_closure": 20.0,
+      "recency": 13.77,
+      "duration": 9.72,
+      "duration_days": 175
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-007",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 42,
+    "unique_count": 39,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 39,
+    "reopen_rate": 0.0714,
+    "first_seen": "2026-06-05T07:10:00+00:00",
+    "last_seen": "2026-11-24T10:10:00+00:00",
+    "risk_score": 56.1,
+    "risk_breakdown": {
+      "volume": 11.35,
+      "reopen_rate": 2.98,
+      "repeat_after_closure": 20.0,
+      "recency": 12.21,
+      "duration": 9.56,
+      "duration_days": 172
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-008",
+    "title": "Water: leakage — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 38,
+    "unique_count": 31,
+    "reopened_count": 18,
+    "repeat_after_closure_count": 35,
+    "reopen_rate": 0.4737,
+    "first_seen": "2026-06-04T02:45:00+00:00",
+    "last_seen": "2026-11-18T13:07:00+00:00",
+    "risk_score": 68.6,
+    "risk_breakdown": {
+      "volume": 10.27,
+      "reopen_rate": 19.74,
+      "repeat_after_closure": 20.0,
+      "recency": 9.27,
+      "duration": 9.28,
+      "duration_days": 167
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-009",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 36,
+    "unique_count": 34,
+    "reopened_count": 23,
+    "repeat_after_closure_count": 31,
+    "reopen_rate": 0.6389,
+    "first_seen": "2026-06-16T13:38:00+00:00",
+    "last_seen": "2026-11-20T07:46:00+00:00",
+    "risk_score": 73.6,
+    "risk_breakdown": {
+      "volume": 9.73,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 10.16,
+      "duration": 8.67,
+      "duration_days": 156
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-010",
+    "title": "Drainage: blocked — Ward 14 Palasia, Indore",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.72_75.88"
+    ],
+    "complaint_count": 30,
+    "unique_count": 29,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 28,
+    "reopen_rate": 0.0333,
+    "first_seen": "2026-06-04T03:43:13+00:00",
+    "last_seen": "2026-10-26T03:11:00+00:00",
+    "risk_score": 37.4,
+    "risk_breakdown": {
+      "volume": 8.11,
+      "reopen_rate": 1.39,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 7.94,
+      "duration_days": 143
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-011",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 25,
+    "unique_count": 15,
+    "reopened_count": 8,
+    "repeat_after_closure_count": 18,
+    "reopen_rate": 0.32,
+    "first_seen": "2026-07-04T12:03:00+00:00",
+    "last_seen": "2026-11-25T14:07:00+00:00",
+    "risk_score": 60.9,
+    "risk_breakdown": {
+      "volume": 6.76,
+      "reopen_rate": 13.33,
+      "repeat_after_closure": 20.0,
+      "recency": 12.79,
+      "duration": 8.0,
+      "duration_days": 144
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-012",
+    "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+    "category": "Streetlight",
+    "department": "Urban Administration",
+    "district": "Jabalpur",
+    "grid_cell_ids": [
+      "CELL_23.16_79.93"
+    ],
+    "complaint_count": 25,
+    "unique_count": 22,
+    "reopened_count": 17,
+    "repeat_after_closure_count": 24,
+    "reopen_rate": 0.68,
+    "first_seen": "2026-06-08T14:08:00+00:00",
+    "last_seen": "2026-11-27T16:26:00+00:00",
+    "risk_score": 75.2,
+    "risk_breakdown": {
+      "volume": 6.76,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 13.84,
+      "duration": 9.56,
+      "duration_days": 172
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-013",
+    "title": "Water: low pressure — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 22,
+    "unique_count": 20,
+    "reopened_count": 9,
+    "repeat_after_closure_count": 20,
+    "reopen_rate": 0.4091,
+    "first_seen": "2026-06-07T11:35:00+00:00",
+    "last_seen": "2026-09-23T10:40:00+00:00",
+    "risk_score": 48.9,
+    "risk_breakdown": {
+      "volume": 5.95,
+      "reopen_rate": 17.05,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 5.94,
+      "duration_days": 107
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-014",
+    "title": "Water: low pressure — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 18,
+    "unique_count": 15,
+    "reopened_count": 10,
+    "repeat_after_closure_count": 17,
+    "reopen_rate": 0.5556,
+    "first_seen": "2026-06-07T02:32:00+00:00",
+    "last_seen": "2026-11-13T09:22:00+00:00",
+    "risk_score": 63.5,
+    "risk_breakdown": {
+      "volume": 4.86,
+      "reopen_rate": 23.15,
+      "repeat_after_closure": 20.0,
+      "recency": 6.7,
+      "duration": 8.83,
+      "duration_days": 159
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-015",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 17,
+    "unique_count": 11,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 13,
+    "reopen_rate": 0.2353,
+    "first_seen": "2026-07-04T10:16:00+00:00",
+    "last_seen": "2026-11-25T06:27:00+00:00",
+    "risk_score": 55.0,
+    "risk_breakdown": {
+      "volume": 4.59,
+      "reopen_rate": 9.8,
+      "repeat_after_closure": 20.0,
+      "recency": 12.63,
+      "duration": 7.94,
+      "duration_days": 143
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-016",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 17,
+    "unique_count": 11,
+    "reopened_count": 6,
+    "repeat_after_closure_count": 12,
+    "reopen_rate": 0.3529,
+    "first_seen": "2026-07-05T02:15:00+00:00",
+    "last_seen": "2026-11-23T13:43:00+00:00",
+    "risk_score": 58.9,
+    "risk_breakdown": {
+      "volume": 4.59,
+      "reopen_rate": 14.7,
+      "repeat_after_closure": 20.0,
+      "recency": 11.79,
+      "duration": 7.83,
+      "duration_days": 141
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-017",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 17,
+    "unique_count": 15,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 15,
+    "reopen_rate": 0.0588,
+    "first_seen": "2026-06-27T08:57:00+00:00",
+    "last_seen": "2026-11-30T03:28:00+00:00",
+    "risk_score": 50.6,
+    "risk_breakdown": {
+      "volume": 4.59,
+      "reopen_rate": 2.45,
+      "repeat_after_closure": 20.0,
+      "recency": 15.0,
+      "duration": 8.61,
+      "duration_days": 155
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-018",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 16,
+    "unique_count": 8,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 12,
+    "reopen_rate": 0.25,
+    "first_seen": "2026-07-05T09:44:00+00:00",
+    "last_seen": "2026-11-23T07:34:00+00:00",
+    "risk_score": 54.2,
+    "risk_breakdown": {
+      "volume": 4.32,
+      "reopen_rate": 10.42,
+      "repeat_after_closure": 20.0,
+      "recency": 11.66,
+      "duration": 7.78,
+      "duration_days": 140
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-019",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 16,
+    "unique_count": 10,
+    "reopened_count": 5,
+    "repeat_after_closure_count": 15,
+    "reopen_rate": 0.3125,
+    "first_seen": "2026-07-06T07:47:00+00:00",
+    "last_seen": "2026-11-24T12:04:00+00:00",
+    "risk_score": 57.4,
+    "risk_breakdown": {
+      "volume": 4.32,
+      "reopen_rate": 13.02,
+      "repeat_after_closure": 20.0,
+      "recency": 12.25,
+      "duration": 7.83,
+      "duration_days": 141
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-020",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 14,
+    "unique_count": 13,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 10,
+    "reopen_rate": 0.2143,
+    "first_seen": "2026-07-31T07:51:00+00:00",
+    "last_seen": "2026-10-09T13:20:00+00:00",
+    "risk_score": 36.6,
+    "risk_breakdown": {
+      "volume": 3.78,
+      "reopen_rate": 8.93,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.89,
+      "duration_days": 70
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-021",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 13,
+    "unique_count": 12,
+    "reopened_count": 7,
+    "repeat_after_closure_count": 12,
+    "reopen_rate": 0.5385,
+    "first_seen": "2026-06-13T12:31:00+00:00",
+    "last_seen": "2026-10-16T04:42:00+00:00",
+    "risk_score": 52.8,
+    "risk_breakdown": {
+      "volume": 3.51,
+      "reopen_rate": 22.44,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 6.89,
+      "duration_days": 124
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-022",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 13,
+    "unique_count": 11,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 12,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-07-14T05:57:00+00:00",
+    "last_seen": "2026-11-23T03:36:00+00:00",
+    "risk_score": 42.4,
+    "risk_breakdown": {
+      "volume": 3.51,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 11.58,
+      "duration": 7.28,
+      "duration_days": 131
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-023",
+    "title": "Water: leakage — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 12,
+    "unique_count": 8,
+    "reopened_count": 5,
+    "repeat_after_closure_count": 11,
+    "reopen_rate": 0.4167,
+    "first_seen": "2026-06-09T01:08:00+00:00",
+    "last_seen": "2026-09-01T05:45:00+00:00",
+    "risk_score": 45.3,
+    "risk_breakdown": {
+      "volume": 3.24,
+      "reopen_rate": 17.36,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.67,
+      "duration_days": 84
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-024",
+    "title": "Water: leakage — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 12,
+    "unique_count": 11,
+    "reopened_count": 8,
+    "repeat_after_closure_count": 11,
+    "reopen_rate": 0.6667,
+    "first_seen": "2026-06-19T02:36:00+00:00",
+    "last_seen": "2026-09-26T07:02:00+00:00",
+    "risk_score": 53.7,
+    "risk_breakdown": {
+      "volume": 3.24,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 5.5,
+      "duration_days": 99
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-025",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 11,
+    "unique_count": 10,
+    "reopened_count": 8,
+    "repeat_after_closure_count": 9,
+    "reopen_rate": 0.7273,
+    "first_seen": "2026-07-17T12:17:00+00:00",
+    "last_seen": "2026-10-13T12:53:00+00:00",
+    "risk_score": 52.9,
+    "risk_breakdown": {
+      "volume": 2.97,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.89,
+      "duration_days": 88
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-026",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 11,
+    "unique_count": 11,
+    "reopened_count": 5,
+    "repeat_after_closure_count": 10,
+    "reopen_rate": 0.4545,
+    "first_seen": "2026-06-24T05:41:00+00:00",
+    "last_seen": "2026-10-02T07:04:00+00:00",
+    "risk_score": 47.5,
+    "risk_breakdown": {
+      "volume": 2.97,
+      "reopen_rate": 18.94,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 5.56,
+      "duration_days": 100
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-027",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 10,
+    "unique_count": 9,
+    "reopened_count": 6,
+    "repeat_after_closure_count": 9,
+    "reopen_rate": 0.6,
+    "first_seen": "2026-06-19T09:32:00+00:00",
+    "last_seen": "2026-10-23T13:12:00+00:00",
+    "risk_score": 54.7,
+    "risk_breakdown": {
+      "volume": 2.7,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 7.0,
+      "duration_days": 126
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-028",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 10,
+    "unique_count": 7,
+    "reopened_count": 7,
+    "repeat_after_closure_count": 9,
+    "reopen_rate": 0.7,
+    "first_seen": "2026-09-01T05:06:00+00:00",
+    "last_seen": "2026-11-10T13:02:00+00:00",
+    "risk_score": 56.9,
+    "risk_breakdown": {
+      "volume": 2.7,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 5.27,
+      "duration": 3.89,
+      "duration_days": 70
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-029",
+    "title": "Water: low pressure — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 10,
+    "unique_count": 9,
+    "reopened_count": 2,
+    "repeat_after_closure_count": 8,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-06-08T01:32:00+00:00",
+    "last_seen": "2026-08-07T01:50:00+00:00",
+    "risk_score": 34.4,
+    "risk_breakdown": {
+      "volume": 2.7,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.33,
+      "duration_days": 60
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-030",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 9,
+    "unique_count": 6,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 6,
+    "reopen_rate": 0.4444,
+    "first_seen": "2026-07-04T02:39:00+00:00",
+    "last_seen": "2026-09-24T09:18:00+00:00",
+    "risk_score": 45.5,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 18.52,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.56,
+      "duration_days": 82
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-031",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 9,
+    "unique_count": 4,
+    "reopened_count": 5,
+    "repeat_after_closure_count": 6,
+    "reopen_rate": 0.5556,
+    "first_seen": "2026-07-06T02:19:00+00:00",
+    "last_seen": "2026-08-29T11:42:00+00:00",
+    "risk_score": 48.6,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 23.15,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.0,
+      "duration_days": 54
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-032",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 9,
+    "unique_count": 4,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 6,
+    "reopen_rate": 0.1111,
+    "first_seen": "2026-09-22T04:12:00+00:00",
+    "last_seen": "2026-11-25T04:47:00+00:00",
+    "risk_score": 43.2,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 4.63,
+      "repeat_after_closure": 20.0,
+      "recency": 12.6,
+      "duration": 3.56,
+      "duration_days": 64
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-033",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 9,
+    "unique_count": 9,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 8,
+    "reopen_rate": 0.4444,
+    "first_seen": "2026-06-10T10:19:00+00:00",
+    "last_seen": "2026-09-19T10:19:00+00:00",
+    "risk_score": 46.6,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 18.52,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 5.61,
+      "duration_days": 101
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-034",
+    "title": "Drainage: blocked — Ward 14 Palasia, Indore",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.72_75.88"
+    ],
+    "complaint_count": 9,
+    "unique_count": 8,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 8,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-06-16T03:42:00+00:00",
+    "last_seen": "2026-09-02T10:47:00+00:00",
+    "risk_score": 26.8,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.33,
+      "duration_days": 78
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-035",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 9,
+    "unique_count": 8,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 8,
+    "reopen_rate": 0.1111,
+    "first_seen": "2026-06-07T06:32:00+00:00",
+    "last_seen": "2026-09-04T03:39:00+00:00",
+    "risk_score": 32.0,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 4.63,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.89,
+      "duration_days": 88
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-036",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 9,
+    "unique_count": 8,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 8,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-08-25T04:53:00+00:00",
+    "last_seen": "2026-10-10T11:46:00+00:00",
+    "risk_score": 25.0,
+    "risk_breakdown": {
+      "volume": 2.43,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 2.56,
+      "duration_days": 46
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-037",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 8,
+    "unique_count": 6,
+    "reopened_count": 6,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.75,
+    "first_seen": "2026-06-05T07:31:00+00:00",
+    "last_seen": "2026-08-25T08:35:00+00:00",
+    "risk_score": 51.7,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.5,
+      "duration_days": 81
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-038",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.43"
+    ],
+    "complaint_count": 8,
+    "unique_count": 8,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.5,
+    "first_seen": "2026-07-10T05:20:00+00:00",
+    "last_seen": "2026-09-04T02:14:00+00:00",
+    "risk_score": 46.0,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 20.83,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.06,
+      "duration_days": 55
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-039",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 8,
+    "unique_count": 7,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.375,
+    "first_seen": "2026-07-14T09:20:00+00:00",
+    "last_seen": "2026-10-02T01:20:00+00:00",
+    "risk_score": 42.2,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 15.62,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.39,
+      "duration_days": 79
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-040",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 8,
+    "unique_count": 4,
+    "reopened_count": 5,
+    "repeat_after_closure_count": 5,
+    "reopen_rate": 0.625,
+    "first_seen": "2026-09-24T02:35:00+00:00",
+    "last_seen": "2026-11-23T04:13:00+00:00",
+    "risk_score": 62.1,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 11.59,
+      "duration": 3.33,
+      "duration_days": 60
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-041",
+    "title": "Drainage: blocked — Ward 14 Palasia, Indore",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.72_75.88"
+    ],
+    "complaint_count": 8,
+    "unique_count": 6,
+    "reopened_count": 2,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.25,
+    "first_seen": "2026-06-10T06:57:00+00:00",
+    "last_seen": "2026-08-09T11:36:00+00:00",
+    "risk_score": 35.9,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 10.42,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.33,
+      "duration_days": 60
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-042",
+    "title": "Water: low pressure — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 8,
+    "unique_count": 8,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.375,
+    "first_seen": "2026-06-13T01:33:00+00:00",
+    "last_seen": "2026-08-15T01:40:00+00:00",
+    "risk_score": 41.3,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 15.62,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.5,
+      "duration_days": 63
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-043",
+    "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+    "category": "Streetlight",
+    "department": "Urban Administration",
+    "district": "Jabalpur",
+    "grid_cell_ids": [
+      "CELL_23.16_79.94"
+    ],
+    "complaint_count": 8,
+    "unique_count": 8,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 7,
+    "reopen_rate": 0.375,
+    "first_seen": "2026-07-18T14:07:00+00:00",
+    "last_seen": "2026-11-09T16:19:00+00:00",
+    "risk_score": 49.0,
+    "risk_breakdown": {
+      "volume": 2.16,
+      "reopen_rate": 15.62,
+      "repeat_after_closure": 20.0,
+      "recency": 4.84,
+      "duration": 6.33,
+      "duration_days": 114
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-044",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 7,
+    "unique_count": 6,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.1429,
+    "first_seen": "2026-06-05T06:47:00+00:00",
+    "last_seen": "2026-07-10T12:01:00+00:00",
+    "risk_score": 29.8,
+    "risk_breakdown": {
+      "volume": 1.89,
+      "reopen_rate": 5.95,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.94,
+      "duration_days": 35
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-045",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 7,
+    "unique_count": 6,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.5714,
+    "first_seen": "2026-08-07T04:47:00+00:00",
+    "last_seen": "2026-11-10T05:54:00+00:00",
+    "risk_score": 56.1,
+    "risk_breakdown": {
+      "volume": 1.89,
+      "reopen_rate": 23.81,
+      "repeat_after_closure": 20.0,
+      "recency": 5.12,
+      "duration": 5.28,
+      "duration_days": 95
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-046",
+    "title": "Water: contamination — Ward 4 Kolar Road, Bhopal",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.18_77.42"
+    ],
+    "complaint_count": 7,
+    "unique_count": 5,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 5,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-11-11T08:25:16+00:00",
+    "last_seen": "2026-11-30T09:44:00+00:00",
+    "risk_score": 38.0,
+    "risk_breakdown": {
+      "volume": 1.89,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 15.0,
+      "duration": 1.06,
+      "duration_days": 19
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-047",
+    "title": "Water: low pressure — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 7,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 6,
+    "reopen_rate": 0.1429,
+    "first_seen": "2026-09-09T10:42:00+00:00",
+    "last_seen": "2026-10-21T12:20:00+00:00",
+    "risk_score": 30.2,
+    "risk_breakdown": {
+      "volume": 1.89,
+      "reopen_rate": 5.95,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 2.33,
+      "duration_days": 42
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-048",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 6,
+    "unique_count": 5,
+    "reopened_count": 2,
+    "repeat_after_closure_count": 5,
+    "reopen_rate": 0.3333,
+    "first_seen": "2026-06-19T11:52:00+00:00",
+    "last_seen": "2026-09-08T01:38:00+00:00",
+    "risk_score": 40.0,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 13.89,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.44,
+      "duration_days": 80
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-049",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 6,
+    "unique_count": 4,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 3,
+    "reopen_rate": 0.1667,
+    "first_seen": "2026-07-04T11:46:00+00:00",
+    "last_seen": "2026-08-03T13:46:00+00:00",
+    "risk_score": 30.2,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 6.95,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.67,
+      "duration_days": 30
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-050",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.20_78.16"
+    ],
+    "complaint_count": 6,
+    "unique_count": 3,
+    "reopened_count": 2,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.3333,
+    "first_seen": "2026-07-05T02:19:00+00:00",
+    "last_seen": "2026-08-04T12:23:00+00:00",
+    "risk_score": 37.2,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 13.89,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.67,
+      "duration_days": 30
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-051",
+    "title": "Drainage: overflow — Ward 3 Lashkar, Gwalior",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Gwalior",
+    "grid_cell_ids": [
+      "CELL_26.21_78.16"
+    ],
+    "complaint_count": 6,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.1667,
+    "first_seen": "2026-08-03T07:00:00+00:00",
+    "last_seen": "2026-10-18T06:15:00+00:00",
+    "risk_score": 32.7,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 6.95,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.17,
+      "duration_days": 75
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-052",
+    "title": "Drainage: blocked — Ward 14 Palasia, Indore",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.73_75.88"
+    ],
+    "complaint_count": 6,
+    "unique_count": 6,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 5,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-06-16T09:33:00+00:00",
+    "last_seen": "2026-07-22T06:44:00+00:00",
+    "risk_score": 23.6,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.94,
+      "duration_days": 35
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-053",
+    "title": "Drainage: blocked — Ward 14 Palasia, Indore",
+    "category": "Drainage",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.72_75.89"
+    ],
+    "complaint_count": 6,
+    "unique_count": 6,
+    "reopened_count": 0,
+    "repeat_after_closure_count": 5,
+    "reopen_rate": 0.0,
+    "first_seen": "2026-06-22T11:22:00+00:00",
+    "last_seen": "2026-09-08T03:18:00+00:00",
+    "risk_score": 25.9,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 0.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.28,
+      "duration_days": 77
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-054",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 6,
+    "unique_count": 5,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.5,
+    "first_seen": "2026-09-11T14:31:00+00:00",
+    "last_seen": "2026-10-12T13:01:00+00:00",
+    "risk_score": 44.1,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 20.83,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.67,
+      "duration_days": 30
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-055",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 6,
+    "unique_count": 6,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.1667,
+    "first_seen": "2026-06-19T10:46:00+00:00",
+    "last_seen": "2026-07-22T10:05:00+00:00",
+    "risk_score": 30.4,
+    "risk_breakdown": {
+      "volume": 1.62,
+      "reopen_rate": 6.95,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 1.78,
+      "duration_days": 32
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-056",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-06-12T03:31:00+00:00",
+    "last_seen": "2026-08-04T02:32:00+00:00",
+    "risk_score": 32.6,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 2.89,
+      "duration_days": 52
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-057",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.22_77.44"
+    ],
+    "complaint_count": 5,
+    "unique_count": 4,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 3,
+    "reopen_rate": 0.6,
+    "first_seen": "2026-06-16T02:07:00+00:00",
+    "last_seen": "2026-07-24T05:37:00+00:00",
+    "risk_score": 48.5,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 2.11,
+      "duration_days": 38
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-058",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.21_77.43"
+    ],
+    "complaint_count": 5,
+    "unique_count": 3,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-06-16T04:10:00+00:00",
+    "last_seen": "2026-06-30T01:58:00+00:00",
+    "risk_score": 30.4,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 0.72,
+      "duration_days": 13
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-059",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.21_77.43"
+    ],
+    "complaint_count": 5,
+    "unique_count": 4,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 3,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-09-04T10:37:00+00:00",
+    "last_seen": "2026-11-17T07:31:00+00:00",
+    "risk_score": 42.4,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 8.66,
+      "duration": 4.06,
+      "duration_days": 73
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-060",
+    "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Bhopal",
+    "grid_cell_ids": [
+      "CELL_23.21_77.43"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 2,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.4,
+    "first_seen": "2026-09-29T06:06:00+00:00",
+    "last_seen": "2026-11-24T06:16:00+00:00",
+    "risk_score": 53.3,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 16.67,
+      "repeat_after_closure": 20.0,
+      "recency": 12.13,
+      "duration": 3.11,
+      "duration_days": 56
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-061",
+    "title": "Water: leakage — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 3,
+    "repeat_after_closure_count": 3,
+    "reopen_rate": 0.6,
+    "first_seen": "2026-06-29T09:48:00+00:00",
+    "last_seen": "2026-08-21T09:54:00+00:00",
+    "risk_score": 49.3,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 2.94,
+      "duration_days": 53
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-062",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.90"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 4,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.8,
+    "first_seen": "2026-08-03T10:15:00+00:00",
+    "last_seen": "2026-10-21T02:38:00+00:00",
+    "risk_score": 50.7,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 25.0,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.33,
+      "duration_days": 78
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-063",
+    "title": "Water: leakage — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.90"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-08-11T06:13:00+00:00",
+    "last_seen": "2026-10-23T04:09:00+00:00",
+    "risk_score": 33.7,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 4.0,
+      "duration_days": 72
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-064",
+    "title": "Water: no supply — Ward 7 Vijay Nagar, Indore",
+    "category": "Water",
+    "department": "Urban Administration",
+    "district": "Indore",
+    "grid_cell_ids": [
+      "CELL_22.75_75.89"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 4,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-08-26T12:47:00+00:00",
+    "last_seen": "2026-10-21T09:02:00+00:00",
+    "risk_score": 32.7,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 0.0,
+      "duration": 3.06,
+      "duration_days": 55
+    },
+    "status": "active"
+  },
+  {
+    "id": "CL-065",
+    "title": "Garbage: overflowing bin — Ward 2 Freeganj, Ujjain",
+    "category": "Garbage",
+    "department": "Urban Administration",
+    "district": "Ujjain",
+    "grid_cell_ids": [
+      "CELL_23.18_75.79"
+    ],
+    "complaint_count": 5,
+    "unique_count": 5,
+    "reopened_count": 1,
+    "repeat_after_closure_count": 3,
+    "reopen_rate": 0.2,
+    "first_seen": "2026-10-13T05:11:00+00:00",
+    "last_seen": "2026-11-27T12:15:00+00:00",
+    "risk_score": 45.9,
+    "risk_breakdown": {
+      "volume": 1.35,
+      "reopen_rate": 8.33,
+      "repeat_after_closure": 20.0,
+      "recency": 13.76,
+      "duration": 2.5,
+      "duration_days": 45
+    },
+    "status": "active"
+  }
+]

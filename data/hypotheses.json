@@ -1,0 +1,4114 @@
+[
+  {
+    "id": "HYP-0001",
+    "cluster_id": "CL-001",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 108,
+    "total_count": 111,
+    "cited_complaint_ids": [
+      "CMP-03121",
+      "CMP-03124",
+      "CMP-03126",
+      "CMP-03134",
+      "CMP-03136",
+      "CMP-03135",
+      "CMP-03142",
+      "CMP-03141",
+      "CMP-03140",
+      "CMP-03143"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0002",
+    "cluster_id": "CL-001",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 111,
+    "total_count": 111,
+    "cited_complaint_ids": [
+      "CMP-03118",
+      "CMP-03121",
+      "CMP-03123",
+      "CMP-03124",
+      "CMP-03126",
+      "CMP-03134",
+      "CMP-03131",
+      "CMP-03136",
+      "CMP-03135",
+      "CMP-03142"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0003",
+    "cluster_id": "CL-002",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 89,
+    "total_count": 93,
+    "cited_complaint_ids": [
+      "CMP-03128",
+      "CMP-03133",
+      "CMP-03132",
+      "CMP-03137",
+      "CMP-03139",
+      "CMP-03144",
+      "CMP-03146",
+      "CMP-03148",
+      "CMP-03151",
+      "CMP-03156"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0004",
+    "cluster_id": "CL-002",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 93,
+    "total_count": 93,
+    "cited_complaint_ids": [
+      "CMP-03120",
+      "CMP-03122",
+      "CMP-03127",
+      "CMP-03128",
+      "CMP-03130",
+      "CMP-03133",
+      "CMP-03132",
+      "CMP-03137",
+      "CMP-03139",
+      "CMP-03144"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0005",
+    "cluster_id": "CL-003",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 80,
+    "total_count": 81,
+    "cited_complaint_ids": [
+      "CMP-02405",
+      "CMP-02411",
+      "CMP-02410",
+      "CMP-02409",
+      "CMP-02416",
+      "CMP-02419",
+      "CMP-02415",
+      "CMP-02426",
+      "CMP-02435",
+      "CMP-02442"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0006",
+    "cluster_id": "CL-003",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 77,
+    "total_count": 81,
+    "cited_complaint_ids": [
+      "CMP-02416",
+      "CMP-02419",
+      "CMP-02415",
+      "CMP-02426",
+      "CMP-02435",
+      "CMP-02442",
+      "CMP-02438",
+      "CMP-02437",
+      "CMP-02436",
+      "CMP-02461"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0007",
+    "cluster_id": "CL-004",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 78,
+    "cited_complaint_ids": [
+      "CMP-03611",
+      "CMP-03614",
+      "CMP-03617",
+      "CMP-03620",
+      "CMP-03621",
+      "CMP-03622",
+      "CMP-03624",
+      "CMP-03625",
+      "CMP-03628",
+      "CMP-03630"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0008",
+    "cluster_id": "CL-004",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 74,
+    "total_count": 78,
+    "cited_complaint_ids": [
+      "CMP-03614",
+      "CMP-03622",
+      "CMP-03624",
+      "CMP-03625",
+      "CMP-03628",
+      "CMP-03630",
+      "CMP-03635",
+      "CMP-03634",
+      "CMP-03637",
+      "CMP-03643"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0009",
+    "cluster_id": "CL-005",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 44,
+    "total_count": 45,
+    "cited_complaint_ids": [
+      "CMP-01437",
+      "CMP-03390",
+      "CMP-03399",
+      "CMP-03397",
+      "CMP-03398",
+      "CMP-03427",
+      "CMP-03422",
+      "CMP-03421",
+      "CMP-03431",
+      "CMP-03434"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0010",
+    "cluster_id": "CL-005",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 45,
+    "total_count": 45,
+    "cited_complaint_ids": [
+      "CMP-01437",
+      "CMP-03390",
+      "CMP-03399",
+      "CMP-03397",
+      "CMP-03398",
+      "CMP-03427",
+      "CMP-03425",
+      "CMP-03422",
+      "CMP-03421",
+      "CMP-03431"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0011",
+    "cluster_id": "CL-006",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 44,
+    "total_count": 44,
+    "cited_complaint_ids": [
+      "CMP-02404",
+      "CMP-02403",
+      "CMP-02414",
+      "CMP-02428",
+      "CMP-02421",
+      "CMP-02423",
+      "CMP-02449",
+      "CMP-02454",
+      "CMP-02458",
+      "CMP-02455"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0012",
+    "cluster_id": "CL-006",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 44,
+    "total_count": 44,
+    "cited_complaint_ids": [
+      "CMP-02404",
+      "CMP-02403",
+      "CMP-02414",
+      "CMP-02428",
+      "CMP-02421",
+      "CMP-02423",
+      "CMP-02449",
+      "CMP-02454",
+      "CMP-02458",
+      "CMP-02455"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0013",
+    "cluster_id": "CL-007",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 42,
+    "cited_complaint_ids": [
+      "CMP-03612",
+      "CMP-03615",
+      "CMP-03618",
+      "CMP-03619",
+      "CMP-03623",
+      "CMP-03626",
+      "CMP-03631",
+      "CMP-03638",
+      "CMP-03641",
+      "CMP-03650"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0014",
+    "cluster_id": "CL-007",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 39,
+    "total_count": 42,
+    "cited_complaint_ids": [
+      "CMP-03619",
+      "CMP-03623",
+      "CMP-03626",
+      "CMP-03631",
+      "CMP-03638",
+      "CMP-03641",
+      "CMP-03650",
+      "CMP-03654",
+      "CMP-03662",
+      "CMP-03664"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0015",
+    "cluster_id": "CL-008",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 37,
+    "total_count": 38,
+    "cited_complaint_ids": [
+      "CMP-02753",
+      "CMP-02813",
+      "CMP-02822",
+      "CMP-02827",
+      "CMP-02828",
+      "CMP-02830",
+      "CMP-02837",
+      "CMP-02859",
+      "CMP-02858",
+      "CMP-02864"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0016",
+    "cluster_id": "CL-008",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 38,
+    "total_count": 38,
+    "cited_complaint_ids": [
+      "CMP-02753",
+      "CMP-02797",
+      "CMP-02813",
+      "CMP-02822",
+      "CMP-02827",
+      "CMP-02828",
+      "CMP-02830",
+      "CMP-02837",
+      "CMP-02859",
+      "CMP-02858"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0017",
+    "cluster_id": "CL-009",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 35,
+    "total_count": 36,
+    "cited_complaint_ids": [
+      "CMP-02422",
+      "CMP-02430",
+      "CMP-02441",
+      "CMP-02447",
+      "CMP-02469",
+      "CMP-02493",
+      "CMP-02496",
+      "CMP-02502",
+      "CMP-02512",
+      "CMP-02528"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0018",
+    "cluster_id": "CL-009",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 34,
+    "total_count": 36,
+    "cited_complaint_ids": [
+      "CMP-02422",
+      "CMP-02441",
+      "CMP-02447",
+      "CMP-02469",
+      "CMP-02493",
+      "CMP-02496",
+      "CMP-02502",
+      "CMP-02512",
+      "CMP-02528",
+      "CMP-02539"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0019",
+    "cluster_id": "CL-010",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix"
+    ],
+    "supporting_count": 28,
+    "total_count": 30,
+    "cited_complaint_ids": [
+      "CMP-03834",
+      "CMP-03837",
+      "CMP-03854",
+      "CMP-03857",
+      "CMP-03864",
+      "CMP-03868",
+      "CMP-03875",
+      "CMP-03884",
+      "CMP-03887",
+      "CMP-03888"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0020",
+    "cluster_id": "CL-010",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 30,
+    "total_count": 30,
+    "cited_complaint_ids": [
+      "CMP-00487",
+      "CMP-03834",
+      "CMP-03837",
+      "CMP-03846",
+      "CMP-03854",
+      "CMP-03857",
+      "CMP-03864",
+      "CMP-03868",
+      "CMP-03875",
+      "CMP-03884"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0021",
+    "cluster_id": "CL-011",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 19,
+    "total_count": 25,
+    "cited_complaint_ids": [
+      "CMP-03383",
+      "CMP-03442",
+      "CMP-03467",
+      "CMP-03476",
+      "CMP-03492",
+      "CMP-03490",
+      "CMP-03524",
+      "CMP-03528",
+      "CMP-03535",
+      "CMP-03539"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0022",
+    "cluster_id": "CL-011",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 25,
+    "total_count": 25,
+    "cited_complaint_ids": [
+      "CMP-03383",
+      "CMP-03404",
+      "CMP-03418",
+      "CMP-03442",
+      "CMP-03467",
+      "CMP-03471",
+      "CMP-03476",
+      "CMP-03492",
+      "CMP-03506",
+      "CMP-03490"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0023",
+    "cluster_id": "CL-012",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 25,
+    "total_count": 25,
+    "cited_complaint_ids": [
+      "CMP-03125",
+      "CMP-03129",
+      "CMP-03152",
+      "CMP-03163",
+      "CMP-03169",
+      "CMP-03187",
+      "CMP-03201",
+      "CMP-03207",
+      "CMP-03217",
+      "CMP-03229"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0024",
+    "cluster_id": "CL-012",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 25,
+    "total_count": 25,
+    "cited_complaint_ids": [
+      "CMP-03125",
+      "CMP-03129",
+      "CMP-03152",
+      "CMP-03163",
+      "CMP-03169",
+      "CMP-03187",
+      "CMP-03201",
+      "CMP-03207",
+      "CMP-03217",
+      "CMP-03229"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0025",
+    "cluster_id": "CL-013",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 22,
+    "total_count": 22,
+    "cited_complaint_ids": [
+      "CMP-02758",
+      "CMP-02774",
+      "CMP-02773",
+      "CMP-02806",
+      "CMP-02818",
+      "CMP-02820",
+      "CMP-02829",
+      "CMP-02846",
+      "CMP-02885",
+      "CMP-02883"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0026",
+    "cluster_id": "CL-013",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 22,
+    "total_count": 22,
+    "cited_complaint_ids": [
+      "CMP-02758",
+      "CMP-02774",
+      "CMP-02773",
+      "CMP-02806",
+      "CMP-02818",
+      "CMP-02820",
+      "CMP-02829",
+      "CMP-02846",
+      "CMP-02885",
+      "CMP-02883"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0027",
+    "cluster_id": "CL-014",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 17,
+    "total_count": 18,
+    "cited_complaint_ids": [
+      "CMP-02763",
+      "CMP-02779",
+      "CMP-02786",
+      "CMP-02789",
+      "CMP-02824",
+      "CMP-02831",
+      "CMP-02834",
+      "CMP-02842",
+      "CMP-02852",
+      "CMP-02873"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0028",
+    "cluster_id": "CL-014",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 18,
+    "total_count": 18,
+    "cited_complaint_ids": [
+      "CMP-02760",
+      "CMP-02763",
+      "CMP-02779",
+      "CMP-02786",
+      "CMP-02789",
+      "CMP-02824",
+      "CMP-02831",
+      "CMP-02834",
+      "CMP-02842",
+      "CMP-02852"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0029",
+    "cluster_id": "CL-015",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 14,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03384",
+      "CMP-03449",
+      "CMP-03441",
+      "CMP-03464",
+      "CMP-03470",
+      "CMP-03512",
+      "CMP-03514",
+      "CMP-03511",
+      "CMP-03510",
+      "CMP-03540"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0030",
+    "cluster_id": "CL-015",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 17,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03384",
+      "CMP-03401",
+      "CMP-03402",
+      "CMP-03409",
+      "CMP-03449",
+      "CMP-03441",
+      "CMP-03464",
+      "CMP-03470",
+      "CMP-03512",
+      "CMP-03514"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0031",
+    "cluster_id": "CL-016",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 14,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03392",
+      "CMP-03400",
+      "CMP-03423",
+      "CMP-03466",
+      "CMP-03502",
+      "CMP-03516",
+      "CMP-03533",
+      "CMP-03537",
+      "CMP-03570",
+      "CMP-03558"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0032",
+    "cluster_id": "CL-016",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 17,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03392",
+      "CMP-03405",
+      "CMP-03400",
+      "CMP-03412",
+      "CMP-03417",
+      "CMP-03423",
+      "CMP-03466",
+      "CMP-03502",
+      "CMP-03516",
+      "CMP-03533"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0033",
+    "cluster_id": "CL-017",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03632",
+      "CMP-03633",
+      "CMP-03693",
+      "CMP-03720",
+      "CMP-03734",
+      "CMP-03740",
+      "CMP-03761",
+      "CMP-03780",
+      "CMP-03786",
+      "CMP-03793"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0034",
+    "cluster_id": "CL-017",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 15,
+    "total_count": 17,
+    "cited_complaint_ids": [
+      "CMP-03655",
+      "CMP-03669",
+      "CMP-03671",
+      "CMP-03693",
+      "CMP-03694",
+      "CMP-03705",
+      "CMP-03720",
+      "CMP-03734",
+      "CMP-03740",
+      "CMP-03760"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0035",
+    "cluster_id": "CL-018",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 13,
+    "total_count": 16,
+    "cited_complaint_ids": [
+      "CMP-03395",
+      "CMP-03447",
+      "CMP-03457",
+      "CMP-03454",
+      "CMP-03461",
+      "CMP-03462",
+      "CMP-03478",
+      "CMP-03481",
+      "CMP-03531",
+      "CMP-03553"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0036",
+    "cluster_id": "CL-018",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 16,
+    "total_count": 16,
+    "cited_complaint_ids": [
+      "CMP-03406",
+      "CMP-03407",
+      "CMP-03395",
+      "CMP-03416",
+      "CMP-03447",
+      "CMP-03457",
+      "CMP-03454",
+      "CMP-03461",
+      "CMP-03462",
+      "CMP-03478"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0037",
+    "cluster_id": "CL-019",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 15,
+    "total_count": 16,
+    "cited_complaint_ids": [
+      "CMP-00051",
+      "CMP-03456",
+      "CMP-03465",
+      "CMP-03484",
+      "CMP-03504",
+      "CMP-03517",
+      "CMP-03532",
+      "CMP-03546",
+      "CMP-03550",
+      "CMP-03567"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0038",
+    "cluster_id": "CL-019",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 16,
+    "total_count": 16,
+    "cited_complaint_ids": [
+      "CMP-03410",
+      "CMP-00051",
+      "CMP-03456",
+      "CMP-03465",
+      "CMP-03484",
+      "CMP-03504",
+      "CMP-03517",
+      "CMP-03532",
+      "CMP-03546",
+      "CMP-03550"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0039",
+    "cluster_id": "CL-020",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 14,
+    "total_count": 14,
+    "cited_complaint_ids": [
+      "CMP-02530",
+      "CMP-02536",
+      "CMP-02549",
+      "CMP-02561",
+      "CMP-02562",
+      "CMP-02571",
+      "CMP-02599",
+      "CMP-02609",
+      "CMP-02608",
+      "CMP-02610"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0040",
+    "cluster_id": "CL-020",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 14,
+    "cited_complaint_ids": [
+      "CMP-02536",
+      "CMP-02549",
+      "CMP-02561",
+      "CMP-02562",
+      "CMP-02571",
+      "CMP-02599",
+      "CMP-02634",
+      "CMP-02644",
+      "CMP-02682",
+      "CMP-02696"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0041",
+    "cluster_id": "CL-021",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 13,
+    "total_count": 13,
+    "cited_complaint_ids": [
+      "CMP-02770",
+      "CMP-02782",
+      "CMP-02788",
+      "CMP-02792",
+      "CMP-02805",
+      "CMP-02839",
+      "CMP-02848",
+      "CMP-02902",
+      "CMP-02951",
+      "CMP-02991"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0042",
+    "cluster_id": "CL-021",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 13,
+    "total_count": 13,
+    "cited_complaint_ids": [
+      "CMP-02770",
+      "CMP-02782",
+      "CMP-02788",
+      "CMP-02792",
+      "CMP-02805",
+      "CMP-02839",
+      "CMP-02848",
+      "CMP-02902",
+      "CMP-02951",
+      "CMP-02991"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0043",
+    "cluster_id": "CL-022",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 13,
+    "cited_complaint_ids": [
+      "CMP-03649",
+      "CMP-03665",
+      "CMP-03666",
+      "CMP-03678",
+      "CMP-03681",
+      "CMP-03722",
+      "CMP-03743",
+      "CMP-03749",
+      "CMP-03751",
+      "CMP-03769"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0044",
+    "cluster_id": "CL-022",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 12,
+    "total_count": 13,
+    "cited_complaint_ids": [
+      "CMP-03665",
+      "CMP-03666",
+      "CMP-03678",
+      "CMP-03681",
+      "CMP-03722",
+      "CMP-03743",
+      "CMP-03749",
+      "CMP-03751",
+      "CMP-03769",
+      "CMP-03775"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0045",
+    "cluster_id": "CL-023",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 11,
+    "total_count": 12,
+    "cited_complaint_ids": [
+      "CMP-02807",
+      "CMP-02832",
+      "CMP-02896",
+      "CMP-02950",
+      "CMP-02958",
+      "CMP-02962",
+      "CMP-02966",
+      "CMP-02968",
+      "CMP-02978",
+      "CMP-02976"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0046",
+    "cluster_id": "CL-023",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 12,
+    "total_count": 12,
+    "cited_complaint_ids": [
+      "CMP-02765",
+      "CMP-02807",
+      "CMP-02832",
+      "CMP-02896",
+      "CMP-02950",
+      "CMP-02958",
+      "CMP-02962",
+      "CMP-02966",
+      "CMP-02968",
+      "CMP-02978"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0047",
+    "cluster_id": "CL-024",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 12,
+    "total_count": 12,
+    "cited_complaint_ids": [
+      "CMP-02783",
+      "CMP-02794",
+      "CMP-02803",
+      "CMP-02811",
+      "CMP-02843",
+      "CMP-02871",
+      "CMP-02901",
+      "CMP-02920",
+      "CMP-02953",
+      "CMP-03007"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0048",
+    "cluster_id": "CL-024",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 12,
+    "total_count": 12,
+    "cited_complaint_ids": [
+      "CMP-02783",
+      "CMP-02794",
+      "CMP-02803",
+      "CMP-02811",
+      "CMP-02843",
+      "CMP-02871",
+      "CMP-02901",
+      "CMP-02920",
+      "CMP-02953",
+      "CMP-03007"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0049",
+    "cluster_id": "CL-025",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 11,
+    "total_count": 11,
+    "cited_complaint_ids": [
+      "CMP-02489",
+      "CMP-02500",
+      "CMP-02522",
+      "CMP-02521",
+      "CMP-02555",
+      "CMP-02583",
+      "CMP-02593",
+      "CMP-02636",
+      "CMP-02646",
+      "CMP-02694"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0050",
+    "cluster_id": "CL-025",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 11,
+    "total_count": 11,
+    "cited_complaint_ids": [
+      "CMP-02489",
+      "CMP-02500",
+      "CMP-02522",
+      "CMP-02521",
+      "CMP-02555",
+      "CMP-02583",
+      "CMP-02593",
+      "CMP-02636",
+      "CMP-02646",
+      "CMP-02694"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0051",
+    "cluster_id": "CL-026",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 11,
+    "cited_complaint_ids": [
+      "CMP-02838",
+      "CMP-02870",
+      "CMP-02878",
+      "CMP-02899",
+      "CMP-02919",
+      "CMP-02933",
+      "CMP-02983",
+      "CMP-03014",
+      "CMP-03045",
+      "CMP-03056"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0052",
+    "cluster_id": "CL-026",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 11,
+    "total_count": 11,
+    "cited_complaint_ids": [
+      "CMP-02800",
+      "CMP-02838",
+      "CMP-02870",
+      "CMP-02878",
+      "CMP-02899",
+      "CMP-02919",
+      "CMP-02933",
+      "CMP-02983",
+      "CMP-03014",
+      "CMP-03045"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0053",
+    "cluster_id": "CL-027",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02431",
+      "CMP-02468",
+      "CMP-02478",
+      "CMP-02527",
+      "CMP-02534",
+      "CMP-02590",
+      "CMP-02659",
+      "CMP-02652",
+      "CMP-02690",
+      "CMP-02724"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0054",
+    "cluster_id": "CL-027",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02431",
+      "CMP-02468",
+      "CMP-02478",
+      "CMP-02527",
+      "CMP-02534",
+      "CMP-02590",
+      "CMP-02659",
+      "CMP-02652",
+      "CMP-02690",
+      "CMP-02724"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0055",
+    "cluster_id": "CL-027",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "rain_spike",
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 3,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02527",
+      "CMP-02659",
+      "CMP-02652"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0056",
+    "cluster_id": "CL-028",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02604",
+      "CMP-02619",
+      "CMP-02627",
+      "CMP-02641",
+      "CMP-02643",
+      "CMP-02678",
+      "CMP-02669",
+      "CMP-02707",
+      "CMP-02738",
+      "CMP-02737"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0057",
+    "cluster_id": "CL-028",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 10,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02604",
+      "CMP-02619",
+      "CMP-02627",
+      "CMP-02641",
+      "CMP-02643",
+      "CMP-02678",
+      "CMP-02669",
+      "CMP-02707",
+      "CMP-02738",
+      "CMP-02737"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0058",
+    "cluster_id": "CL-029",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02762",
+      "CMP-02767",
+      "CMP-02780",
+      "CMP-02854",
+      "CMP-02872",
+      "CMP-02914",
+      "CMP-02917"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0059",
+    "cluster_id": "CL-029",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 9,
+    "total_count": 10,
+    "cited_complaint_ids": [
+      "CMP-02762",
+      "CMP-02780",
+      "CMP-02854",
+      "CMP-02861",
+      "CMP-02872",
+      "CMP-02889",
+      "CMP-02914",
+      "CMP-02917",
+      "CMP-02926"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0060",
+    "cluster_id": "CL-030",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03414",
+      "CMP-03432",
+      "CMP-03479",
+      "CMP-03483",
+      "CMP-03503",
+      "CMP-03491",
+      "CMP-03501"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0061",
+    "cluster_id": "CL-030",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "rain_spike",
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 3,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03385",
+      "CMP-03386",
+      "CMP-03483"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0062",
+    "cluster_id": "CL-031",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03396",
+      "CMP-03411",
+      "CMP-03426",
+      "CMP-03453",
+      "CMP-03474"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Gwalior.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Gwalior में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0063",
+    "cluster_id": "CL-031",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03396",
+      "CMP-03411",
+      "CMP-00433",
+      "CMP-03426",
+      "CMP-03433",
+      "CMP-03448",
+      "CMP-03453",
+      "CMP-03474"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0064",
+    "cluster_id": "CL-031",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 9,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03396",
+      "CMP-03411",
+      "CMP-03413",
+      "CMP-00433",
+      "CMP-03426",
+      "CMP-03433",
+      "CMP-03448",
+      "CMP-03453",
+      "CMP-03474"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0065",
+    "cluster_id": "CL-032",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03487",
+      "CMP-03485",
+      "CMP-03489",
+      "CMP-03541",
+      "CMP-03549",
+      "CMP-03551",
+      "CMP-03610"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Gwalior.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Gwalior में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0066",
+    "cluster_id": "CL-032",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03513",
+      "CMP-03541",
+      "CMP-03549",
+      "CMP-03551",
+      "CMP-03578",
+      "CMP-03610"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0067",
+    "cluster_id": "CL-032",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "rain_spike",
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 5,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03487",
+      "CMP-03485",
+      "CMP-03489",
+      "CMP-03549",
+      "CMP-03551"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0068",
+    "cluster_id": "CL-033",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-02766",
+      "CMP-02785",
+      "CMP-02876",
+      "CMP-03013",
+      "CMP-03019"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0069",
+    "cluster_id": "CL-033",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 9,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-02766",
+      "CMP-02785",
+      "CMP-02849",
+      "CMP-02876",
+      "CMP-02923",
+      "CMP-02935",
+      "CMP-02984",
+      "CMP-03013",
+      "CMP-03019"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0070",
+    "cluster_id": "CL-034",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03841",
+      "CMP-03867",
+      "CMP-03877",
+      "CMP-03881",
+      "CMP-01220"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0071",
+    "cluster_id": "CL-034",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03867",
+      "CMP-03877",
+      "CMP-03880",
+      "CMP-03881",
+      "CMP-03893",
+      "CMP-03902",
+      "CMP-01220",
+      "CMP-03908"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0072",
+    "cluster_id": "CL-034",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 9,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03841",
+      "CMP-03867",
+      "CMP-03877",
+      "CMP-03880",
+      "CMP-03881",
+      "CMP-03893",
+      "CMP-03902",
+      "CMP-01220",
+      "CMP-03908"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0073",
+    "cluster_id": "CL-035",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "generic_closure"
+    ],
+    "supporting_count": 9,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03613",
+      "CMP-03639",
+      "CMP-03640",
+      "CMP-03644",
+      "CMP-03657",
+      "CMP-03673",
+      "CMP-03698",
+      "CMP-03706",
+      "CMP-03711"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0074",
+    "cluster_id": "CL-035",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 9,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03613",
+      "CMP-03639",
+      "CMP-03640",
+      "CMP-03644",
+      "CMP-03657",
+      "CMP-03673",
+      "CMP-03698",
+      "CMP-03706",
+      "CMP-03711"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0075",
+    "cluster_id": "CL-035",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "rain_spike",
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 3,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03639",
+      "CMP-03640",
+      "CMP-03698"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0076",
+    "cluster_id": "CL-036",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03695",
+      "CMP-03708",
+      "CMP-03715",
+      "CMP-03717",
+      "CMP-03725"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0077",
+    "cluster_id": "CL-036",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 9,
+    "cited_complaint_ids": [
+      "CMP-03702",
+      "CMP-03708",
+      "CMP-03715",
+      "CMP-03717",
+      "CMP-03725",
+      "CMP-03739",
+      "CMP-03748",
+      "CMP-03750"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0078",
+    "cluster_id": "CL-037",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02408",
+      "CMP-02456",
+      "CMP-02495",
+      "CMP-02497",
+      "CMP-02547",
+      "CMP-02576",
+      "CMP-02589",
+      "CMP-02592"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0079",
+    "cluster_id": "CL-037",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02456",
+      "CMP-02495",
+      "CMP-02497",
+      "CMP-02547",
+      "CMP-02576",
+      "CMP-02589",
+      "CMP-02592"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0080",
+    "cluster_id": "CL-038",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02477",
+      "CMP-02484",
+      "CMP-02504",
+      "CMP-02514",
+      "CMP-02572",
+      "CMP-02581",
+      "CMP-02586",
+      "CMP-02614"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0081",
+    "cluster_id": "CL-038",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02484",
+      "CMP-02504",
+      "CMP-02514",
+      "CMP-02572",
+      "CMP-02581",
+      "CMP-02586",
+      "CMP-02614"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0082",
+    "cluster_id": "CL-039",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02486",
+      "CMP-02508",
+      "CMP-02548",
+      "CMP-02594",
+      "CMP-02616",
+      "CMP-02662",
+      "CMP-02663",
+      "CMP-02684"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0083",
+    "cluster_id": "CL-039",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02486",
+      "CMP-02508",
+      "CMP-02548",
+      "CMP-02594",
+      "CMP-02616",
+      "CMP-02662",
+      "CMP-02663",
+      "CMP-02684"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0084",
+    "cluster_id": "CL-040",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03518",
+      "CMP-03521",
+      "CMP-03538",
+      "CMP-03560",
+      "CMP-03595"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Gwalior.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Gwalior में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0085",
+    "cluster_id": "CL-040",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03518",
+      "CMP-03523",
+      "CMP-03538",
+      "CMP-03548",
+      "CMP-03560",
+      "CMP-03595"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0086",
+    "cluster_id": "CL-040",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03495",
+      "CMP-03518",
+      "CMP-03521",
+      "CMP-03523",
+      "CMP-03538",
+      "CMP-03548",
+      "CMP-03560",
+      "CMP-03595"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0087",
+    "cluster_id": "CL-041",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap"
+    ],
+    "supporting_count": 5,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03844",
+      "CMP-03845",
+      "CMP-01442",
+      "CMP-03870",
+      "CMP-03886"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0088",
+    "cluster_id": "CL-041",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix"
+    ],
+    "supporting_count": 7,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03844",
+      "CMP-03845",
+      "CMP-01442",
+      "CMP-03870",
+      "CMP-03882",
+      "CMP-03885",
+      "CMP-03886"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0089",
+    "cluster_id": "CL-041",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03838",
+      "CMP-03844",
+      "CMP-03845",
+      "CMP-01442",
+      "CMP-03870",
+      "CMP-03882",
+      "CMP-03885",
+      "CMP-03886"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0090",
+    "cluster_id": "CL-042",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02772",
+      "CMP-02823",
+      "CMP-02881",
+      "CMP-02888",
+      "CMP-02921",
+      "CMP-02944"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0091",
+    "cluster_id": "CL-042",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-02793",
+      "CMP-02823",
+      "CMP-02881",
+      "CMP-02888",
+      "CMP-02921",
+      "CMP-02931",
+      "CMP-02944"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0092",
+    "cluster_id": "CL-043",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03195",
+      "CMP-03202",
+      "CMP-03249",
+      "CMP-03267",
+      "CMP-03305",
+      "CMP-03341",
+      "CMP-03356"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0093",
+    "cluster_id": "CL-043",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 8,
+    "total_count": 8,
+    "cited_complaint_ids": [
+      "CMP-03188",
+      "CMP-03195",
+      "CMP-03202",
+      "CMP-03249",
+      "CMP-03267",
+      "CMP-03305",
+      "CMP-03341",
+      "CMP-03356"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained streetlight complaints in Jabalpur suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Jabalpur में लगातार Streetlight की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0094",
+    "cluster_id": "CL-044",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-02402",
+      "CMP-02406",
+      "CMP-02412",
+      "CMP-02434",
+      "CMP-02443",
+      "CMP-02448",
+      "CMP-02479"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0095",
+    "cluster_id": "CL-044",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-02434",
+      "CMP-02443",
+      "CMP-02448",
+      "CMP-02479"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0096",
+    "cluster_id": "CL-045",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 7,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-02543",
+      "CMP-02551",
+      "CMP-02554",
+      "CMP-02617",
+      "CMP-02664",
+      "CMP-02723",
+      "CMP-02736"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0097",
+    "cluster_id": "CL-045",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-02543",
+      "CMP-02554",
+      "CMP-02617",
+      "CMP-02664",
+      "CMP-02723",
+      "CMP-02736"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0098",
+    "cluster_id": "CL-046",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap"
+    ],
+    "supporting_count": 4,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-01165",
+      "CMP-03804",
+      "CMP-03813",
+      "CMP-03812"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0099",
+    "cluster_id": "CL-046",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix"
+    ],
+    "supporting_count": 5,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-03796",
+      "CMP-03804",
+      "CMP-03813",
+      "CMP-03812",
+      "CMP-03817"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0100",
+    "cluster_id": "CL-047",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-03003",
+      "CMP-03047",
+      "CMP-03046",
+      "CMP-03098"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0101",
+    "cluster_id": "CL-047",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 7,
+    "cited_complaint_ids": [
+      "CMP-03015",
+      "CMP-03047",
+      "CMP-03046",
+      "CMP-03086",
+      "CMP-03088",
+      "CMP-03098"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0102",
+    "cluster_id": "CL-048",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-02433",
+      "CMP-02494",
+      "CMP-02553",
+      "CMP-02559",
+      "CMP-02563",
+      "CMP-02620"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0103",
+    "cluster_id": "CL-048",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-02494",
+      "CMP-02553",
+      "CMP-02559",
+      "CMP-02563",
+      "CMP-02620"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0104",
+    "cluster_id": "CL-049",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03382",
+      "CMP-03381",
+      "CMP-03389",
+      "CMP-03415"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Gwalior.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Gwalior में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0105",
+    "cluster_id": "CL-049",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 3,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03415",
+      "CMP-03435",
+      "CMP-03437"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0106",
+    "cluster_id": "CL-049",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "rain_spike",
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 3,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03382",
+      "CMP-03381",
+      "CMP-03389"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0107",
+    "cluster_id": "CL-050",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03393",
+      "CMP-03394",
+      "CMP-03424",
+      "CMP-03445",
+      "CMP-03429"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Gwalior.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Gwalior में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0108",
+    "cluster_id": "CL-050",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03394",
+      "CMP-03424",
+      "CMP-03445",
+      "CMP-03429",
+      "CMP-03455"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0109",
+    "cluster_id": "CL-050",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03393",
+      "CMP-03394",
+      "CMP-03424",
+      "CMP-03445",
+      "CMP-03429",
+      "CMP-03455"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0110",
+    "cluster_id": "CL-051",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03473",
+      "CMP-01885",
+      "CMP-03515",
+      "CMP-03526"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0111",
+    "cluster_id": "CL-051",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03440",
+      "CMP-03459",
+      "CMP-03473",
+      "CMP-01885",
+      "CMP-03515",
+      "CMP-03526"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0112",
+    "cluster_id": "CL-052",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03852",
+      "CMP-03850",
+      "CMP-03855",
+      "CMP-03871"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0113",
+    "cluster_id": "CL-052",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03852",
+      "CMP-03850",
+      "CMP-03855",
+      "CMP-03871",
+      "CMP-03872"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0114",
+    "cluster_id": "CL-052",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03842",
+      "CMP-03852",
+      "CMP-03850",
+      "CMP-03855",
+      "CMP-03871",
+      "CMP-03872"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0115",
+    "cluster_id": "CL-053",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03847",
+      "CMP-03869",
+      "CMP-03883",
+      "CMP-03901",
+      "CMP-03903"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0116",
+    "cluster_id": "CL-053",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix"
+    ],
+    "supporting_count": 5,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03869",
+      "CMP-03883",
+      "CMP-03901",
+      "CMP-03903",
+      "CMP-03912"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0117",
+    "cluster_id": "CL-053",
+    "label": "Stormwater runoff bottleneck or silted drain chamber",
+    "evidence_tags": [
+      "wide_spread_in_area"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03847",
+      "CMP-03869",
+      "CMP-03883",
+      "CMP-03901",
+      "CMP-03903",
+      "CMP-03912"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaint spikes align with rainfall dates, indicating undersized drainage capacity or silted storm chambers.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: बारिश की तारीखों के बाद शिकायतों में उछाल देखा गया है, जो नाले में गाद जमा होने या जल निकासी क्षमता की कमी का संकेत है।",
+    "verify_checklist": [
+      "verify: inspect primary storm chamber for silt/plastic blockage",
+      "verify: check pre-monsoon desilting completion log for this ward"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0118",
+    "cluster_id": "CL-054",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03023",
+      "CMP-03032",
+      "CMP-03064",
+      "CMP-03074"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0119",
+    "cluster_id": "CL-054",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 6,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03005",
+      "CMP-03018",
+      "CMP-03023",
+      "CMP-03032",
+      "CMP-03064",
+      "CMP-03074"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0120",
+    "cluster_id": "CL-055",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03629",
+      "CMP-03636",
+      "CMP-03647",
+      "CMP-03648"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0121",
+    "cluster_id": "CL-055",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 6,
+    "cited_complaint_ids": [
+      "CMP-03636",
+      "CMP-03647",
+      "CMP-03648",
+      "CMP-03658"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0122",
+    "cluster_id": "CL-056",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02418",
+      "CMP-02460",
+      "CMP-02464",
+      "CMP-02513",
+      "CMP-02537"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0123",
+    "cluster_id": "CL-056",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02460",
+      "CMP-02464",
+      "CMP-02513",
+      "CMP-02537"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0124",
+    "cluster_id": "CL-057",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02424",
+      "CMP-02425",
+      "CMP-02483",
+      "CMP-02491",
+      "CMP-02507"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0125",
+    "cluster_id": "CL-057",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02424",
+      "CMP-02425",
+      "CMP-02483",
+      "CMP-02491",
+      "CMP-02507"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0126",
+    "cluster_id": "CL-058",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02427",
+      "CMP-02451",
+      "CMP-02446",
+      "CMP-02453"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0127",
+    "cluster_id": "CL-058",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02451",
+      "CMP-02446",
+      "CMP-00699",
+      "CMP-02453"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0128",
+    "cluster_id": "CL-059",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02613",
+      "CMP-02611",
+      "CMP-02668",
+      "CMP-02720",
+      "CMP-02742"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0129",
+    "cluster_id": "CL-059",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 3,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02668",
+      "CMP-02720",
+      "CMP-02742"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0130",
+    "cluster_id": "CL-060",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02677",
+      "CMP-02700",
+      "CMP-02714",
+      "CMP-02732",
+      "CMP-02747"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Bhopal.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Bhopal में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0131",
+    "cluster_id": "CL-060",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02677",
+      "CMP-02700",
+      "CMP-02714",
+      "CMP-02732",
+      "CMP-02747"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0132",
+    "cluster_id": "CL-061",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02819",
+      "CMP-02879",
+      "CMP-02939",
+      "CMP-02956"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0133",
+    "cluster_id": "CL-061",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02815",
+      "CMP-02819",
+      "CMP-02879",
+      "CMP-02939",
+      "CMP-02956"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0134",
+    "cluster_id": "CL-062",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02911",
+      "CMP-02955",
+      "CMP-02980",
+      "CMP-03039",
+      "CMP-03096"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0135",
+    "cluster_id": "CL-062",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02911",
+      "CMP-02955",
+      "CMP-02980",
+      "CMP-03039",
+      "CMP-03096"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0136",
+    "cluster_id": "CL-063",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02997",
+      "CMP-02999",
+      "CMP-03044",
+      "CMP-03099"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0137",
+    "cluster_id": "CL-063",
+    "label": "Chronic capacity shortfall or recurring infrastructure wear",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 5,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02936",
+      "CMP-02997",
+      "CMP-02999",
+      "CMP-03044",
+      "CMP-03099"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Sustained water complaints in Indore suggest existing infrastructure capacity is below local demand.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: Indore में लगातार Water की शिकायतें मौजूदा बुनियादी ढांचे की क्षमता में कमी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: audit asset capacity vs current household count in this grid cell",
+      "verify: check maintenance schedule and pressure/load readings"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0138",
+    "cluster_id": "CL-064",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 3,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-02971",
+      "CMP-03000",
+      "CMP-03097"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Indore.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Indore में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0139",
+    "cluster_id": "CL-064",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-03000",
+      "CMP-03052",
+      "CMP-03087",
+      "CMP-03097"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0140",
+    "cluster_id": "CL-065",
+    "label": "Missed scheduled collection beat on specific weekdays",
+    "evidence_tags": [
+      "weekday_gap",
+      "generic_closure"
+    ],
+    "supporting_count": 3,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-03754",
+      "CMP-03756",
+      "CMP-03777"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Complaints cluster on specific weekdays, suggesting a missed door-to-door collection route or vehicle breakdown in Ujjain.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सप्ताह के विशेष दिनों में केंद्रित हैं, जो Ujjain में कचरा संग्रहण रूट छूटने या वाहन खराबी का संकेत देती हैं।",
+    "verify_checklist": [
+      "verify: check GPS & route logs for collection vehicles on peak complaint weekdays",
+      "verify: inspect contractor attendance and backup vehicle deployment records"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  },
+  {
+    "id": "HYP-0141",
+    "cluster_id": "CL-065",
+    "label": "Superficial closure or non-durable field repair",
+    "evidence_tags": [
+      "fail_after_fix",
+      "generic_closure"
+    ],
+    "supporting_count": 4,
+    "total_count": 5,
+    "cited_complaint_ids": [
+      "CMP-03756",
+      "CMP-03768",
+      "CMP-03777",
+      "CMP-03792"
+    ],
+    "summary_en": "Hypothesis — suggestion only: Tickets are closed with generic remarks and reappear within 30 days, suggesting temporary patches or closure without field verification.",
+    "summary_hi": "परिकल्पना — केवल सुझाव: शिकायतें सामान्य टिप्पणी के साथ बंद की जा रही हैं और 30 दिनों के भीतर पुनः आ रही हैं, जो अस्थायी मरम्मत या बिना जांच निस्तारण का संकेत है।",
+    "verify_checklist": [
+      "verify: check contractor logs and component replacement invoices for repeat poles/lines",
+      "verify: require photo/field-test closure remark instead of generic 'disposed'"
+    ],
+    "officer_decision": "pending",
+    "officer_note": null,
+    "decided_at": null
+  }
+]

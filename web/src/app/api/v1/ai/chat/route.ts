@@ -1,0 +1,159 @@
+import fs from "fs";
+import path from "path";
+import { NextRequest, NextResponse } from "next/server";
+import { appendAuditLog, DATA_DIR } from "@/lib/gripStore";
+import { callGemini } from "@/lib/gemini";
+import { isGripQuery, PageContext, retrieveGripContext } from "@/lib/rag";
+
+export interface StoredMessage {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  timestamp: string;
+  mode?: "grip_rag" | "general";
+  model?: string;
+  data_sources?: string[];
+  related_cluster_ids?: string[];
+  related_complaint_ids?: string[];
+  evidence_snippets?: Array<{ id: string; title: string; summary: string }>;
+  is_demo_data?: boolean;
+  feedback?: "up" | "down" | null;
+}
+
+export interface ConversationRecord {
+  id: string;
+  title: string;
+  updated_at: string;
+  messages: StoredMessage[];
+}
+
+const CONV_PATH = path.join(DATA_DIR, "ai_conversations.json");
+
+function readConversations(): ConversationRecord[] {
+  if (!fs.existsSync(CONV_PATH)) return [];
+  return JSON.parse(fs.readFileSync(CONV_PATH, "utf-8")) as ConversationRecord[];
+}
+
+function writeConversations(items: ConversationRecord[]): void {
+  fs.writeFileSync(CONV_PATH, JSON.stringify(items, null, 2), "utf-8");
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = (await req.json()) as {
+      question: string;
+      conversation_id?: string;
+      context?: PageContext;
+    };
+
+    const question = (body.question || "").trim();
+    if (!question) {
+      return NextResponse.json({ error: "Question is required." }, { status: 400 });
+    }
+    if (question.length > 4000) {
+      return NextResponse.json({ error: "Question exceeds 4000 character limit." }, { status: 400 });
+    }
+
+    const gripMode = isGripQuery(question, body.context);
+    const nowIso = new Date().toISOString();
+
+    let systemPrompt = "";
+    let userPrompt = question;
+    let ragResult: ReturnType<typeof retrieveGripContext> | null = null;
+
+    if (gripMode) {
+      ragResult = retrieveGripContext(question, body.context);
+      systemPrompt = [
+        "You are GRIP Intelligence, the AI assistant for the GRIP (Grievance Root-Cause Intelligence & Repeat-Complaint Prevention) platform.",
+        "Answer using ONLY the retrieved GRIP context below.",
+        "Rules:",
+        "1. Cite exact Cluster IDs (e.g., CL-001), Complaint IDs (e.g., CMP-00012), and Intervention IDs when referencing records.",
+        "2. Never invent complaint IDs, statistics, officer actions, or department responsibilities.",
+        "3. Present root causes as AI-generated hypotheses requiring officer verification, never as confirmed facts.",
+        "4. Never name or blame individual officers or citizens.",
+        "5. If the retrieved context does not contain the requested information, state clearly that it is unavailable.",
+      ].join(" ");
+
+      userPrompt = JSON.stringify({
+        question,
+        page_context: body.context || {},
+        retrieved_documents: ragResult.docs.map((d) => ({
+          id: d.id,
+          source: d.source,
+          title: d.title,
+          content: d.content,
+        })),
+      });
+    } else {
+      systemPrompt =
+        "You are GRIP Intelligence operating in General AI Assistant mode. Answer the user's question clearly, accurately, and concisely (including code or technical explanations in Markdown when helpful). Do not invent any GRIP grievance data.";
+    }
+
+    const gemini = await callGemini(systemPrompt, userPrompt, 900);
+    if (!gemini.ok || !gemini.text) {
+      return NextResponse.json(
+        { error: gemini.error || "AI request failed." },
+        { status: gemini.statusCode || 502 }
+      );
+    }
+
+    const userMsg: StoredMessage = {
+      id: `MSG-U-${Date.now()}`,
+      role: "user",
+      text: question,
+      timestamp: nowIso,
+    };
+
+    const assistantMsg: StoredMessage = {
+      id: `MSG-A-${Date.now() + 1}`,
+      role: "assistant",
+      text: gemini.text,
+      timestamp: new Date().toISOString(),
+      mode: gripMode ? "grip_rag" : "general",
+      model: gemini.model,
+      data_sources: ragResult ? ragResult.dataSources : ["General Knowledge (Gemini)"],
+      related_cluster_ids: ragResult ? ragResult.relatedClusterIds : [],
+      related_complaint_ids: ragResult ? ragResult.relatedComplaintIds : [],
+      evidence_snippets: ragResult
+        ? ragResult.docs.slice(0, 4).map((d) => ({
+            id: d.id,
+            title: d.title,
+            summary: d.content.slice(0, 220),
+          }))
+        : [],
+      is_demo_data: ragResult ? !ragResult.hasUploadedData : false,
+      feedback: null,
+    };
+
+    // Persist conversation
+    const convs = readConversations();
+    const convId = body.conversation_id || `CONV-${Date.now()}`;
+    const idx = convs.findIndex((c) => c.id === convId);
+    if (idx >= 0) {
+      convs[idx].messages.push(userMsg, assistantMsg);
+      convs[idx].updated_at = assistantMsg.timestamp;
+    } else {
+      convs.unshift({
+        id: convId,
+        title: question.slice(0, 50),
+        updated_at: assistantMsg.timestamp,
+        messages: [userMsg, assistantMsg],
+      });
+    }
+    writeConversations(convs.slice(0, 25));
+
+    appendAuditLog("ai_chat", "ai_conversations", convId, null, {
+      mode: assistantMsg.mode,
+      model: gemini.model,
+      question_preview: question.slice(0, 80),
+      related_clusters: assistantMsg.related_cluster_ids,
+    });
+
+    return NextResponse.json({
+      conversation_id: convId,
+      message: assistantMsg,
+    });
+  } catch {
+    return NextResponse.json({ error: "Invalid chat request." }, { status: 400 });
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "similarity_threshold": 0.81,
+  "duplicate_threshold": 0.92,
+  "repeat_window_days": 30,
+  "matching_radius_km": 2
+}

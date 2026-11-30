@@ -1,0 +1,372 @@
+"use client";
+
+import React, { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutDashboard,
+  Repeat,
+  ClipboardCheck,
+  BarChart3,
+  Search,
+  ShieldAlert,
+  UserCheck,
+  Languages,
+  UploadCloud,
+  Bot,
+} from "lucide-react";
+import { AssistantDrawer } from "@/components/AssistantDrawer";
+import { GripLogo } from "@/components/GripLogo";
+import { DICT } from "@/lib/i18n";
+
+export type Language = "en" | "hi";
+
+interface AppShellContextValue {
+  search: string;
+  setSearch: (v: string) => void;
+  district: string;
+  setDistrict: (v: string) => void;
+  service: string;
+  setService: (v: string) => void;
+  dateRange: string;
+  setDateRange: (v: string) => void;
+  lang: Language;
+  setLang: (v: Language) => void;
+  shadowMode: boolean;
+  setShadowMode: (v: boolean) => void;
+  openAssistant: (initialPrompt?: string) => void;
+}
+
+const AppShellContext = createContext<AppShellContextValue>({
+  search: "",
+  setSearch: () => {},
+  district: "all",
+  setDistrict: () => {},
+  service: "all",
+  setService: () => {},
+  dateRange: "30d",
+  setDateRange: () => {},
+  lang: "en",
+  setLang: () => {},
+  shadowMode: true,
+  setShadowMode: () => {},
+  openAssistant: () => {},
+});
+
+export function useAppShell() {
+  return useContext(AppShellContext);
+}
+
+const NAV_ITEMS = [
+  { href: "/", labelEn: "Overview", labelHi: "सारांश", icon: LayoutDashboard },
+  {
+    href: "/repeat-intelligence",
+    labelEn: "Repeat Intelligence",
+    labelHi: "पुनरावृत्ति विश्लेषण",
+    icon: Repeat,
+  },
+  {
+    href: "/interventions",
+    labelEn: "Interventions",
+    labelHi: "हस्तक्षेप",
+    icon: ClipboardCheck,
+  },
+  { href: "/analytics", labelEn: "Analytics", labelHi: "एनालिटिक्स", icon: BarChart3 },
+  { href: "/upload", labelEn: "CSV Upload", labelHi: "CSV अपलोड", icon: UploadCloud },
+];
+
+const DISTRICTS = ["all", "Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain"];
+const SERVICES = [
+  { value: "all", label: "All Services" },
+  { value: "Garbage", label: "Sanitation (Garbage)" },
+  { value: "Water", label: "Water Supply" },
+  { value: "Drainage", label: "Drainage" },
+  { value: "Streetlight", label: "Street Lighting" },
+];
+
+function getPageMeta(pathname: string, lang: Language) {
+  if (pathname === "/") {
+    return {
+      title: lang === "en" ? "Overview" : "सारांश",
+      breadcrumb: lang === "en" ? "GRIP / Overview" : "GRIP / सारांश",
+    };
+  }
+  if (pathname.startsWith("/repeat-intelligence")) {
+    return {
+      title: lang === "en" ? "Repeat Intelligence" : "पुनरावृत्ति विश्लेषण",
+      breadcrumb:
+        lang === "en"
+          ? "GRIP / Repeat Intelligence"
+          : "GRIP / पुनरावृत्ति विश्लेषण",
+    };
+  }
+  if (pathname.startsWith("/clusters/")) {
+    const id = pathname.split("/clusters/")[1] || "";
+    return {
+      title: lang === "en" ? `Cluster ${id}` : `क्लस्टर ${id}`,
+      breadcrumb:
+        lang === "en"
+          ? `GRIP / Repeat Intelligence / ${id}`
+          : `GRIP / पुनरावृत्ति विश्लेषण / ${id}`,
+    };
+  }
+  if (pathname.startsWith("/interventions")) {
+    return {
+      title: lang === "en" ? "Interventions" : "हस्तक्षेप",
+      breadcrumb: lang === "en" ? "GRIP / Interventions" : "GRIP / हस्तक्षेप",
+    };
+  }
+  if (pathname.startsWith("/analytics")) {
+    return {
+      title: lang === "en" ? "Analytics" : "एनालिटिक्स",
+      breadcrumb: lang === "en" ? "GRIP / Analytics" : "GRIP / एनालिटिक्स",
+    };
+  }
+  if (pathname.startsWith("/upload")) {
+    return {
+      title: lang === "en" ? "Import Grievance Data" : "शिकायत डेटा अपलोड",
+      breadcrumb: lang === "en" ? "GRIP / CSV Upload" : "GRIP / CSV अपलोड",
+    };
+  }
+  return { title: "GRIP", breadcrumb: "GRIP" };
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [search, setSearch] = useState("");
+  const [district, setDistrict] = useState("all");
+  const [service, setService] = useState("all");
+  const [dateRange, setDateRange] = useState("30d");
+  const [lang, setLang] = useState<Language>("en");
+  const [shadowMode, setShadowMode] = useState(true);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [initialPrompt, setInitialPrompt] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    fetch("/api/settings")
+      .then((r) => r.json())
+      .then((d) => {
+        if (typeof d.settings?.shadow_mode_enabled === "boolean") {
+          setShadowMode(d.settings.shadow_mode_enabled);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  function openAssistant(prompt?: string) {
+    if (prompt) setInitialPrompt(prompt);
+    setAssistantOpen(true);
+  }
+
+  const { title, breadcrumb } = getPageMeta(pathname, lang);
+  const t = DICT[lang];
+
+  return (
+    <AppShellContext.Provider
+      value={{
+        search,
+        setSearch,
+        district,
+        setDistrict,
+        service,
+        setService,
+        dateRange,
+        setDateRange,
+        lang,
+        setLang,
+        shadowMode,
+        setShadowMode,
+        openAssistant,
+      }}
+    >
+      <div className="flex min-h-screen bg-[#FAFAF9] text-[#252525]">
+        {/* Left Sidebar (#202020) */}
+        <aside className="w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden">
+          <div>
+            <div className="px-4 py-4 border-b border-neutral-800 flex items-center gap-3">
+              <GripLogo size={36} />
+              <div>
+                <div className="text-sm font-bold tracking-tight text-white">
+                  {t.brandTitle}
+                </div>
+                <div className="text-[11px] text-neutral-400">
+                  {t.brandSubtitle}
+                </div>
+              </div>
+            </div>
+
+            <nav aria-label="Primary navigation" className="p-3 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href) ||
+                      (item.href === "/repeat-intelligence" &&
+                        pathname.startsWith("/clusters/"));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732] ${
+                      active
+                        ? "bg-[#D97732] text-white"
+                        : "text-neutral-300 hover:bg-neutral-800 hover:text-white"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === "en" ? item.labelEn : item.labelHi}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="px-3 mt-4">
+              <button
+                type="button"
+                onClick={() => openAssistant()}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium bg-neutral-800 text-[#E89A5A] border border-neutral-700 hover:bg-neutral-700 transition-colors"
+              >
+                <Bot className="h-4 w-4" aria-hidden="true" />
+                <span>{t.askAi}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="p-4 border-t border-neutral-800 text-xs text-neutral-400 space-y-1">
+            <div className="font-medium text-neutral-200">{t.brandSubtitle}</div>
+            <div>5 Pilot Districts • {shadowMode ? "Shadow Mode" : "Active Review"}</div>
+          </div>
+        </aside>
+
+        {/* Main Content Area */}
+        <div className="flex-1 flex flex-col min-w-0">
+          {/* Persistent Shadow-Mode Banner */}
+          <div
+            role="status"
+            className="bg-[#FFF7F0] border-b border-[#E7E5E4] px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#252525] print:hidden"
+          >
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 text-[#D97732] shrink-0" aria-hidden="true" />
+              <span>{shadowMode ? t.shadowEnabled : t.shadowDisabled}</span>
+            </div>
+            <Link
+              href="/analytics#shadow-mode"
+              className="text-[#D97732] font-semibold hover:underline"
+            >
+              {t.configureShadow}
+            </Link>
+          </div>
+
+          {/* Top Bar */}
+          <header className="bg-white border-b border-[#E7E5E4] px-6 py-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
+            <div>
+              <div className="text-xs text-[#737373]">
+                {t.portalTag} • {breadcrumb}
+              </div>
+              <h1 className="text-lg font-semibold text-[#252525]">{title}</h1>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (pathname !== "/repeat-intelligence") {
+                    router.push(`/repeat-intelligence`);
+                  }
+                }}
+                className="relative"
+              >
+                <Search
+                  className="h-4 w-4 text-[#737373] absolute left-2.5 top-1/2 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  aria-label="Search clusters or complaints"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={lang === "en" ? "Search clusters, IDs..." : "क्लस्टर खोजें..."}
+                  className="pl-8 pr-3 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-[#FAFAF9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+                />
+              </form>
+
+              <select
+                aria-label="Select service department"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+              >
+                <option value="all">{t.allServices}</option>
+                <option value="Garbage">{t.svcGarbage}</option>
+                <option value="Water">{t.svcWater}</option>
+                <option value="Drainage">{t.svcDrainage}</option>
+                <option value="Streetlight">{t.svcStreetlight}</option>
+              </select>
+
+              <select
+                aria-label="Select district"
+                value={district}
+                onChange={(e) => setDistrict(e.target.value)}
+                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+              >
+                {DISTRICTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d === "all" ? t.allDistricts : d}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Select date range"
+                value={dateRange}
+                onChange={(e) => setDateRange(e.target.value)}
+                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+              >
+                <option value="7d">{t.last7d}</option>
+                <option value="30d">{t.last30d}</option>
+                <option value="90d">{t.last90d}</option>
+                <option value="180d">{t.last180d}</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setLang(lang === "en" ? "hi" : "en")}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium border border-[#E7E5E4] rounded-lg bg-white hover:bg-[#FFF7F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+                aria-label="Toggle language between English and Hindi"
+              >
+                <Languages className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+                <span>{lang === "en" ? "EN / हिंदी" : "हिंदी / EN"}</span>
+              </button>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FEF0E3] text-[#252525] rounded-lg border border-[#E7E5E4]">
+                <UserCheck className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
+                <span>{t.roleLabel}</span>
+              </div>
+            </div>
+          </header>
+
+          {/* Page Content */}
+          <main className="flex-1 p-6">{children}</main>
+
+          {/* Required Footer on every page */}
+          <footer className="border-t border-[#E7E5E4] bg-white px-6 py-3 text-xs text-[#737373] flex items-center justify-between print:hidden">
+            <span>{t.footerLeft}</span>
+            <span>{t.footerRight}</span>
+          </footer>
+        </div>
+      </div>
+
+      <AssistantDrawer
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+        district={district}
+        service={service}
+        pathname={pathname}
+        initialPrompt={initialPrompt}
+        onConsumedInitialPrompt={() => setInitialPrompt(undefined)}
+      />
+    </AppShellContext.Provider>
+  );
+}

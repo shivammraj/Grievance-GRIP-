@@ -1,0 +1,94 @@
+[
+  {
+    "id": "CONV-1796072973157",
+    "title": "Why are garbage complaints increasing in Ward 12?",
+    "updated_at": "2026-11-30T21:09:51.076Z",
+    "messages": [
+      {
+        "id": "MSG-U-1796072973156",
+        "role": "user",
+        "text": "Why are garbage complaints increasing in Ward 12?",
+        "timestamp": "2026-11-30T21:09:28.520Z"
+      },
+      {
+        "id": "MSG-A-1796072973157",
+        "role": "assistant",
+        "text": "Based on the GRIP platform data for Ward 12 Arera Colony, Bhopal, garbage-related complaints are primarily driven by missed door-to-door collection vehicles and uncollected waste accumulating over multiple days (as seen in samples like CMP-02405, CMP-02411, CMP-02422, CMP-02530, and CMP-02604 across active clusters CL-003, CL-006, CL-009, CL-020, CL-025, CL-027, CL-028, and CL-037). \n\nTo help address these repeat issues, the AI-generated hypotheses requiring officer verification include:\n\n* **Missed scheduled collection beats on specific weekdays** (Hypotheses HYP-0005, HYP-0011, HYP-0017, HYP-0039, HYP-0049, HYP-0053, HYP-0056, and HYP-0078)\n* **Superficial closure or non-durable field repairs** (Hypotheses HYP-0006, HYP-0012, HYP-0018, HYP-0040, HYP-0050, HYP-0054, HYP-0057, and HYP-0079)\n* **Stormwater runoff bottlenecks or silted drain chambers** (Hypothesis HYP-0055 in cluster CL-027)",
+        "timestamp": "2026-11-30T21:09:33.156Z",
+        "mode": "grip_rag",
+        "model": "gemini-flash-lite-latest",
+        "data_sources": [
+          "Repeat Clusters & Hypotheses"
+        ],
+        "related_cluster_ids": [
+          "CL-003",
+          "CL-006",
+          "CL-009",
+          "CL-020",
+          "CL-025",
+          "CL-027",
+          "CL-028",
+          "CL-037"
+        ],
+        "related_complaint_ids": [
+          "CMP-02405",
+          "CMP-02411",
+          "CMP-02410",
+          "CMP-02409",
+          "CMP-02416",
+          "CMP-02404",
+          "CMP-02403",
+          "CMP-02414",
+          "CMP-02428",
+          "CMP-02421"
+        ],
+        "evidence_snippets": [
+          {
+            "id": "CL-003",
+            "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+            "summary": "Cluster CL-003 in Bhopal (Garbage): 81 total, 67 unique, reopened 41, repeat<=30d 77, reopen_rate 51%, risk_score 86.4, status active. Hypotheses: HYP-0005 (pending): Missed scheduled collection beat on specific weekdays"
+          },
+          {
+            "id": "CL-006",
+            "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+            "summary": "Cluster CL-006 in Bhopal (Garbage): 44 total, 40 unique, reopened 25, repeat<=30d 42, reopen_rate 57%, risk_score 79.1, status active. Hypotheses: HYP-0011 (pending): Missed scheduled collection beat on specific weekdays"
+          },
+          {
+            "id": "CL-009",
+            "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+            "summary": "Cluster CL-009 in Bhopal (Garbage): 36 total, 34 unique, reopened 23, repeat<=30d 31, reopen_rate 64%, risk_score 73.6, status active. Hypotheses: HYP-0017 (pending): Missed scheduled collection beat on specific weekdays"
+          },
+          {
+            "id": "CL-020",
+            "title": "Garbage: missed collection — Ward 12 Arera Colony, Bhopal",
+            "summary": "Cluster CL-020 in Bhopal (Garbage): 14 total, 13 unique, reopened 3, repeat<=30d 10, reopen_rate 21%, risk_score 36.6, status active. Hypotheses: HYP-0039 (pending): Missed scheduled collection beat on specific weekdays "
+          }
+        ],
+        "is_demo_data": true,
+        "feedback": null
+      },
+      {
+        "id": "MSG-U-1796072991076",
+        "role": "user",
+        "text": "gta 7",
+        "timestamp": "2026-11-30T21:09:48.014Z"
+      },
+      {
+        "id": "MSG-A-1796072991077",
+        "role": "assistant",
+        "text": "As of right now, **Grand Theft Auto VII (GTA 7)** does not exist, nor has it been announced by Rockstar Games. \n\nGiven Rockstar's historical development timeline, a future release of GTA 7 is likely a very long way off:\n\n* **GTA V** was released in **2013**.\n* **GTA VI** is scheduled for release in **Fall 2025** (a 12-year gap between major franchise entries).\n\nIf Rockstar maintains a similar production cycle between future installments, GTA 7 would likely not be expected until the **mid-to-late 2030s**. Currently, all focus from Rockstar Games and Take-Two Interactive is directed entirely toward the upcoming launch and support of GTA VI.",
+        "timestamp": "2026-11-30T21:09:51.076Z",
+        "mode": "general",
+        "model": "gemini-flash-lite-latest",
+        "data_sources": [
+          "General Knowledge (Gemini)"
+        ],
+        "related_cluster_ids": [],
+        "related_complaint_ids": [],
+        "evidence_snippets": [],
+        "is_demo_data": false,
+        "feedback": null
+      }
+    ]
+  }
+]
