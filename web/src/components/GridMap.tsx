@@ -197,7 +197,7 @@ export default function GridMap({
       <div
         ref={containerRef}
         style={{ height }}
-        className="w-full rounded-lg border border-slate-200 overflow-hidden bg-slate-100"
+        className="relative z-0 w-full rounded-lg border border-slate-200 overflow-hidden bg-slate-100"
         aria-label="Grid-cell repeat complaint map (~1 km cells, no exact GPS)"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">

@@ -16,6 +16,7 @@ export function SettingsDrawer({
   const [dup, setDup] = useState(0.92);
   const [win, setWin] = useState(30);
   const [rad, setRad] = useState(1.0);
+  const [shadowMode, setShadowMode] = useState(true);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
 
@@ -29,6 +30,9 @@ export function SettingsDrawer({
           setDup(d.settings.duplicate_threshold);
           setWin(d.settings.repeat_window_days);
           setRad(d.settings.matching_radius_km);
+          if (typeof d.settings.shadow_mode_enabled === "boolean") {
+            setShadowMode(d.settings.shadow_mode_enabled);
+          }
         }
       })
       .catch(() => {});
@@ -48,6 +52,7 @@ export function SettingsDrawer({
           duplicate_threshold: dup,
           repeat_window_days: win,
           matching_radius_km: rad,
+          shadow_mode_enabled: shadowMode,
           rerun,
         }),
       });
@@ -148,6 +153,22 @@ export function SettingsDrawer({
               className="w-full"
             />
           </label>
+
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-sm font-medium text-[#252525]">Shadow Mode</div>
+              <div className="text-xs text-slate-600">
+                Analyse &amp; suggest without modifying official records.
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              aria-label="Enable Shadow Mode"
+              checked={shadowMode}
+              onChange={(e) => setShadowMode(e.target.checked)}
+              className="h-4 w-4 accent-[#4F46E5] cursor-pointer"
+            />
+          </div>
 
           {msg && (
             <div className="text-xs px-3 py-2 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">

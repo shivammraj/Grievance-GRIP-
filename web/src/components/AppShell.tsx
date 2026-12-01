@@ -14,8 +14,12 @@ import {
   Languages,
   UploadCloud,
   Bot,
+  Settings,
+  LogOut,
+  LogIn,
 } from "lucide-react";
 import { AssistantDrawer } from "@/components/AssistantDrawer";
+import { SettingsDrawer } from "@/components/SettingsDrawer";
 import { GripLogo } from "@/components/GripLogo";
 import { DICT } from "@/lib/i18n";
 
@@ -35,6 +39,7 @@ interface AppShellContextValue {
   shadowMode: boolean;
   setShadowMode: (v: boolean) => void;
   openAssistant: (initialPrompt?: string) => void;
+  openSettings: () => void;
 }
 
 const AppShellContext = createContext<AppShellContextValue>({
@@ -51,6 +56,7 @@ const AppShellContext = createContext<AppShellContextValue>({
   shadowMode: true,
   setShadowMode: () => {},
   openAssistant: () => {},
+  openSettings: () => {},
 });
 
 export function useAppShell() {
@@ -141,9 +147,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>("en");
   const [shadowMode, setShadowMode] = useState(true);
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [signedOut, setSignedOut] = useState(false);
   const [initialPrompt, setInitialPrompt] = useState<string | undefined>(undefined);
 
-  useEffect(() => {
+  function loadSettings() {
     fetch("/api/settings")
       .then((r) => r.json())
       .then((d) => {
@@ -152,6 +160,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         }
       })
       .catch(() => {});
+  }
+
+  useEffect(() => {
+    loadSettings();
+    if (typeof window !== "undefined") {
+      setSignedOut(window.sessionStorage.getItem("grip_signed_out") === "1");
+    }
   }, []);
 
   function openAssistant(prompt?: string) {
@@ -159,8 +174,59 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setAssistantOpen(true);
   }
 
+  function handleLogout() {
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem("grip_signed_out", "1");
+    }
+    setSignedOut(true);
+  }
+
+  function handleSignIn() {
+    if (typeof window !== "undefined") {
+      window.sessionStorage.removeItem("grip_signed_out");
+    }
+    setSignedOut(false);
+  }
+
   const { title, breadcrumb } = getPageMeta(pathname, lang);
   const t = DICT[lang];
+
+  if (signedOut) {
+    return (
+      <div className="min-h-screen bg-[#FAFAF9] text-[#252525] flex items-center justify-center p-6">
+        <div className="w-full max-w-md rounded-xl border border-[#E7E5E4] bg-white p-8 shadow-sm space-y-6 text-center">
+          <div className="flex flex-col items-center gap-3">
+            <GripLogo size={48} />
+            <div>
+              <h1 className="text-lg font-bold text-[#252525]">{t.brandTitle}</h1>
+              <p className="text-xs text-[#737373]">{t.brandSubtitle}</p>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <h2 className="text-base font-semibold text-[#252525]">{t.signedOutTitle}</h2>
+            <p className="text-sm text-[#737373]">{t.signedOutDesc}</p>
+          </div>
+
+          <div className="rounded-lg border border-[#E7E5E4] bg-[#FEF0E3] px-3 py-2 text-xs font-medium text-[#252525] inline-flex items-center gap-1.5">
+            <UserCheck className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
+            <span>{t.roleLabel}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSignIn}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#D97732] text-white hover:bg-[#c26626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+          >
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            <span>{t.signInBtn}</span>
+          </button>
+
+          <p className="text-[11px] text-[#737373]">{t.footerLeft}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <AppShellContext.Provider
@@ -178,11 +244,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         shadowMode,
         setShadowMode,
         openAssistant,
+        openSettings: () => setSettingsOpen(true),
       }}
     >
       <div className="flex min-h-screen bg-[#FAFAF9] text-[#252525]">
         {/* Left Sidebar (#202020) */}
-        <aside className="w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden">
+        <aside className="sticky top-0 h-screen overflow-y-auto w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden">
           <div>
             <div className="px-4 py-4 border-b border-neutral-800 flex items-center gap-3">
               <GripLogo size={36} />
@@ -222,7 +289,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <div className="px-3 mt-4">
+            <div className="px-3 mt-4 space-y-2">
               <button
                 type="button"
                 onClick={() => openAssistant()}
@@ -231,36 +298,56 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Bot className="h-4 w-4" aria-hidden="true" />
                 <span>{t.askAi}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-colors"
+              >
+                <Settings className="h-4 w-4" aria-hidden="true" />
+                <span>{t.settings}</span>
+              </button>
             </div>
           </div>
 
-          <div className="p-4 border-t border-neutral-800 text-xs text-neutral-400 space-y-1">
-            <div className="font-medium text-neutral-200">{t.brandSubtitle}</div>
-            <div>5 Pilot Districts • {shadowMode ? "Shadow Mode" : "Active Review"}</div>
+          <div className="p-4 border-t border-neutral-800 text-xs text-neutral-400 space-y-2">
+            <div>
+              <div className="font-medium text-neutral-200">{t.brandSubtitle}</div>
+              <div>5 Pilot Districts • {shadowMode ? "Shadow Mode" : "Active Review"}</div>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-neutral-300 bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-colors"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.logout}</span>
+            </button>
           </div>
         </aside>
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Persistent Shadow-Mode Banner */}
-          <div
-            role="status"
-            className="bg-[#FFF7F0] border-b border-[#E7E5E4] px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#252525] print:hidden"
-          >
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-[#D97732] shrink-0" aria-hidden="true" />
-              <span>{shadowMode ? t.shadowEnabled : t.shadowDisabled}</span>
-            </div>
-            <Link
-              href="/analytics#shadow-mode"
-              className="text-[#D97732] font-semibold hover:underline"
+          <div className="sticky top-0 z-30 print:hidden">
+            {/* Persistent Shadow-Mode Banner */}
+            <div
+              role="status"
+              className="bg-[#FFF7F0] border-b border-[#E7E5E4] px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#252525]"
             >
-              {t.configureShadow}
-            </Link>
-          </div>
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 text-[#D97732] shrink-0" aria-hidden="true" />
+                <span>{shadowMode ? t.shadowEnabled : t.shadowDisabled}</span>
+              </div>
+              <Link
+                href="/analytics#shadow-mode"
+                className="text-[#D97732] font-semibold hover:underline"
+              >
+                {t.configureShadow}
+              </Link>
+            </div>
 
-          {/* Top Bar */}
-          <header className="bg-white border-b border-[#E7E5E4] px-6 py-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
+            {/* Top Bar */}
+            <header className="bg-white border-b border-[#E7E5E4] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-xs text-[#737373]">
                 {t.portalTag} • {breadcrumb}
@@ -346,6 +433,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </header>
+          </div>
 
           {/* Page Content */}
           <main className="flex-1 p-6">{children}</main>
@@ -366,6 +454,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         pathname={pathname}
         initialPrompt={initialPrompt}
         onConsumedInitialPrompt={() => setInitialPrompt(undefined)}
+      />
+
+      <SettingsDrawer
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        onSaved={() => {
+          loadSettings();
+        }}
       />
     </AppShellContext.Provider>
   );

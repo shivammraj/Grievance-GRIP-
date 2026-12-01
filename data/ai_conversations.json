@@ -1,20 +1,90 @@
 [
   {
-    "id": "CONV-1796072973157",
-    "title": "Why are garbage complaints increasing in Ward 12?",
-    "updated_at": "2026-11-30T21:09:51.076Z",
+    "id": "CONV-1796107916250",
+    "title": "How does GRIP detect repeat complaints?",
+    "updated_at": "2026-12-01T06:51:56.245Z",
     "messages": [
       {
-        "id": "MSG-U-1796072973156",
+        "id": "MSG-U-1796107916245",
         "role": "user",
-        "text": "Why are garbage complaints increasing in Ward 12?",
-        "timestamp": "2026-11-30T21:09:28.520Z"
+        "text": "How does GRIP detect repeat complaints?",
+        "timestamp": "2026-12-01T06:51:50.994Z"
       },
       {
-        "id": "MSG-A-1796072973157",
+        "id": "MSG-A-1796107916246",
         "role": "assistant",
-        "text": "Based on the GRIP platform data for Ward 12 Arera Colony, Bhopal, garbage-related complaints are primarily driven by missed door-to-door collection vehicles and uncollected waste accumulating over multiple days (as seen in samples like CMP-02405, CMP-02411, CMP-02422, CMP-02530, and CMP-02604 across active clusters CL-003, CL-006, CL-009, CL-020, CL-025, CL-027, CL-028, and CL-037). \n\nTo help address these repeat issues, the AI-generated hypotheses requiring officer verification include:\n\n* **Missed scheduled collection beats on specific weekdays** (Hypotheses HYP-0005, HYP-0011, HYP-0017, HYP-0039, HYP-0049, HYP-0053, HYP-0056, and HYP-0078)\n* **Superficial closure or non-durable field repairs** (Hypotheses HYP-0006, HYP-0012, HYP-0018, HYP-0040, HYP-0050, HYP-0054, HYP-0057, and HYP-0079)\n* **Stormwater runoff bottlenecks or silted drain chambers** (Hypothesis HYP-0055 in cluster CL-027)",
-        "timestamp": "2026-11-30T21:09:33.156Z",
+        "text": "Based on the GRIP system architecture, repeat complaints are detected through a data pipeline that includes:\n\n* **Ingestion and Bucketing:** Ingesting complaint data and bucketing them into approximately 1 km grid cells.\n* **Classification:** Multilingual classification of the complaints.\n* **Detection Metrics:** Running near-duplicate detection (within a 48-hour window with a cosine similarity $\\ge 0.92$) and repeat detection (within a 30-day window with a cosine similarity $\\ge 0.75$).\n* **Clustering:** Grouping the detected incidents using connected-component clustering.",
+        "timestamp": "2026-12-01T06:51:56.245Z",
+        "mode": "grip_rag",
+        "model": "gemini-flash-lite-latest",
+        "data_sources": [
+          "GRIP System Documentation",
+          "GRIP Analytics & Model Quality",
+          "Repeat Clusters & Hypotheses"
+        ],
+        "related_cluster_ids": [
+          "CL-001",
+          "CL-002",
+          "CL-003",
+          "CL-004",
+          "CL-005",
+          "CL-006"
+        ],
+        "related_complaint_ids": [
+          "CMP-03118",
+          "CMP-03121",
+          "CMP-03123",
+          "CMP-03124",
+          "CMP-03126",
+          "CMP-03120",
+          "CMP-03122",
+          "CMP-03127",
+          "CMP-03128",
+          "CMP-03130"
+        ],
+        "evidence_snippets": [
+          {
+            "id": "DOC-ARCH",
+            "title": "GRIP Architecture & Shadow Mode",
+            "summary": "GRIP (Grievance Root-Cause Intelligence & Repeat-Complaint Prevention) analyses MP CM Helpline 181 Urban Administration complaints across Bhopal, Indore, Jabalpur, Gwalior, and Ujjain. Pipeline: CSV/Synthetic Ingestion -"
+          },
+          {
+            "id": "DOC-METRICS",
+            "title": "Overall Dataset & Model Evaluation",
+            "summary": "Total complaints: 4000 (demonstration data). Repeat/reopened incidents: 1322 (33.1%). Active clusters: 65. Interventions: 4. Macro F1: 1 (evaluated on synthetic data). Audit log entries: 42."
+          },
+          {
+            "id": "CL-001",
+            "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+            "summary": "Cluster CL-001 in Jabalpur (Streetlight): 111 total, 97 unique, reopened 61, repeat<=30d 105, reopen_rate 55%, risk_score 97.6, status active. Hypotheses: HYP-0001 (pending): Superficial closure or non-durable field repa"
+          },
+          {
+            "id": "CL-002",
+            "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+            "summary": "Cluster CL-002 in Jabalpur (Streetlight): 93 total, 76 unique, reopened 54, repeat<=30d 87, reopen_rate 58%, risk_score 92.8, status active. Hypotheses: HYP-0003 (pending): Superficial closure or non-durable field repair"
+          }
+        ],
+        "is_demo_data": true,
+        "feedback": null
+      }
+    ]
+  },
+  {
+    "id": "CONV-1796107881958",
+    "title": "Why are garbage complaints increasing in Ward 12?",
+    "updated_at": "2026-12-01T06:51:21.955Z",
+    "messages": [
+      {
+        "id": "MSG-U-1796107881955",
+        "role": "user",
+        "text": "Why are garbage complaints increasing in Ward 12?",
+        "timestamp": "2026-12-01T06:51:15.770Z"
+      },
+      {
+        "id": "MSG-A-1796107881956",
+        "role": "assistant",
+        "text": "Based on the GRIP platform data for Ward 12 (Arera Colony, Bhopal), garbage complaints are associated with several active repeat clusters (such as CL-003, CL-006, CL-009, CL-020, CL-025, CL-027, CL-028, and CL-037) where citizens report that door-to-door garbage collection vehicles have not visited their lanes for several days (e.g., complaints like CMP-02405, CMP-02404, CMP-02422, CMP-02530, CMP-02489, CMP-02431, CMP-02604, and CMP-02408). \n\nAs AI-generated hypotheses requiring officer verification, the root causes for these repeating complaints are:\n1. **Missed scheduled collection beat on specific weekdays** (hypotheses HYP-0005, HYP-0011, HYP-0017, HYP-0039, HYP-0049, HYP-0053, HYP-0056, and HYP-0078).\n2. **Superficial closure or non-durable field repair** (hypotheses HYP-0006, HYP-0012, HYP-0018, HYP-0040, HYP-0050, HYP-0054, HYP-0057, and HYP-0079).\n3. **Stormwater runoff bottleneck or silted drain chamber** (hypothesis HYP-0055, noted in cluster CL-027).",
+        "timestamp": "2026-12-01T06:51:21.955Z",
         "mode": "grip_rag",
         "model": "gemini-flash-lite-latest",
         "data_sources": [
@@ -66,27 +136,75 @@
         ],
         "is_demo_data": true,
         "feedback": null
-      },
+      }
+    ]
+  },
+  {
+    "id": "CONV-1796107700201",
+    "title": "How does GRIP detect repeat complaints?",
+    "updated_at": "2026-12-01T06:48:20.200Z",
+    "messages": [
       {
-        "id": "MSG-U-1796072991076",
+        "id": "MSG-U-1796107700200",
         "role": "user",
-        "text": "gta 7",
-        "timestamp": "2026-11-30T21:09:48.014Z"
+        "text": "How does GRIP detect repeat complaints?",
+        "timestamp": "2026-12-01T06:47:57.765Z"
       },
       {
-        "id": "MSG-A-1796072991077",
+        "id": "MSG-A-1796107700201",
         "role": "assistant",
-        "text": "As of right now, **Grand Theft Auto VII (GTA 7)** does not exist, nor has it been announced by Rockstar Games. \n\nGiven Rockstar's historical development timeline, a future release of GTA 7 is likely a very long way off:\n\n* **GTA V** was released in **2013**.\n* **GTA VI** is scheduled for release in **Fall 2025** (a 12-year gap between major franchise entries).\n\nIf Rockstar maintains a similar production cycle between future installments, GTA 7 would likely not be expected until the **mid-to-late 2030s**. Currently, all focus from Rockstar Games and Take-Two Interactive is directed entirely toward the upcoming launch and support of GTA VI.",
-        "timestamp": "2026-11-30T21:09:51.076Z",
-        "mode": "general",
+        "text": "According to GRIP system documentation, the platform detects repeat complaints through the following pipeline steps:\n\n1. **Ingestion & Bucketing:** CSV or synthetic complaint data undergoes PII redaction and is bucketed into roughly 1 km grid cells.\n2. **Classification & Detection:** Complaints go through multilingual classification, followed by near-duplicate detection (within a 48-hour window with a cosine similarity $\\ge 0.92$) and **repeat detection** (within a 30-day window with a cosine similarity $\\ge 0.75$).\n3. **Clustering:** Complaints are grouped using connected-component clustering.",
+        "timestamp": "2026-12-01T06:48:20.200Z",
+        "mode": "grip_rag",
         "model": "gemini-flash-lite-latest",
         "data_sources": [
-          "General Knowledge (Gemini)"
+          "GRIP System Documentation",
+          "GRIP Analytics & Model Quality",
+          "Repeat Clusters & Hypotheses"
         ],
-        "related_cluster_ids": [],
-        "related_complaint_ids": [],
-        "evidence_snippets": [],
-        "is_demo_data": false,
+        "related_cluster_ids": [
+          "CL-001",
+          "CL-002",
+          "CL-003",
+          "CL-004",
+          "CL-005",
+          "CL-006"
+        ],
+        "related_complaint_ids": [
+          "CMP-03118",
+          "CMP-03121",
+          "CMP-03123",
+          "CMP-03124",
+          "CMP-03126",
+          "CMP-03120",
+          "CMP-03122",
+          "CMP-03127",
+          "CMP-03128",
+          "CMP-03130"
+        ],
+        "evidence_snippets": [
+          {
+            "id": "DOC-ARCH",
+            "title": "GRIP Architecture & Shadow Mode",
+            "summary": "GRIP (Grievance Root-Cause Intelligence & Repeat-Complaint Prevention) analyses MP CM Helpline 181 Urban Administration complaints across Bhopal, Indore, Jabalpur, Gwalior, and Ujjain. Pipeline: CSV/Synthetic Ingestion -"
+          },
+          {
+            "id": "DOC-METRICS",
+            "title": "Overall Dataset & Model Evaluation",
+            "summary": "Total complaints: 4000 (demonstration data). Repeat/reopened incidents: 1322 (33.1%). Active clusters: 65. Interventions: 4. Macro F1: 1 (evaluated on synthetic data). Audit log entries: 40."
+          },
+          {
+            "id": "CL-001",
+            "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+            "summary": "Cluster CL-001 in Jabalpur (Streetlight): 111 total, 97 unique, reopened 61, repeat<=30d 105, reopen_rate 55%, risk_score 97.6, status active. Hypotheses: HYP-0001 (pending): Superficial closure or non-durable field repa"
+          },
+          {
+            "id": "CL-002",
+            "title": "Streetlight: not working — Ward 5 Napier Town, Jabalpur",
+            "summary": "Cluster CL-002 in Jabalpur (Streetlight): 93 total, 76 unique, reopened 54, repeat<=30d 87, reopen_rate 58%, risk_score 92.8, status active. Hypotheses: HYP-0003 (pending): Superficial closure or non-durable field repair"
+          }
+        ],
+        "is_demo_data": true,
         "feedback": null
       }
     ]

@@ -1,5 +1,285 @@
 [
   {
+    "id": 43,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796107916250",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "How does GRIP detect repeat complaints?",
+      "related_clusters": [
+        "CL-001",
+        "CL-002",
+        "CL-003",
+        "CL-004",
+        "CL-005",
+        "CL-006"
+      ]
+    },
+    "created_at": "2026-12-01T06:51:56.254Z"
+  },
+  {
+    "id": 42,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796107881958",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "Why are garbage complaints increasing in Ward 12?",
+      "related_clusters": [
+        "CL-003",
+        "CL-006",
+        "CL-009",
+        "CL-020",
+        "CL-025",
+        "CL-027",
+        "CL-028",
+        "CL-037"
+      ]
+    },
+    "created_at": "2026-12-01T06:51:21.962Z"
+  },
+  {
+    "id": 41,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796107700201",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "How does GRIP detect repeat complaints?",
+      "related_clusters": [
+        "CL-001",
+        "CL-002",
+        "CL-003",
+        "CL-004",
+        "CL-005",
+        "CL-006"
+      ]
+    },
+    "created_at": "2026-12-01T06:48:20.206Z"
+  },
+  {
+    "id": 40,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "toggle_shadow_mode",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.67,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "after": {
+      "similarity_threshold": 0.67,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": false
+    },
+    "created_at": "2026-12-01T06:45:43.927Z"
+  },
+  {
+    "id": 39,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "toggle_shadow_mode",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "after": {
+      "similarity_threshold": 0.67,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "created_at": "2026-12-01T06:45:22.108Z"
+  },
+  {
+    "id": 38,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "toggle_shadow_mode",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "created_at": "2026-12-01T06:45:16.943Z"
+  },
+  {
+    "id": 37,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "toggle_shadow_mode",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "created_at": "2026-12-01T06:45:16.248Z"
+  },
+  {
+    "id": 36,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "toggle_shadow_mode",
+    "entity": "settings",
+    "entity_id": "global",
+    "before": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2
+    },
+    "after": {
+      "similarity_threshold": 0.81,
+      "duplicate_threshold": 0.92,
+      "repeat_window_days": 30,
+      "matching_radius_km": 2,
+      "shadow_mode_enabled": true
+    },
+    "created_at": "2026-12-01T06:45:14.204Z"
+  },
+  {
+    "id": 35,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796103835604",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "Why are garbage complaints increasing in Ward 12?",
+      "related_clusters": [
+        "CL-001",
+        "CL-012",
+        "CL-002",
+        "CL-043",
+        "CL-003"
+      ]
+    },
+    "created_at": "2026-12-01T06:28:45.681Z"
+  },
+  {
+    "id": 34,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796103835604",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "hii how are you",
+      "related_clusters": []
+    },
+    "created_at": "2026-12-01T05:44:59.433Z"
+  },
+  {
+    "id": 33,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796103835604",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "hsfhk",
+      "related_clusters": []
+    },
+    "created_at": "2026-12-01T05:43:55.617Z"
+  },
+  {
+    "id": 32,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796103127793",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "gta 5",
+      "related_clusters": []
+    },
+    "created_at": "2026-12-01T05:39:56.443Z"
+  },
+  {
+    "id": 31,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796103127793",
+    "before": null,
+    "after": {
+      "mode": "general",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "ritu meena",
+      "related_clusters": []
+    },
+    "created_at": "2026-12-01T05:32:07.799Z"
+  },
+  {
+    "id": 30,
+    "actor_role": "Department Officer, Urban Administration",
+    "action": "ai_chat",
+    "entity": "ai_conversations",
+    "entity_id": "CONV-1796074597499",
+    "before": null,
+    "after": {
+      "mode": "grip_rag",
+      "model": "gemini-flash-lite-latest",
+      "question_preview": "How does GRIP detect repeat complaints?",
+      "related_clusters": [
+        "CL-001",
+        "CL-002",
+        "CL-003",
+        "CL-004",
+        "CL-005",
+        "CL-006"
+      ]
+    },
+    "created_at": "2026-11-30T21:36:37.502Z"
+  },
+  {
     "id": 29,
     "actor_role": "Department Officer, Urban Administration",
     "action": "ai_chat",
