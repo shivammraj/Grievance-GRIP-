@@ -120,6 +120,7 @@ export default function OverviewPage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   async function loadOverview() {
+    await Promise.resolve();
     setLoading(true);
     setError("");
     try {
@@ -135,7 +136,7 @@ export default function OverviewPage() {
   }
 
   useEffect(() => {
-    loadOverview();
+    void Promise.resolve().then(() => loadOverview());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [district, service, dateRange, search]);
 

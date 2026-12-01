@@ -73,8 +73,9 @@ function RepeatIntelligenceContent() {
   const [category, setCategory] = useState(searchParams.get("category") || "all");
   const [risk, setRisk] = useState(searchParams.get("risk") || "all");
   const [status, setStatus] = useState(searchParams.get("status") || "all");
-  const [review, setReview] = useState(searchParams.get("review") || "all");
-  const [localSearch, setLocalSearch] = useState(globalSearch);
+  const review = searchParams.get("review") || "all";
+  const [localSearch, setLocalSearch] = useState<string | null>(null);
+  const effectiveSearch = localSearch ?? globalSearch;
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
   const [page, setPage] = useState(1);
   const pageSize = 9;
@@ -90,10 +91,6 @@ function RepeatIntelligenceContent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLocalSearch(globalSearch);
-  }, [globalSearch]);
-
-  useEffect(() => {
     const qs = new URLSearchParams();
     if (category !== "all") qs.set("category", category);
     if (risk !== "all") qs.set("risk", risk);
@@ -106,7 +103,7 @@ function RepeatIntelligenceContent() {
   }, [category, risk, status, review, router]);
 
   useEffect(() => {
-    setLoading(true);
+    let cancelled = false;
     const effectiveCategory = category !== "all" ? category : globalService;
     const qs = new URLSearchParams({
       district: globalDistrict,
@@ -114,18 +111,28 @@ function RepeatIntelligenceContent() {
       risk,
       status,
       review,
-      search: localSearch,
+      search: effectiveSearch,
     });
-    fetch(`/api/clusters?${qs.toString()}`)
+    Promise.resolve()
+      .then(() => {
+        if (!cancelled) setLoading(true);
+        return fetch(`/api/clusters?${qs.toString()}`);
+      })
       .then((r) => r.json())
       .then((d) => {
+        if (cancelled) return;
         setClusters(d.clusters || []);
         if (d.summary) setSummary(d.summary);
         setTrend(d.trend || []);
         setPage(1);
       })
-      .finally(() => setLoading(false));
-  }, [globalDistrict, globalService, category, risk, status, review, localSearch]);
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [globalDistrict, globalService, category, risk, status, review, effectiveSearch]);
 
   const sorted = useMemo(
     () => [...clusters].sort((a, b) => b.risk_score - a.risk_score),
@@ -217,7 +224,7 @@ function RepeatIntelligenceContent() {
             <input
               type="search"
               aria-label="Search clusters by ID, complaint ID, ward, description, or district"
-              value={localSearch}
+              value={effectiveSearch}
               onChange={(e) => {
                 setLocalSearch(e.target.value);
                 setSearch(e.target.value);

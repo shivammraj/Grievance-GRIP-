@@ -120,6 +120,7 @@ export default function AnalyticsPage() {
   const [auditSearch, setAuditSearch] = useState("");
 
   async function loadAnalytics() {
+    await Promise.resolve();
     setLoading(true);
     try {
       const qs = new URLSearchParams({ window: windowDays, district, service });
@@ -131,7 +132,7 @@ export default function AnalyticsPage() {
   }
 
   useEffect(() => {
-    loadAnalytics();
+    void Promise.resolve().then(() => loadAnalytics());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [windowDays, district, service]);
 

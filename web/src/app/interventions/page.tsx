@@ -66,6 +66,7 @@ export default function InterventionsPage() {
   const [loading, setLoading] = useState(true);
 
   async function loadItems() {
+    await Promise.resolve();
     setLoading(true);
     try {
       const res = await fetch("/api/interventions");
@@ -81,7 +82,7 @@ export default function InterventionsPage() {
   }
 
   useEffect(() => {
-    loadItems();
+    void Promise.resolve().then(() => loadItems());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

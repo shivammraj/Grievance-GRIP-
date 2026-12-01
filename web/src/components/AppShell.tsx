@@ -82,13 +82,6 @@ const NAV_ITEMS = [
 ];
 
 const DISTRICTS = ["all", "Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain"];
-const SERVICES = [
-  { value: "all", label: "All Services" },
-  { value: "Garbage", label: "Sanitation (Garbage)" },
-  { value: "Water", label: "Water Supply" },
-  { value: "Drainage", label: "Drainage" },
-  { value: "Streetlight", label: "Street Lighting" },
-];
 
 function getPageMeta(pathname: string, lang: Language) {
   if (pathname === "/") {
@@ -165,7 +158,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     loadSettings();
     if (typeof window !== "undefined") {
-      setSignedOut(window.sessionStorage.getItem("grip_signed_out") === "1");
+      const isSignedOut = window.sessionStorage.getItem("grip_signed_out") === "1";
+      if (isSignedOut) {
+        Promise.resolve().then(() => setSignedOut(true));
+      }
     }
   }, []);
 
@@ -248,6 +244,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       }}
     >
       <div className="flex min-h-screen bg-[#FAFAF9] text-[#252525]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#D97732] focus:text-white focus:text-xs focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {/* Left Sidebar (#202020) */}
         <aside className="sticky top-0 h-screen overflow-y-auto w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden">
           <div>
@@ -436,7 +438,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Page Content */}
-          <main className="flex-1 p-6">{children}</main>
+          <main id="main-content" className="flex-1 p-6">{children}</main>
 
           {/* Required Footer on every page */}
           <footer className="border-t border-[#E7E5E4] bg-white px-6 py-3 text-xs text-[#737373] flex items-center justify-between print:hidden">

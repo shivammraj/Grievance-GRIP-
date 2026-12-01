@@ -16,7 +16,7 @@ const HONORIFIC_RE =
 
 function redact(text: string): { clean: string; redactedCount: number } {
   let count = 0;
-  let out = text
+  const out = text
     .replace(EMAIL_RE, () => {
       count++;
       return "[EMAIL]";

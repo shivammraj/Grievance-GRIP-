@@ -118,6 +118,7 @@ export default function ClusterDetailPage() {
   const [creatingInt, setCreatingInt] = useState(false);
 
   async function loadDetail() {
+    await Promise.resolve();
     setLoading(true);
     try {
       const res = await fetch(`/api/clusters/${id}`);
@@ -131,7 +132,7 @@ export default function ClusterDetailPage() {
   }
 
   useEffect(() => {
-    loadDetail();
+    void Promise.resolve().then(() => loadDetail());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
