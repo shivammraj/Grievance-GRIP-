@@ -10,6 +10,8 @@ export const DICT = {
     askAi: "Ask GRIP AI",
     settings: "Settings",
     logout: "Logout",
+    showNavigation: "Show navigation sidebar",
+    hideNavigation: "Hide navigation sidebar",
     signedOutTitle: "Session Signed Out",
     signedOutDesc:
       "You have signed out of the GRIP Pilot workspace. Sign back in as Department Officer to resume.",
@@ -121,6 +123,8 @@ export const DICT = {
     askAi: "GRIP AI से पूछें",
     settings: "सेटिंग्स",
     logout: "लॉग आउट",
+    showNavigation: "नेविगेशन साइडबार दिखाएं",
+    hideNavigation: "नेविगेशन साइडबार छिपाएं",
     signedOutTitle: "सत्र लॉग आउट हो गया",
     signedOutDesc:
       "आप GRIP पायलट कार्यक्षेत्र से लॉग आउट हो चुके हैं। जारी रखने के लिए विभागीय अधिकारी के रूप में पुनः साइन इन करें।",

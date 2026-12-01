@@ -17,6 +17,9 @@ import {
   Settings,
   LogOut,
   LogIn,
+  PanelLeftClose,
+  PanelLeftOpen,
+  X,
 } from "lucide-react";
 import { AssistantDrawer } from "@/components/AssistantDrawer";
 import { SettingsDrawer } from "@/components/SettingsDrawer";
@@ -138,6 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [shadowMode, setShadowMode] = useState(true);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
   const [initialPrompt, setInitialPrompt] = useState<string | undefined>(undefined);
 
@@ -162,14 +166,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     loadSettings();
     if (typeof window !== "undefined") {
       const isSignedOut = window.sessionStorage.getItem("grip_signed_out") === "1";
-      if (isSignedOut) {
-        Promise.resolve().then(() => setSignedOut(true));
+      const isNarrowViewport =
+        typeof window.matchMedia === "function" && window.matchMedia("(max-width: 767px)").matches;
+      if (isSignedOut || isNarrowViewport) {
+        Promise.resolve().then(() => {
+          if (isSignedOut) setSignedOut(true);
+          if (isNarrowViewport) setSidebarOpen(false);
+        });
       }
     }
   }, []);
 
   function openAssistant(prompt?: string) {
     if (prompt) setInitialPrompt(prompt);
+    setSidebarOpen(false);
     setAssistantOpen(true);
   }
 
@@ -253,15 +263,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           Skip to main content
         </a>
+        {sidebarOpen && (
+          <div
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-black/40 md:hidden print:hidden"
+          />
+        )}
         {/* Left Sidebar (#202020) */}
-        <aside className="sticky top-0 h-screen overflow-y-auto w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden">
+        <aside
+          id="primary-sidebar"
+          aria-label="Sidebar navigation"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setSidebarOpen(false);
+              document.getElementById("sidebar-toggle-btn")?.focus();
+            }
+          }}
+          className={
+            sidebarOpen
+              ? "fixed inset-y-0 left-0 z-50 md:sticky md:top-0 md:z-auto h-screen overflow-y-auto w-64 shrink-0 bg-[#202020] text-neutral-200 flex flex-col justify-between print:hidden"
+              : "hidden"
+          }
+        >
           <div>
-            <div className="px-4 py-4 border-b border-neutral-800 flex items-center gap-3">
-              <GripLogo size={36} />
-              <div>
-                <div className="text-sm font-bold tracking-tight text-white">{t.brandTitle}</div>
-                <div className="text-[11px] text-neutral-400">{t.brandSubtitle}</div>
+            <div className="px-4 py-4 border-b border-neutral-800 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-3 min-w-0">
+                <GripLogo size={36} />
+                <div>
+                  <div className="text-sm font-bold tracking-tight text-white">{t.brandTitle}</div>
+                  <div className="text-[11px] text-neutral-400">{t.brandSubtitle}</div>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(false)}
+                aria-label={t.hideNavigation}
+                className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-neutral-400 hover:bg-neutral-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] shrink-0"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
             <nav aria-label="Primary navigation" className="p-3 space-y-1">
@@ -276,6 +317,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={() => setSidebarOpen(false)}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] ${
                       active
                         ? "bg-[#C2410C] text-white"
@@ -301,7 +343,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
               <button
                 type="button"
-                onClick={() => setSettingsOpen(true)}
+                onClick={() => {
+                  setSidebarOpen(false);
+                  setSettingsOpen(true);
+                }}
                 className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-colors"
               >
                 <Settings className="h-4 w-4" aria-hidden="true" />
@@ -348,11 +393,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* Top Bar */}
             <header className="bg-white border-b border-[#E7E5E4] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-xs text-[#525252]">
-                  {t.portalTag} • {breadcrumb}
+              <div className="flex items-center gap-3">
+                <button
+                  id="sidebar-toggle-btn"
+                  type="button"
+                  onClick={() => setSidebarOpen((prev) => !prev)}
+                  aria-label={sidebarOpen ? t.hideNavigation : t.showNavigation}
+                  aria-expanded={sidebarOpen}
+                  aria-controls="primary-sidebar"
+                  title={sidebarOpen ? t.hideNavigation : t.showNavigation}
+                  className="inline-flex items-center justify-center h-9 w-9 rounded-lg border border-[#E7E5E4] bg-[#FAFAF9] text-[#252525] hover:bg-[#FFF7F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] shrink-0"
+                >
+                  {sidebarOpen ? (
+                    <PanelLeftClose className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                  ) : (
+                    <PanelLeftOpen className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                  )}
+                </button>
+                <div>
+                  <div className="text-xs text-[#525252]">
+                    {t.portalTag} • {breadcrumb}
+                  </div>
+                  <h1 className="text-lg font-semibold text-[#252525]">{title}</h1>
                 </div>
-                <h1 className="text-lg font-semibold text-[#252525]">{title}</h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">

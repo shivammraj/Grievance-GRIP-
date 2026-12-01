@@ -206,9 +206,21 @@ describe("GRIP Accessible UI Components", () => {
     expect(screen.getByText("Skip to main content")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
 
+    const sidebar = container.querySelector("#primary-sidebar");
+    expect(sidebar).not.toHaveClass("hidden");
+    fireEvent.click(screen.getByRole("link", { name: "Repeat Intelligence" }));
+    expect(sidebar).toHaveClass("hidden");
+    fireEvent.click(screen.getByRole("button", { name: "Show navigation sidebar" }));
+    expect(sidebar).not.toHaveClass("hidden");
+
     fireEvent.click(screen.getByRole("button", { name: /Toggle language/i }));
     expect(document.documentElement.lang).toBe("hi");
     expect(await axe(container)).toHaveNoViolations();
+
+    fireEvent.click(screen.getByRole("link", { name: "हस्तक्षेप" }));
+    expect(sidebar).toHaveClass("hidden");
+    fireEvent.click(screen.getByRole("button", { name: "नेविगेशन साइडबार दिखाएं" }));
+    expect(sidebar).not.toHaveClass("hidden");
 
     fireEvent.click(screen.getByRole("button", { name: /लॉग आउट|Logout/i }));
     expect(screen.getByRole("button", { name: /पायलट कार्यक्षेत्र/i })).toBeInTheDocument();

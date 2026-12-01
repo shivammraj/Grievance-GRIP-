@@ -3,7 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const AXE_PATH = path.resolve(process.cwd(), "node_modules/axe-core/axe.min.js");
-const ROUTES = ["/", "/repeat-intelligence", "/clusters/CL-001", "/interventions", "/analytics", "/upload"];
+const ROUTES = [
+  "/",
+  "/repeat-intelligence",
+  "/clusters/CL-001",
+  "/interventions",
+  "/analytics",
+  "/upload",
+];
 
 test.describe("GRIP Core Pilot E2E Journey & Accessibility Audit", () => {
   test("Full route navigation + Cluster -> Hypothesis -> Interventions -> Analytics Simulate -> AI Assistant with zero console errors", async ({
@@ -22,9 +29,19 @@ test.describe("GRIP Core Pilot E2E Journey & Accessibility Audit", () => {
     await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
     await expect(page.getByText(/Shadow Mode/i).first()).toBeVisible();
 
+    await page
+      .locator("#primary-sidebar")
+      .getByRole("link", { name: "Repeat Intelligence" })
+      .click();
+    await expect(page.getByRole("heading", { name: /Repeat Intelligence/i })).toBeVisible();
+    await expect(page.locator("#primary-sidebar")).toBeHidden();
+    await page.locator("#sidebar-toggle-btn").click();
+    await expect(page.locator("#primary-sidebar")).toBeVisible();
+
     await page.getByRole("button", { name: /Ask GRIP AI/i }).click();
     const aiDialog = page.getByRole("dialog", { name: "GRIP Intelligence" });
     await expect(aiDialog).toBeVisible();
+    await expect(page.locator("#primary-sidebar")).toBeHidden();
     await aiDialog.getByRole("button", { name: "Find recurring water supply issues." }).click();
     await expect(aiDialog.getByText(/Water Supply/i).first()).toBeVisible();
     await page.keyboard.press("Escape");
@@ -72,7 +89,9 @@ test.describe("GRIP Core Pilot E2E Journey & Accessibility Audit", () => {
             }
           }).observe({ type: "largest-contentful-paint", buffered: true });
           new PerformanceObserver((list) => {
-            for (const entry of list.getEntries() as Array<PerformanceEntry & { value?: number; hadRecentInput?: boolean }>) {
+            for (const entry of list.getEntries() as Array<
+              PerformanceEntry & { value?: number; hadRecentInput?: boolean }
+            >) {
               if (!entry.hadRecentInput && entry.value) {
                 (window as unknown as { __gripMetrics: { cls: number } }).__gripMetrics.cls +=
                   entry.value;
@@ -89,7 +108,14 @@ test.describe("GRIP Core Pilot E2E Journey & Accessibility Audit", () => {
 
       const axeResult = await page.evaluate(async () => {
         const w = window as unknown as {
-          axe: { run: (ctx: Document, opts: unknown) => Promise<{ violations: Array<{ id: string; impact?: string; description: string }> }> };
+          axe: {
+            run: (
+              ctx: Document,
+              opts: unknown
+            ) => Promise<{
+              violations: Array<{ id: string; impact?: string; description: string }>;
+            }>;
+          };
           __gripMetrics?: { lcp: number; cls: number };
         };
         const res = await w.axe.run(document, {
@@ -99,9 +125,9 @@ test.describe("GRIP Core Pilot E2E Journey & Accessibility Audit", () => {
           violations: res.violations.map((v) => ({
             id: v.id,
             impact: v.impact,
-            nodes: (v as unknown as { nodes: Array<{ html: string; failureSummary?: string }> }).nodes.map(
-              (n) => `${n.html} :: ${n.failureSummary || ""}`
-            ),
+            nodes: (
+              v as unknown as { nodes: Array<{ html: string; failureSummary?: string }> }
+            ).nodes.map((n) => `${n.html} :: ${n.failureSummary || ""}`),
           })),
           metrics: w.__gripMetrics || { lcp: 0, cls: 0 },
         };
