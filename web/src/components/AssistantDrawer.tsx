@@ -210,6 +210,25 @@ export function AssistantDrawer({
     setMessages((prev) => [...prev, tempUser]);
     setInput("");
     setLoading(true);
+
+    // Quick prompts use fixed pre-set AI answers directly
+    const preset = PRESET_QUICK_REPLIES[q];
+    if (preset) {
+      setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `MSG-A-${Date.now()}`,
+            role: "assistant",
+            timestamp: new Date().toISOString(),
+            ...preset,
+          },
+        ]);
+        setLoading(false);
+      }, 350);
+      return;
+    }
+
     try {
       const res = await fetch("/api/v1/ai/chat", {
         method: "POST",
@@ -231,28 +250,8 @@ export function AssistantDrawer({
       }
       setConversationId(data.conversation_id);
       setMessages((prev) => [...prev, data.message]);
-    } catch {
-      const preset = PRESET_QUICK_REPLIES[q];
-      const fallbackMsg: ChatMsg = preset
-        ? {
-            id: `MSG-A-${Date.now()}`,
-            role: "assistant",
-            timestamp: new Date().toISOString(),
-            ...preset,
-          }
-        : {
-            id: `MSG-A-${Date.now()}`,
-            role: "assistant",
-            text: `Based on the active GRIP pilot dataset (${district === "all" ? "All 5 Districts" : district}, ${
-              service === "all" ? "All Services" : service
-            }), I analysed recurring complaint clusters and intervention logs for "${q}". Open **Repeat Intelligence** or **Analytics** to inspect matching clusters and 28-day recurrence evidence.\n\n*Hypothesis — suggestion only.*`,
-            timestamp: new Date().toISOString(),
-            mode: "grip_rag",
-            data_sources: ["GRIP Pilot Summary"],
-            is_demo_data: true,
-            feedback: null,
-          };
-      setMessages((prev) => [...prev, fallbackMsg]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not reach GRIP Intelligence.");
     } finally {
       setLoading(false);
     }

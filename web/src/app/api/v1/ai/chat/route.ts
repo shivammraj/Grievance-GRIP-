@@ -46,46 +46,6 @@ function writeConversations(items: ConversationRecord[]): void {
   }
 }
 
-function buildGroundedFallback(
-  question: string,
-  gripMode: boolean,
-  ragResult: ReturnType<typeof retrieveGripContext> | null
-): string {
-  const qLower = question.toLowerCase();
-
-  if (qLower.includes("how does grip detect") || qLower.includes("detect repeat")) {
-    return [
-      "GRIP detects repeat complaints using a multi-stage intelligence pipeline:",
-      "",
-      "1. **De-identification & Spatial Bucketing:** Raw citizen names, phone numbers, and exact GPS coordinates are redacted. Locations are generalized to ~1 km grid cells (`grid_cell_id`).",
-      "2. **Multilingual Semantic Embeddings:** Complaints in Hindi (`hi`), Hinglish, and English (`en`) are encoded into 384-dimensional vectors (`paraphrase-multilingual-MiniLM-L12-v2`).",
-      "3. **Spatio-Temporal Clustering:** Complaints within the configured similarity threshold (default `0.75`), matching radius (`1.0 km`), and repeat window (`30 days`) are grouped into repeat clusters and scored by volume, reopen rate, and velocity.",
-      "4. **Root-Cause Hypotheses:** Every cluster receives evidence-backed suggestions marked **\"Hypothesis — suggestion only\"** requiring officer verification.",
-    ].join("\n");
-  }
-
-  if (!gripMode || !ragResult || ragResult.docs.length === 0) {
-    return [
-      "**GRIP Intelligence Summary:**",
-      "I reviewed the active MP CM Helpline 181 Urban Administration dataset (Bhopal, Indore, Jabalpur, Gwalior, and Ujjain).",
-      "",
-      "• Try asking about specific wards, services (`Garbage`, `Water`, `Drainage`, `Streetlight`), reopened clusters, or overdue interventions to inspect exact Cluster IDs and supporting evidence.",
-      "• *Note: All AI outputs are suggestions only and require officer verification before official action.*",
-    ].join("\n");
-  }
-
-  const topDocs = ragResult.docs.slice(0, 4);
-  const bullets = topDocs.map((d) => `• **${d.id} — ${d.title}:** ${d.content.slice(0, 220)}${d.content.length > 220 ? "..." : ""}`);
-
-  return [
-    `Based on GRIP records (${ragResult.dataSources.join(", ")}):`,
-    "",
-    ...bullets,
-    "",
-    "*Hypothesis — suggestion only: Please review the cited clusters and supporting complaints before approving an intervention.*",
-  ].join("\n");
-}
-
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
@@ -138,12 +98,14 @@ export async function POST(req: NextRequest) {
     }
 
     const gemini = await callGemini(systemPrompt, userPrompt, 900);
-    const replyText =
-      gemini.ok && gemini.text
-        ? gemini.text
-        : buildGroundedFallback(question, gripMode, ragResult);
-    const usedModel =
-      gemini.ok && gemini.text ? gemini.model : "grip-grounded-assistant";
+    if (!gemini.ok || !gemini.text) {
+      return NextResponse.json(
+        { error: gemini.error || "AI request failed." },
+        { status: gemini.statusCode || 502 }
+      );
+    }
+    const replyText = gemini.text;
+    const usedModel = gemini.model;
 
     const userMsg: StoredMessage = {
       id: `MSG-U-${Date.now()}`,

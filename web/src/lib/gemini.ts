@@ -173,7 +173,7 @@ export async function callGemini(
           statusCode: resp.status,
           error: `Gemini API returned ${resp.status}: ${errBody.slice(0, 220)}`,
         };
-        if (resp.status === 503 || resp.status === 404) continue;
+        if (resp.status === 503 || resp.status === 404 || resp.status === 429) continue;
         return lastError;
       }
 
