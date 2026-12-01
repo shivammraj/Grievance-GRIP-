@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { escapeCsvCell } from "../src/lib/csv.ts";
 
 const ROOT_DIR = path.resolve(process.cwd(), "..");
 const DATA_DIR = path.join(ROOT_DIR, "data");
@@ -88,4 +89,32 @@ test("API routes do not expose raw citizen_id or unredacted PII fields", () => {
   );
   assert.ok(!overviewRoute.includes("citizen_id"), "overview route must not reference raw citizen_id");
   assert.ok(!overviewRoute.includes("phone"), "overview route must not reference raw phone");
+});
+
+test("escapeCsvCell neutralizes CSV formula injection and quotes special characters", () => {
+  assert.equal(escapeCsvCell("=CMD()"), "'=CMD()");
+  assert.equal(escapeCsvCell("+SUM(A1)"), "'+SUM(A1)");
+  assert.equal(escapeCsvCell("-1+1"), "'-1+1");
+  assert.equal(escapeCsvCell("@alert"), "'@alert");
+  assert.equal(escapeCsvCell('Ward 12, "Main"'), '"Ward 12, ""Main"""');
+  assert.equal(escapeCsvCell(null), "");
+});
+
+test("security headers, upload row limit, and skip-link accessibility are configured", () => {
+  const nextCfg = fs.readFileSync(path.join(process.cwd(), "next.config.ts"), "utf-8");
+  assert.ok(nextCfg.includes("X-Content-Type-Options"));
+  assert.ok(nextCfg.includes("X-Frame-Options"));
+  assert.ok(nextCfg.includes("Referrer-Policy"));
+
+  const uploadRoute = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "upload", "route.ts"),
+    "utf-8"
+  );
+  assert.ok(uploadRoute.includes("5000"), "upload route should enforce row limit");
+
+  const appShell = fs.readFileSync(
+    path.join(process.cwd(), "src", "components", "AppShell.tsx"),
+    "utf-8"
+  );
+  assert.ok(appShell.includes('href="#main-content"'), "AppShell should include skip-to-content link");
 });

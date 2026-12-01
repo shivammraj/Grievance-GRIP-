@@ -107,6 +107,9 @@ export async function POST(req: NextRequest) {
     if (!Array.isArray(rows) || rows.length === 0) {
       return NextResponse.json({ error: "No CSV rows provided." }, { status: 400 });
     }
+    if (rows.length > 5000) {
+      return NextResponse.json({ error: "Maximum 5000 rows per upload." }, { status: 413 });
+    }
 
     const existing = getComplaints();
     const existingIds = new Set(existing.map((c) => c.id));

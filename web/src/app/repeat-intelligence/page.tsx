@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { escapeCsvCell } from "@/lib/csv";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ResponsiveContainer,
@@ -157,7 +158,7 @@ function RepeatIntelligenceContent() {
     const rows = sorted.map((c) =>
       [
         c.id,
-        `"${c.title.replace(/"/g, '""')}"`,
+        c.title,
         c.district,
         c.category,
         c.complaint_count,
@@ -165,7 +166,9 @@ function RepeatIntelligenceContent() {
         c.reopen_rate,
         c.risk_score,
         c.status,
-      ].join(",")
+      ]
+        .map(escapeCsvCell)
+        .join(",")
     );
     const blob = new Blob([[headers.join(","), ...rows].join("\n")], {
       type: "text/csv;charset=utf-8;",

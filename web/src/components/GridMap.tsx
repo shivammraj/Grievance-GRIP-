@@ -20,6 +20,15 @@ function riskColor(risk: number): string {
   return "#16A34A";
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 interface GoogleMapsGlobal {
   maps: {
     Map: new (el: HTMLElement, opts: Record<string, unknown>) => unknown;
@@ -166,7 +175,9 @@ export default function GridMap({
 
           circle.addListener("mouseover", () => {
             info.setContent(
-              `<div style="font-size:12px"><strong>${c.grid_cell_id}</strong> (${c.district})<br/>${c.volume} complaints • Risk ${c.max_risk}</div>`
+              `<div style="font-size:12px"><strong>${escapeHtml(c.grid_cell_id)}</strong> (${escapeHtml(
+                c.district
+              )})<br/>${Number(c.volume)} complaints • Risk ${Number(c.max_risk)}</div>`
             );
             info.setPosition({ lat: c.lat, lng: c.lng });
             info.open(gmap);

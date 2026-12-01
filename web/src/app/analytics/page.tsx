@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { escapeCsvCell } from "@/lib/csv";
 import {
   ResponsiveContainer,
   BarChart,
@@ -184,7 +185,9 @@ export default function AnalyticsPage() {
   function exportCsv() {
     if (!data) return;
     const rows = data.impact_rows.map((r) =>
-      [r.id, r.cluster_id, `"${r.action}"`, r.before_28d, r.after_28d, r.pct_change].join(",")
+      [r.id, r.cluster_id, r.action, r.before_28d, r.after_28d, r.pct_change]
+        .map(escapeCsvCell)
+        .join(",")
     );
     const csv = ["id,cluster_id,action,before_28d,after_28d,pct_change", ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

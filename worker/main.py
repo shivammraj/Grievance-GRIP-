@@ -23,9 +23,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.getenv("WEB_ORIGIN", "http://localhost:3000")],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB
 
 
 @app.get("/health")
@@ -38,9 +40,12 @@ async def ingest_endpoint(file: UploadFile | None = File(default=None)) -> dict[
     """Ingest and de-identify complaints CSV. Never returns raw text or exact coordinates."""
     target_path = DATA_DIR / "complaints.csv"
     if file is not None:
+        raw = await file.read()
+        if len(raw) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Uploaded CSV exceeds 10 MB limit.")
         upload_path = DATA_DIR / "uploaded_complaints.csv"
         upload_path.parent.mkdir(parents=True, exist_ok=True)
-        upload_path.write_bytes(await file.read())
+        upload_path.write_bytes(raw)
         target_path = upload_path
 
     if not target_path.exists():
@@ -57,9 +62,12 @@ def recluster_endpoint(overrides: dict[str, Any] | None = None) -> dict[str, Any
 
 @app.post("/pipeline")
 async def full_pipeline(file: UploadFile = File(...)) -> dict[str, Any]:
+    raw = await file.read()
+    if len(raw) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Uploaded CSV exceeds 10 MB limit.")
     upload_path = DATA_DIR / "uploaded_complaints.csv"
     upload_path.parent.mkdir(parents=True, exist_ok=True)
-    upload_path.write_bytes(await file.read())
+    upload_path.write_bytes(raw)
 
     ingest_res = ingest_csv(csv_path=upload_path)
     safe_ingest = {k: v for k, v in ingest_res.items() if k != "samples"}

@@ -22,9 +22,10 @@ CONFIDENCE_CUTOFF = 0.60
 MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
 
 
-def compute_embeddings(texts: list[str], cache_path: Path = DATA_DIR / "embeddings.npy") -> tuple[np.ndarray, str]:
-    if cache_path.exists():
-        arr = np.load(cache_path)
+def compute_embeddings(texts: list[str], cache_path: Path | None = None) -> tuple[np.ndarray, str]:
+    resolved_cache = cache_path or (DATA_DIR / "embeddings.npy")
+    if resolved_cache.exists():
+        arr = np.load(resolved_cache)
         if len(arr) == len(texts):
             return arr, "cached"
 
@@ -39,12 +40,18 @@ def compute_embeddings(texts: list[str], cache_path: Path = DATA_DIR / "embeddin
         # Fast deterministic 384-dim multilingual char-ngram fallback when sentence-transformers is not installed
         vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), max_features=12000, sublinear_tf=True)
         tfidf = vec.fit_transform(texts)
-        svd = TruncatedSVD(n_components=384, random_state=42)
-        emb = normalize(svd.fit_transform(tfidf)).astype(np.float32)
+        n_comp = min(384, max(1, tfidf.shape[1] - 1), max(1, tfidf.shape[0] - 1))
+        svd = TruncatedSVD(n_components=n_comp, random_state=42)
+        reduced = normalize(svd.fit_transform(tfidf)).astype(np.float32)
+        if reduced.shape[1] < 384:
+            pad = np.zeros((reduced.shape[0], 384 - reduced.shape[1]), dtype=np.float32)
+            emb = np.hstack([reduced, pad])
+        else:
+            emb = reduced
         backend = "tfidf-char-svd-384-fallback"
 
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    np.save(cache_path, emb)
+    resolved_cache.parent.mkdir(parents=True, exist_ok=True)
+    np.save(resolved_cache, emb)
     return emb, backend
 
 

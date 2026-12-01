@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import numpy as np
 import pandas as pd
 
-from cluster import UnionFind, _parse_cell, load_settings
+import classify
+import cluster
+from cluster import UnionFind, _parse_cell, load_settings, run_clustering
 from hypothesize import extract_signals
 from ingest import normalize_text, redact_pii
 
@@ -79,3 +83,85 @@ def test_redact_pii_and_normalize_text_edge_cases() -> None:
 
     norm = normalize_text("  Kooda   nahi   utha  ")
     assert norm == "Kooda nahi utha"
+
+
+def test_end_to_end_clustering_on_synthetic_batch(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(cluster, "DATA_DIR", tmp_path)
+
+    rows = []
+    for i in range(6):
+        rows.append(
+            {
+                "id": f"CMP-{i+1}",
+                "text_redacted": "kooda gadi not coming in ward 12",
+                "language": "hinglish",
+                "category": "Garbage",
+                "subcategory": "missed collection",
+                "department": "Urban Administration",
+                "district": "Bhopal",
+                "block": "Bhopal Urban",
+                "area_name": "Ward 12",
+                "grid_cell_id": "CELL_23.22_77.43",
+                "created_at": f"2026-11-0{i+1}T10:00:00Z",
+                "closed_at": f"2026-11-0{i+1}T14:00:00Z" if i < 3 else "",
+                "status": "closed" if i < 3 else "open",
+                "closure_remark": "closed" if i < 3 else "",
+                "reopened_count": 1 if i < 2 else 0,
+                "citizen_hash": f"hash_{i % 4}",
+            }
+        )
+    csv_path = tmp_path / "complaints_classified.csv"
+    pd.DataFrame(rows).to_csv(csv_path, index=False)
+
+    # Create identical normalized embeddings so all 6 rows cluster together
+    vec = np.ones((6, 384), dtype=np.float32)
+    vec /= np.linalg.norm(vec, axis=1, keepdims=True)
+    emb_path = tmp_path / "embeddings.npy"
+    np.save(emb_path, vec)
+
+    res = run_clustering(
+        complaints_path=csv_path,
+        embeddings_path=emb_path,
+        settings_overrides={"similarity_threshold": 0.75, "repeat_window_days": 30},
+    )
+    assert res["cluster_count"] == 1
+    assert (tmp_path / "clusters.json").exists()
+    assert (tmp_path / "complaints_clustered.csv").exists()
+
+
+def test_classify_complaints_pipeline_on_synthetic_data(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(classify, "DATA_DIR", tmp_path)
+
+    rows = []
+    samples = [
+        ("Garbage", "missed collection", "garbage van not coming"),
+        ("Water", "no supply", "no water supply in tap"),
+        ("Drainage", "blocked", "drainage line blocked near market"),
+        ("Streetlight", "not working", "street light not working"),
+    ]
+    for idx in range(24):
+        cat, sub, txt = samples[idx % len(samples)]
+        rows.append(
+            {
+                "id": f"CMP-{idx+1}",
+                "text_redacted": f"{txt} zone {idx % 3}",
+                "category": cat,
+                "subcategory": sub,
+            }
+        )
+
+    in_path = tmp_path / "complaints_clean.csv"
+    out_path = tmp_path / "complaints_classified.csv"
+    pd.DataFrame(rows).to_csv(in_path, index=False)
+
+    # Pre-seed normalized orthogonal-ish embeddings per category so classify_complaints runs in <1s without downloading models
+    rng = np.random.default_rng(42)
+    bases = rng.normal(size=(4, 384)).astype(np.float32)
+    bases /= np.linalg.norm(bases, axis=1, keepdims=True)
+    emb = np.vstack([bases[i % 4] for i in range(24)])
+    np.save(tmp_path / "embeddings.npy", emb)
+
+    metrics = classify.classify_complaints(input_path=in_path, output_path=out_path)
+    assert metrics["value"] == 1.0
+    assert out_path.exists()
+    assert (tmp_path / "model_metrics.json").exists()
