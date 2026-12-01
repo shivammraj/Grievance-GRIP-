@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -15,11 +16,12 @@ from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import normalize
 
+from constants import CONFIDENCE_CUTOFF, EMBEDDING_MODEL_NAME
+
+logger = logging.getLogger("grip-worker.classify")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
-
-CONFIDENCE_CUTOFF = 0.60
-MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
+MODEL_NAME = EMBEDDING_MODEL_NAME
 
 
 def compute_embeddings(texts: list[str], cache_path: Path | None = None) -> tuple[np.ndarray, str]:
@@ -36,9 +38,12 @@ def compute_embeddings(texts: list[str], cache_path: Path | None = None) -> tupl
         emb = model.encode(texts, batch_size=64, show_progress_bar=False, normalize_embeddings=True)
         emb = np.asarray(emb, dtype=np.float32)
         backend = MODEL_NAME
-    except Exception:
+    except (ImportError, OSError, RuntimeError) as exc:
+        logger.warning("Falling back to deterministic TF-IDF SVD embeddings: %s", exc)
         # Fast deterministic 384-dim multilingual char-ngram fallback when sentence-transformers is not installed
-        vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), max_features=12000, sublinear_tf=True)
+        vec = TfidfVectorizer(
+            analyzer="char_wb", ngram_range=(3, 5), max_features=12000, sublinear_tf=True
+        )
         tfidf = vec.fit_transform(texts)
         n_comp = min(384, max(1, tfidf.shape[1] - 1), max(1, tfidf.shape[0] - 1))
         svd = TruncatedSVD(n_components=n_comp, random_state=42)
@@ -64,7 +69,9 @@ def classify_complaints(
     embeddings, backend = compute_embeddings(texts)
 
     # Combined target: category::subcategory
-    targets = (df["category"].fillna("Unknown") + "::" + df["subcategory"].fillna("unknown")).tolist()
+    targets = (
+        df["category"].fillna("Unknown") + "::" + df["subcategory"].fillna("unknown")
+    ).tolist()
     X_train, X_test, y_train, y_test = train_test_split(
         embeddings, targets, test_size=0.2, random_state=42, stratify=targets
     )
@@ -75,7 +82,9 @@ def classify_complaints(
     y_pred = clf.predict(X_test)
     macro_f1 = float(f1_score(y_test, y_pred, average="macro"))
     labels = sorted(list(set(targets)))
-    report_dict = classification_report(y_test, y_pred, labels=labels, output_dict=True, zero_division=0)
+    report_dict = classification_report(
+        y_test, y_pred, labels=labels, output_dict=True, zero_division=0
+    )
     cm = confusion_matrix(y_test, y_pred, labels=labels).tolist()
 
     # Predict on all rows + confidence cutoff

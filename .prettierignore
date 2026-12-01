@@ -1,0 +1,8 @@
+node_modules
+.next
+.venv
+data
+docs/screenshots
+coverage
+playwright-report
+test-results

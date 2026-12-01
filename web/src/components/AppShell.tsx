@@ -21,6 +21,7 @@ import {
 import { AssistantDrawer } from "@/components/AssistantDrawer";
 import { SettingsDrawer } from "@/components/SettingsDrawer";
 import { GripLogo } from "@/components/GripLogo";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { DICT } from "@/lib/i18n";
 
 export type Language = "en" | "hi";
@@ -93,10 +94,7 @@ function getPageMeta(pathname: string, lang: Language) {
   if (pathname.startsWith("/repeat-intelligence")) {
     return {
       title: lang === "en" ? "Repeat Intelligence" : "पुनरावृत्ति विश्लेषण",
-      breadcrumb:
-        lang === "en"
-          ? "GRIP / Repeat Intelligence"
-          : "GRIP / पुनरावृत्ति विश्लेषण",
+      breadcrumb: lang === "en" ? "GRIP / Repeat Intelligence" : "GRIP / पुनरावृत्ति विश्लेषण",
     };
   }
   if (pathname.startsWith("/clusters/")) {
@@ -104,9 +102,7 @@ function getPageMeta(pathname: string, lang: Language) {
     return {
       title: lang === "en" ? `Cluster ${id}` : `क्लस्टर ${id}`,
       breadcrumb:
-        lang === "en"
-          ? `GRIP / Repeat Intelligence / ${id}`
-          : `GRIP / पुनरावृत्ति विश्लेषण / ${id}`,
+        lang === "en" ? `GRIP / Repeat Intelligence / ${id}` : `GRIP / पुनरावृत्ति विश्लेषण / ${id}`,
     };
   }
   if (pathname.startsWith("/interventions")) {
@@ -134,6 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 250);
   const [district, setDistrict] = useState("all");
   const [service, setService] = useState("all");
   const [dateRange, setDateRange] = useState("30d");
@@ -143,6 +140,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [signedOut, setSignedOut] = useState(false);
   const [initialPrompt, setInitialPrompt] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
+  }, [lang]);
 
   function loadSettings() {
     fetch("/api/settings")
@@ -195,30 +198,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <GripLogo size={48} />
             <div>
               <h1 className="text-lg font-bold text-[#252525]">{t.brandTitle}</h1>
-              <p className="text-xs text-[#737373]">{t.brandSubtitle}</p>
+              <p className="text-xs text-[#525252]">{t.brandSubtitle}</p>
             </div>
           </div>
 
           <div className="space-y-1.5">
             <h2 className="text-base font-semibold text-[#252525]">{t.signedOutTitle}</h2>
-            <p className="text-sm text-[#737373]">{t.signedOutDesc}</p>
+            <p className="text-sm text-[#525252]">{t.signedOutDesc}</p>
           </div>
 
           <div className="rounded-lg border border-[#E7E5E4] bg-[#FEF0E3] px-3 py-2 text-xs font-medium text-[#252525] inline-flex items-center gap-1.5">
-            <UserCheck className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
+            <UserCheck className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
             <span>{t.roleLabel}</span>
           </div>
 
           <button
             type="button"
             onClick={handleSignIn}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#D97732] text-white hover:bg-[#c26626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#C2410C] text-white hover:bg-[#c26626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             <span>{t.signInBtn}</span>
           </button>
 
-          <p className="text-[11px] text-[#737373]">{t.footerLeft}</p>
+          <p className="text-[11px] text-[#525252]">{t.footerLeft}</p>
         </div>
       </div>
     );
@@ -227,7 +230,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <AppShellContext.Provider
       value={{
-        search,
+        search: debouncedSearch,
         setSearch,
         district,
         setDistrict,
@@ -246,7 +249,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen bg-[#FAFAF9] text-[#252525]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#D97732] focus:text-white focus:text-xs focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#C2410C] focus:text-white focus:text-xs focus:font-semibold"
         >
           Skip to main content
         </a>
@@ -256,12 +259,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="px-4 py-4 border-b border-neutral-800 flex items-center gap-3">
               <GripLogo size={36} />
               <div>
-                <div className="text-sm font-bold tracking-tight text-white">
-                  {t.brandTitle}
-                </div>
-                <div className="text-[11px] text-neutral-400">
-                  {t.brandSubtitle}
-                </div>
+                <div className="text-sm font-bold tracking-tight text-white">{t.brandTitle}</div>
+                <div className="text-[11px] text-neutral-400">{t.brandSubtitle}</div>
               </div>
             </div>
 
@@ -272,15 +271,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   item.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(item.href) ||
-                      (item.href === "/repeat-intelligence" &&
-                        pathname.startsWith("/clusters/"));
+                      (item.href === "/repeat-intelligence" && pathname.startsWith("/clusters/"));
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732] ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] ${
                       active
-                        ? "bg-[#D97732] text-white"
+                        ? "bg-[#C2410C] text-white"
                         : "text-neutral-300 hover:bg-neutral-800 hover:text-white"
                     }`}
                   >
@@ -337,12 +335,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="bg-[#FFF7F0] border-b border-[#E7E5E4] px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#252525]"
             >
               <div className="flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-[#D97732] shrink-0" aria-hidden="true" />
+                <ShieldAlert className="h-4 w-4 text-[#C2410C] shrink-0" aria-hidden="true" />
                 <span>{shadowMode ? t.shadowEnabled : t.shadowDisabled}</span>
               </div>
               <Link
                 href="/analytics#shadow-mode"
-                className="text-[#D97732] font-semibold hover:underline"
+                className="text-[#C2410C] font-semibold hover:underline"
               >
                 {t.configureShadow}
               </Link>
@@ -350,98 +348,100 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* Top Bar */}
             <header className="bg-white border-b border-[#E7E5E4] px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="text-xs text-[#737373]">
-                {t.portalTag} • {breadcrumb}
+              <div>
+                <div className="text-xs text-[#525252]">
+                  {t.portalTag} • {breadcrumb}
+                </div>
+                <h1 className="text-lg font-semibold text-[#252525]">{title}</h1>
               </div>
-              <h1 className="text-lg font-semibold text-[#252525]">{title}</h1>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (pathname !== "/repeat-intelligence") {
-                    router.push(`/repeat-intelligence`);
-                  }
-                }}
-                className="relative"
-              >
-                <Search
-                  className="h-4 w-4 text-[#737373] absolute left-2.5 top-1/2 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  aria-label="Search clusters or complaints"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={lang === "en" ? "Search clusters, IDs..." : "क्लस्टर खोजें..."}
-                  className="pl-8 pr-3 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-[#FAFAF9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
-                />
-              </form>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (pathname !== "/repeat-intelligence") {
+                      router.push(`/repeat-intelligence`);
+                    }
+                  }}
+                  className="relative"
+                >
+                  <Search
+                    className="h-4 w-4 text-[#525252] absolute left-2.5 top-1/2 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    aria-label="Search clusters or complaints"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={lang === "en" ? "Search clusters, IDs..." : "क्लस्टर खोजें..."}
+                    className="pl-8 pr-3 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-[#FAFAF9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                  />
+                </form>
 
-              <select
-                aria-label="Select service department"
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
-              >
-                <option value="all">{t.allServices}</option>
-                <option value="Garbage">{t.svcGarbage}</option>
-                <option value="Water">{t.svcWater}</option>
-                <option value="Drainage">{t.svcDrainage}</option>
-                <option value="Streetlight">{t.svcStreetlight}</option>
-              </select>
+                <select
+                  aria-label="Select service department"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                  className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                >
+                  <option value="all">{t.allServices}</option>
+                  <option value="Garbage">{t.svcGarbage}</option>
+                  <option value="Water">{t.svcWater}</option>
+                  <option value="Drainage">{t.svcDrainage}</option>
+                  <option value="Streetlight">{t.svcStreetlight}</option>
+                </select>
 
-              <select
-                aria-label="Select district"
-                value={district}
-                onChange={(e) => setDistrict(e.target.value)}
-                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
-              >
-                {DISTRICTS.map((d) => (
-                  <option key={d} value={d}>
-                    {d === "all" ? t.allDistricts : d}
-                  </option>
-                ))}
-              </select>
+                <select
+                  aria-label="Select district"
+                  value={district}
+                  onChange={(e) => setDistrict(e.target.value)}
+                  className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                >
+                  {DISTRICTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d === "all" ? t.allDistricts : d}
+                    </option>
+                  ))}
+                </select>
 
-              <select
-                aria-label="Select date range"
-                value={dateRange}
-                onChange={(e) => setDateRange(e.target.value)}
-                className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
-              >
-                <option value="7d">{t.last7d}</option>
-                <option value="30d">{t.last30d}</option>
-                <option value="90d">{t.last90d}</option>
-                <option value="180d">{t.last180d}</option>
-              </select>
+                <select
+                  aria-label="Select date range"
+                  value={dateRange}
+                  onChange={(e) => setDateRange(e.target.value)}
+                  className="px-2.5 py-1.5 text-sm border border-[#E7E5E4] rounded-lg bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                >
+                  <option value="7d">{t.last7d}</option>
+                  <option value="30d">{t.last30d}</option>
+                  <option value="90d">{t.last90d}</option>
+                  <option value="180d">{t.last180d}</option>
+                </select>
 
-              <button
-                type="button"
-                onClick={() => setLang(lang === "en" ? "hi" : "en")}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium border border-[#E7E5E4] rounded-lg bg-white hover:bg-[#FFF7F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
-                aria-label="Toggle language between English and Hindi"
-              >
-                <Languages className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
-                <span>{lang === "en" ? "EN / हिंदी" : "हिंदी / EN"}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setLang(lang === "en" ? "hi" : "en")}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sm font-medium border border-[#E7E5E4] rounded-lg bg-white hover:bg-[#FFF7F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                  aria-label="Toggle language between English and Hindi"
+                >
+                  <Languages className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                  <span>{lang === "en" ? "EN / हिंदी" : "हिंदी / EN"}</span>
+                </button>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FEF0E3] text-[#252525] rounded-lg border border-[#E7E5E4]">
-                <UserCheck className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
-                <span>{t.roleLabel}</span>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FEF0E3] text-[#252525] rounded-lg border border-[#E7E5E4]">
+                  <UserCheck className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <span>{t.roleLabel}</span>
+                </div>
               </div>
-            </div>
-          </header>
+            </header>
           </div>
 
           {/* Page Content */}
-          <main id="main-content" className="flex-1 p-6">{children}</main>
+          <main id="main-content" className="flex-1 p-6">
+            {children}
+          </main>
 
           {/* Required Footer on every page */}
-          <footer className="border-t border-[#E7E5E4] bg-white px-6 py-3 text-xs text-[#737373] flex items-center justify-between print:hidden">
+          <footer className="border-t border-[#E7E5E4] bg-white px-6 py-3 text-xs text-[#525252] flex items-center justify-between print:hidden">
             <span>{t.footerLeft}</span>
             <span>{t.footerRight}</span>
           </footer>

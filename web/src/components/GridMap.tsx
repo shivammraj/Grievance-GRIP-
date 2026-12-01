@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export interface MapCell {
@@ -73,16 +74,11 @@ function loadGoogleMapsScript(apiKey: string): Promise<GoogleMapsGlobal> {
   });
 }
 
-export default function GridMap({
-  cells,
-  height = 300,
-}: {
-  cells: MapCell[];
-  height?: number;
-}) {
+export default function GridMap({ cells, height = 300 }: { cells: MapCell[]; height?: number }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
   const [provider, setProvider] = useState<"google" | "osm">("google");
+  const hotspotListId = useId();
 
   useEffect(() => {
     let leafletMap: import("leaflet").Map | null = null;
@@ -205,10 +201,17 @@ export default function GridMap({
 
   return (
     <div className="space-y-2">
+      <a
+        href={`#${hotspotListId}`}
+        className="sr-only focus:not-sr-only focus:inline-block focus:px-2.5 focus:py-1 focus:rounded focus:bg-[#C2410C] focus:text-white focus:text-xs focus:font-medium"
+      >
+        Skip interactive map to hotspot list
+      </a>
       <div
         ref={containerRef}
         style={{ height }}
         className="relative z-0 w-full rounded-lg border border-slate-200 overflow-hidden bg-slate-100"
+        role="region"
         aria-label="Grid-cell repeat complaint map (~1 km cells, no exact GPS)"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
@@ -218,19 +221,42 @@ export default function GridMap({
         </span>
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" aria-hidden="true" />
             High risk (&ge;65)
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
             Medium (40–64)
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+            <span className="h-2.5 w-2.5 rounded-full text-[#15803D]" aria-hidden="true" />
             Lower (&lt;40)
           </span>
         </div>
       </div>
+
+      {cells.length > 0 && (
+        <div id={hotspotListId} className="pt-1">
+          <div className="text-[11px] font-medium text-slate-600 mb-1">
+            Keyboard-accessible hotspots ({cells.length}):
+          </div>
+          <ul className="flex flex-wrap gap-1.5" aria-label="Grid cell hotspots">
+            {cells.slice(0, 8).map((c) => (
+              <li key={`${c.grid_cell_id}-${c.cluster_id}`}>
+                <Link
+                  href={`/clusters/${c.cluster_id}`}
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-6 rounded border border-slate-200 bg-white text-[11px] text-slate-700 hover:bg-[#FFF7F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                >
+                  <span className="font-mono text-[#C2410C]">{c.cluster_id}</span>
+                  <span>
+                    {c.district} ({c.volume})
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,26 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  MessageSquarePlus,
-  RotateCcw,
-  Upload,
-  X,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageSquarePlus, RotateCcw, Upload, X } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useAppShell } from "@/components/AppShell";
 import { DICT } from "@/lib/i18n";
 
 type StatusCol = "Proposed" | "Approved" | "In Progress" | "Monitoring" | "Closed";
-const COLUMNS: StatusCol[] = [
-  "Proposed",
-  "Approved",
-  "In Progress",
-  "Monitoring",
-  "Closed",
-];
+const COLUMNS: StatusCol[] = ["Proposed", "Approved", "In Progress", "Monitoring", "Closed"];
 
 const STAGE_LABEL_HI: Record<StatusCol, string> = {
   Proposed: "प्रस्तावित",
@@ -119,7 +106,7 @@ export default function InterventionsPage() {
 
   if (loading && items.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-[#737373]">
+      <div className="bg-white rounded-xl border border-slate-200 p-8 min-h-[700px] text-center text-sm text-[#525252]">
         Loading interventions...
       </div>
     );
@@ -137,14 +124,14 @@ export default function InterventionsPage() {
               className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex items-center justify-between"
             >
               <div>
-                <div className="text-[11px] text-[#737373]">
+                <div className="text-[11px] text-[#525252]">
                   {lang === "hi" ? STAGE_LABEL_HI[col] : col}
                 </div>
                 <div className="text-xl font-bold text-[#252525]">{count}</div>
               </div>
               <div className="w-12 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full bg-[#D97732]"
+                  className="h-full text-[#C2410C]"
                   style={{ width: `${STAGE_PROGRESS[col]}%` }}
                 />
               </div>
@@ -164,13 +151,11 @@ export default function InterventionsPage() {
             >
               <div className="flex items-center justify-between px-1">
                 <StatusBadge status={col} />
-                <span className="text-xs font-semibold text-[#737373]">
-                  {colItems.length}
-                </span>
+                <span className="text-xs font-semibold text-[#525252]">{colItems.length}</span>
               </div>
 
               {colItems.length === 0 ? (
-                <div className="text-xs text-slate-400 text-center py-8">
+                <div className="text-xs text-slate-600 text-center py-8">
                   {lang === "hi" ? "कोई कार्य नहीं" : "No items"}
                 </div>
               ) : (
@@ -178,33 +163,31 @@ export default function InterventionsPage() {
                   <div
                     key={item.id}
                     onClick={() => setSelected(item)}
-                    className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs space-y-2 cursor-pointer hover:border-[#D97732] transition-colors"
+                    className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs space-y-2 cursor-pointer hover:border-[#C2410C] transition-colors"
                   >
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-mono font-semibold text-[#D97732]">
-                        {item.id}
-                      </span>
-                      <span className="text-[#737373] uppercase">{item.priority}</span>
+                      <span className="font-mono font-semibold text-[#C2410C]">{item.id}</span>
+                      <span className="text-[#525252] uppercase">{item.priority}</span>
                     </div>
                     <div className="text-xs font-medium text-[#252525] line-clamp-2">
                       {item.action}
                     </div>
-                    <div className="text-[11px] text-[#737373]">
+                    <div className="text-[11px] text-[#525252]">
                       {item.cluster?.category || "Urban"} • {item.owner_unit}
                     </div>
                     <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#D97732]"
+                        className="h-full bg-[#C2410C]"
                         style={{ width: `${STAGE_PROGRESS[item.status]}%` }}
                       />
                     </div>
                     {item.due_date && (
-                      <div className="text-[11px] text-[#737373]">
+                      <div className="text-[11px] text-[#525252]">
                         {lang === "hi" ? "नियत तिथि:" : "Due:"} {item.due_date}
                       </div>
                     )}
                     {item.monitoring_start && (
-                      <div className="text-[11px] font-medium text-[#16A34A]">
+                      <div className="text-[11px] font-medium text-[#15803D]">
                         {lang === "hi"
                           ? "28-दिवसीय पुनरावृत्ति निगरानी सक्रिय"
                           : "28d recurrence watch active"}
@@ -234,12 +217,8 @@ export default function InterventionsPage() {
           <div className="w-full max-w-lg bg-white h-full border-l border-slate-200 p-6 overflow-y-auto space-y-5">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <div className="font-mono text-xs text-[#D97732] font-semibold">
-                  {selected.id}
-                </div>
-                <h2 className="text-base font-bold text-[#252525]">
-                  Intervention Details
-                </h2>
+                <div className="font-mono text-xs text-[#C2410C] font-semibold">{selected.id}</div>
+                <h2 className="text-base font-bold text-[#252525]">Intervention Details</h2>
               </div>
               <button
                 type="button"
@@ -253,33 +232,33 @@ export default function InterventionsPage() {
 
             <div className="space-y-2 text-xs">
               <div>
-                <span className="text-[#737373]">Cluster:</span>{" "}
+                <span className="text-[#525252]">Cluster:</span>{" "}
                 <Link
                   href={`/clusters/${selected.cluster_id}`}
-                  className="text-[#D97732] font-medium hover:underline"
+                  className="text-[#C2410C] font-medium hover:underline"
                 >
                   {selected.cluster_id} — {selected.cluster?.title}
                 </Link>
               </div>
               {selected.hypothesis && (
                 <div>
-                  <span className="text-[#737373]">Approved Hypothesis:</span>{" "}
+                  <span className="text-[#525252]">Approved Hypothesis:</span>{" "}
                   <strong>{selected.hypothesis.label}</strong>
                 </div>
               )}
               <div>
-                <span className="text-[#737373]">Corrective Action:</span>{" "}
+                <span className="text-[#525252]">Corrective Action:</span>{" "}
                 <p className="mt-1 text-sm font-medium text-[#252525]">{selected.action}</p>
               </div>
               <div>
-                <span className="text-[#737373]">Owner Unit:</span> {selected.owner_unit}
+                <span className="text-[#525252]">Owner Unit:</span> {selected.owner_unit}
               </div>
               <div>
-                <span className="text-[#737373]">Status:</span>{" "}
+                <span className="text-[#525252]">Status:</span>{" "}
                 <StatusBadge status={selected.status} />
               </div>
               {selected.outcome && (
-                <div className="p-2.5 rounded-lg bg-[#FFF7F0] border border-orange-200 font-medium text-[#D97732]">
+                <div className="p-2.5 rounded-lg bg-[#FFF7F0] border border-orange-200 font-medium text-[#C2410C]">
                   Verification Outcome: {selected.outcome}
                 </div>
               )}
@@ -287,7 +266,7 @@ export default function InterventionsPage() {
 
             {/* Stage transitions */}
             <div className="space-y-2 pt-3 border-t border-slate-200">
-              <div className="text-xs font-semibold text-[#737373]">
+              <div className="text-xs font-semibold text-[#525252]">
                 {lang === "hi" ? "चरण बदलें" : "Move Stage"}
               </div>
               <div className="flex flex-wrap gap-2">
@@ -295,7 +274,7 @@ export default function InterventionsPage() {
                   <button
                     type="button"
                     onClick={() => moveStatus(selected.id, "Approved")}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#D97732] text-white hover:bg-[#B85F22]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#B85F22]"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                     {t.approveAssign}
@@ -327,7 +306,7 @@ export default function InterventionsPage() {
 
             {/* Resolution Evidence Upload + Work Log */}
             <div className="space-y-3 pt-3 border-t border-slate-200">
-              <div className="text-xs font-semibold text-[#737373]">
+              <div className="text-xs font-semibold text-[#525252]">
                 Work Log &amp; Resolution Evidence
               </div>
               <div className="flex gap-2">
@@ -342,7 +321,7 @@ export default function InterventionsPage() {
                 <button
                   type="button"
                   onClick={() => handleAddNote(selected.id)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#D97732] text-white hover:bg-[#D97732]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C]"
                 >
                   <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
                   Add
@@ -350,7 +329,7 @@ export default function InterventionsPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-orange-200 bg-[#FFF7F0] text-[#D97732] cursor-pointer hover:bg-orange-100">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-orange-200 bg-[#FFF7F0] text-[#C2410C] cursor-pointer hover:bg-orange-100">
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Attach Field Evidence (Photo/PDF)</span>
                   <input
@@ -366,7 +345,7 @@ export default function InterventionsPage() {
                   />
                 </label>
                 {evidenceLabel && (
-                  <span className="text-[11px] text-[#16A34A] font-medium">
+                  <span className="text-[11px] text-[#15803D] font-medium">
                     Ready: {evidenceLabel} (click Add)
                   </span>
                 )}
@@ -374,7 +353,7 @@ export default function InterventionsPage() {
 
               <div className="space-y-2">
                 {selected.work_logs.length === 0 ? (
-                  <div className="text-xs text-slate-400">No work log notes yet.</div>
+                  <div className="text-xs text-slate-600">No work log notes yet.</div>
                 ) : (
                   selected.work_logs.map((w) => (
                     <div
@@ -382,7 +361,7 @@ export default function InterventionsPage() {
                       className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"
                     >
                       <div>{w.note}</div>
-                      <div className="text-[10px] text-slate-400 mt-1">
+                      <div className="text-[10px] text-slate-600 mt-1">
                         {w.created_at.slice(0, 19).replace("T", " ")}
                       </div>
                     </div>

@@ -5,8 +5,7 @@ export const DICT = {
     portalTag: "MP CM Helpline 181 • Grievance Intelligence Portal",
     shadowEnabled:
       "Shadow Mode: Enabled — GRIP analyses & recommends without changing official records.",
-    shadowDisabled:
-      "Shadow Mode: Disabled — officer approval is still required for all actions.",
+    shadowDisabled: "Shadow Mode: Disabled — officer approval is still required for all actions.",
     configureShadow: "Configure Shadow Mode →",
     askAi: "Ask GRIP AI",
     settings: "Settings",
@@ -116,10 +115,8 @@ export const DICT = {
     brandTitle: "GRIP • म.प्र. 181",
     brandSubtitle: "म.प्र. शासन • नगरीय प्रशासन पायलट",
     portalTag: "म.प्र. सीएम हेल्पलाइन 181 • शिकायत विश्लेषण पोर्टल",
-    shadowEnabled:
-      "शैडो मोड: सक्रिय — GRIP बिना आधिकारिक रिकॉर्ड बदले केवल सुझाव देता है।",
-    shadowDisabled:
-      "शैडो मोड: निष्क्रिय — सभी कार्रवाइयों के लिए अधिकारी की स्वीकृति आवश्यक है।",
+    shadowEnabled: "शैडो मोड: सक्रिय — GRIP बिना आधिकारिक रिकॉर्ड बदले केवल सुझाव देता है।",
+    shadowDisabled: "शैडो मोड: निष्क्रिय — सभी कार्रवाइयों के लिए अधिकारी की स्वीकृति आवश्यक है।",
     configureShadow: "शैडो मोड सेटिंग्स →",
     askAi: "GRIP AI से पूछें",
     settings: "सेटिंग्स",

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, SlidersHorizontal, RefreshCw } from "lucide-react";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 
 export function SettingsDrawer({
   open,
@@ -19,6 +20,9 @@ export function SettingsDrawer({
   const [shadowMode, setShadowMode] = useState(true);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useModalAccessibility(open, onClose, dialogRef);
 
   useEffect(() => {
     if (!open) return;
@@ -37,15 +41,6 @@ export function SettingsDrawer({
       })
       .catch(() => {});
   }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -66,11 +61,7 @@ export function SettingsDrawer({
         }),
       });
       const data = await res.json();
-      setMsg(
-        rerun
-          ? `Saved (${data.worker_status}).`
-          : "Settings saved to audit log."
-      );
+      setMsg(rerun ? `Saved (${data.worker_status}).` : "Settings saved to audit log.");
       if (onSaved) onSaved();
     } catch {
       setMsg("Failed to save settings.");
@@ -81,6 +72,7 @@ export function SettingsDrawer({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/30"
       role="dialog"
       aria-modal="true"
@@ -180,7 +172,11 @@ export function SettingsDrawer({
           </div>
 
           {msg && (
-            <div className="text-xs px-3 py-2 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+            <div
+              role="status"
+              aria-live="polite"
+              className="text-xs px-3 py-2 rounded-lg bg-slate-100 text-slate-700 border border-slate-200"
+            >
               {msg}
             </div>
           )}

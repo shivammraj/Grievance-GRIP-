@@ -1,0 +1,15 @@
+.git
+.env
+.env.local
+.env.*.local
+node_modules
+web/node_modules
+web/.next
+worker/.venv
+worker/__pycache__
+worker/.pytest_cache
+.pytest_cache
+playwright-report
+test-results
+coverage
+docs/screenshots

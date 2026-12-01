@@ -20,7 +20,7 @@ import type { MapCell } from "@/components/GridMap";
 const GridMap = dynamic(() => import("@/components/GridMap"), {
   ssr: false,
   loading: () => (
-    <div className="h-[220px] rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-xs text-[#64748B]">
+    <div className="h-[220px] rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-xs text-[#475569]">
       Loading cluster grid map...
     </div>
   ),
@@ -138,13 +138,20 @@ export default function ClusterDetailPage() {
 
   if (loading || !data) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-[#64748B]">
+      <div className="bg-white rounded-xl border border-slate-200 p-8 min-h-[700px] text-center text-sm text-[#475569]">
         {loading ? "Loading cluster detail..." : "Cluster not found."}
       </div>
     );
   }
 
-  const { cluster, complaints, hypotheses, grouping_rationale, resolution_quality, responsible_chain } = data;
+  const {
+    cluster,
+    complaints,
+    hypotheses,
+    grouping_rationale,
+    resolution_quality,
+    responsible_chain,
+  } = data;
   const acceptedHyp = hypotheses.find(
     (h) => h.officer_decision === "accepted" || h.officer_decision === "edited"
   );
@@ -166,10 +173,7 @@ export default function ClusterDetailPage() {
     })
     .filter((x): x is MapCell => x !== null);
 
-  async function submitDecision(
-    hypId: string,
-    decision: "accepted" | "edited" | "rejected"
-  ) {
+  async function submitDecision(hypId: string, decision: "accepted" | "edited" | "rejected") {
     setSavingHypId(hypId);
     try {
       await fetch(`/api/hypotheses/${hypId}/decision`, {
@@ -225,7 +229,7 @@ export default function ClusterDetailPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-mono text-[#F97316] font-semibold">
+            <div className="text-xs font-mono text-[#C2410C] font-semibold">
               {cluster.id} • {cluster.district} • {cluster.category}
             </div>
             <h2 className="text-lg font-bold text-[#1F2937] mt-0.5">{cluster.title}</h2>
@@ -238,7 +242,7 @@ export default function ClusterDetailPage() {
                   `Explain cluster ${cluster.id}, its root causes, and recommend corrective actions.`
                 )
               }
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E7E5E4] bg-[#FFF7F0] text-[#D97732] hover:bg-[#FEF0E3]"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E7E5E4] bg-[#FFF7F0] text-[#C2410C] hover:bg-[#FEF0E3]"
             >
               Ask GRIP AI about {cluster.id}
             </button>
@@ -248,36 +252,36 @@ export default function ClusterDetailPage() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-2 border-t border-slate-100 text-xs">
           <div>
-            <div className="text-[#64748B]">Total</div>
+            <div className="text-[#475569]">Total</div>
             <div className="text-base font-bold">{cluster.complaint_count}</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Unique</div>
+            <div className="text-[#475569]">Unique</div>
             <div className="text-base font-bold">{cluster.unique_count}</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Reopened</div>
+            <div className="text-[#475569]">Reopened</div>
             <div className="text-base font-bold">{cluster.reopened_count}</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Repeat &le;30d</div>
+            <div className="text-[#475569]">Repeat &le;30d</div>
             <div className="text-base font-bold">{cluster.repeat_after_closure_count}</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Duration</div>
+            <div className="text-[#475569]">Duration</div>
             <div className="text-base font-bold">{cluster.risk_breakdown.duration_days}d</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Last Reported</div>
+            <div className="text-[#475569]">Last Reported</div>
             <div className="text-sm font-semibold">{cluster.last_seen.slice(0, 10)}</div>
           </div>
           <div>
-            <div className="text-[#64748B]">Risk Score</div>
-            <div className="text-base font-bold text-[#DC2626]">{cluster.risk_score}</div>
+            <div className="text-[#475569]">Risk Score</div>
+            <div className="text-base font-bold text-[#B91C1C]">{cluster.risk_score}</div>
           </div>
         </div>
 
-        <div className="text-[11px] text-[#64748B] bg-[#FFF7ED] rounded-lg px-3 py-2 border border-orange-200">
+        <div className="text-[11px] text-[#475569] bg-[#FFF7ED] rounded-lg px-3 py-2 border border-orange-200">
           <strong className="text-[#C2410C]">Why this risk score:</strong> Volume (
           {cluster.risk_breakdown.volume}) + Reopen rate ({cluster.risk_breakdown.reopen_rate}) +
           Repeat-after-closure ({cluster.risk_breakdown.repeat_after_closure}) + Recency (
@@ -288,23 +292,21 @@ export default function ClusterDetailPage() {
       {/* 2. Map + 4. Grouping Rationale + 5. Resolution Quality */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
-          <h3 className="text-sm font-semibold text-[#1F2937] mb-3">
-            {t.clusterGridCells}
-          </h3>
+          <h3 className="text-sm font-semibold text-[#1F2937] mb-3">{t.clusterGridCells}</h3>
           <GridMap cells={mapCells} height={220} />
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
           <h3 className="text-sm font-semibold text-[#1F2937]">{t.whyGrouped}</h3>
-          <ul className="text-xs space-y-2 text-[#64748B]">
+          <ul className="text-xs space-y-2 text-[#475569]">
             <li>
               <strong className="text-[#1F2937]">Category match:</strong>{" "}
               {grouping_rationale.category}
             </li>
             <li>
               <strong className="text-[#1F2937]">Grid cells:</strong>{" "}
-              {grouping_rationale.grid_cell_ids.join(", ")} (
-              {grouping_rationale.matching_radius_km} km radius)
+              {grouping_rationale.grid_cell_ids.join(", ")} ({grouping_rationale.matching_radius_km}{" "}
+              km radius)
             </li>
             <li>
               <strong className="text-[#1F2937]">Time window:</strong> Within{" "}
@@ -316,7 +318,7 @@ export default function ClusterDetailPage() {
             </li>
           </ul>
           <div className="p-2.5 rounded-lg bg-[#FFF7ED] border border-orange-200 text-[11px] text-[#C2410C] flex items-start gap-1.5">
-            <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#F97316]" aria-hidden="true" />
+            <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#C2410C]" aria-hidden="true" />
             <span>
               <strong>Duplicate vs Recurring:</strong> Duplicates are the same incident reported
               within 48h ({cluster.complaint_count - cluster.unique_count} detected); recurring
@@ -330,7 +332,7 @@ export default function ClusterDetailPage() {
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-[#1F2937]">Resolution Quality</h3>
             {resolution_quality.closed_not_solved_flag && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-red-50 text-[#DC2626] border border-red-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-red-50 text-[#B91C1C] border border-red-200">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                 closed &ne; solved
               </span>
@@ -338,21 +340,21 @@ export default function ClusterDetailPage() {
           </div>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-[#64748B]">Reopen rate</div>
+              <div className="text-[#475569]">Reopen rate</div>
               <div className="text-base font-bold">{resolution_quality.reopen_rate_pct}%</div>
             </div>
             <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-[#64748B]">Repeat &le;30d</div>
+              <div className="text-[#475569]">Repeat &le;30d</div>
               <div className="text-base font-bold">
                 {resolution_quality.repeat_after_closure_pct}%
               </div>
             </div>
             <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-[#64748B]">Generic closures</div>
+              <div className="text-[#475569]">Generic closures</div>
               <div className="text-base font-bold">{resolution_quality.generic_closure_pct}%</div>
             </div>
             <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-[#64748B]">Median close time</div>
+              <div className="text-[#475569]">Median close time</div>
               <div className="text-base font-bold">{resolution_quality.median_close_days}d</div>
             </div>
           </div>
@@ -390,7 +392,7 @@ export default function ClusterDetailPage() {
                 {h.evidence_tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[#64748B]"
+                    className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[#475569]"
                   >
                     {tag}
                   </span>
@@ -398,7 +400,7 @@ export default function ClusterDetailPage() {
               </div>
 
               <div className="flex flex-wrap gap-1.5 items-center text-[11px]">
-                <span className="text-[#64748B]">Cited:</span>
+                <span className="text-[#475569]">Cited:</span>
                 {h.cited_complaint_ids.slice(0, 8).map((cid) => (
                   <button
                     key={cid}
@@ -422,9 +424,7 @@ export default function ClusterDetailPage() {
                 aria-label={`Edit hypothesis title for ${h.id}`}
                 placeholder="Optional edited hypothesis label..."
                 value={editingLabel[h.id] ?? ""}
-                onChange={(e) =>
-                  setEditingLabel((prev) => ({ ...prev, [h.id]: e.target.value }))
-                }
+                onChange={(e) => setEditingLabel((prev) => ({ ...prev, [h.id]: e.target.value }))}
                 className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white"
               />
               <input
@@ -432,9 +432,7 @@ export default function ClusterDetailPage() {
                 aria-label={`Officer note for ${h.id}`}
                 placeholder="Officer verification note (logged to audit_log)..."
                 value={notes[h.id] ?? h.officer_note ?? ""}
-                onChange={(e) =>
-                  setNotes((prev) => ({ ...prev, [h.id]: e.target.value }))
-                }
+                onChange={(e) => setNotes((prev) => ({ ...prev, [h.id]: e.target.value }))}
                 className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white"
               />
 
@@ -443,7 +441,7 @@ export default function ClusterDetailPage() {
                   type="button"
                   disabled={savingHypId === h.id}
                   onClick={() => submitDecision(h.id, "accepted")}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#16A34A] text-white hover:bg-green-700"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#15803D] text-white hover:bg-green-700"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Accept
@@ -452,7 +450,7 @@ export default function ClusterDetailPage() {
                   type="button"
                   disabled={savingHypId === h.id}
                   onClick={() => submitDecision(h.id, "edited")}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#F97316] text-white hover:bg-[#C2410C]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C]"
                 >
                   <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                   Edit &amp; Accept
@@ -476,7 +474,7 @@ export default function ClusterDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
+            <Building2 className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
             <h3 className="text-sm font-semibold text-[#1F2937]">
               Responsible Unit Chain (No Individual Scores)
             </h3>
@@ -492,17 +490,14 @@ export default function ClusterDetailPage() {
               <strong>Field Unit:</strong> {responsible_chain.field_unit}
             </div>
             <div>
-              <strong>Escalation Path:</strong>{" "}
-              {responsible_chain.escalation_path.join(" → ")}
+              <strong>Escalation Path:</strong> {responsible_chain.escalation_path.join(" → ")}
             </div>
           </div>
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#1F2937]">
-            Create Corrective Intervention
-          </h3>
-          <p className="text-xs text-[#64748B]">
+          <h3 className="text-sm font-semibold text-[#1F2937]">Create Corrective Intervention</h3>
+          <p className="text-xs text-[#475569]">
             Enabled only after an officer accepts or edits at least one AI-generated hypothesis.
           </p>
           <input
@@ -517,7 +512,7 @@ export default function ClusterDetailPage() {
             type="button"
             disabled={!acceptedHyp || creatingInt}
             onClick={handleCreateIntervention}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#F97316] text-white hover:bg-[#C2410C] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C] disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
             <span>Create Intervention</span>
@@ -530,38 +525,38 @@ export default function ClusterDetailPage() {
         <h3 className="text-sm font-semibold text-[#1F2937]">
           Complaint Timeline ({complaints.length} redacted complaints)
         </h3>
-        <div className="space-y-2 max-h-96 overflow-y-auto">
+        <div
+          tabIndex={0}
+          aria-label="Complaint timeline"
+          className="space-y-2 max-h-96 overflow-y-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] rounded-lg"
+        >
           {complaints.slice(0, 60).map((c) => (
             <div
               key={c.id}
               id={`cmp-${c.id}`}
               className={`p-3 rounded-lg border text-xs transition-colors ${
                 highlightedId === c.id
-                  ? "border-[#F97316] bg-[#FFF7ED]"
+                  ? "border-[#C2410C] bg-[#FFF7ED]"
                   : "border-slate-200 bg-[#F8FAFC]"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <span className="font-mono font-semibold text-[#F97316]">
+                <span className="font-mono font-semibold text-[#C2410C]">
                   {c.id} • {c.language} • {c.grid_cell_id}
                   {c.is_duplicate ? " • DUPLICATE" : ""}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-[#64748B]">{c.created_at.slice(0, 10)}</span>
+                  <span className="text-[#475569]">{c.created_at.slice(0, 10)}</span>
                   <StatusBadge status={c.status} />
                 </div>
               </div>
               <p className="text-[#1F2937]">{c.text_redacted}</p>
-              <div className="mt-1 text-[11px] text-[#64748B] flex flex-wrap gap-3">
+              <div className="mt-1 text-[11px] text-[#475569] flex flex-wrap gap-3">
                 <span>Reopened: {c.reopened_count}</span>
                 {c.repeat_after_closure && (
-                  <span className="text-[#DC2626] font-medium">
-                    Repeat &le;30d after closure
-                  </span>
+                  <span className="text-[#B91C1C] font-medium">Repeat &le;30d after closure</span>
                 )}
-                {c.closure_remark && (
-                  <span>Closure remark: &ldquo;{c.closure_remark}&rdquo;</span>
-                )}
+                {c.closure_remark && <span>Closure remark: &ldquo;{c.closure_remark}&rdquo;</span>}
               </div>
             </div>
           ))}

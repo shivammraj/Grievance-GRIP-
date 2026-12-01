@@ -3,24 +3,51 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 from collections import defaultdict
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
+from constants import DEFAULT_THRESHOLDS, FIXED_DEMO_REF_DATE, RISK_WEIGHTS
+
+logger = logging.getLogger("grip-worker.cluster")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
-DEFAULT_SETTINGS = {
-    "similarity_threshold": 0.75,
-    "duplicate_threshold": 0.92,
-    "repeat_window_days": 30,
-    "matching_radius_km": 1.0,
-}
+DEFAULT_SETTINGS = dict(DEFAULT_THRESHOLDS)
+
+
+def compute_risk_score(
+    total_cnt: int,
+    max_vol: int,
+    reopen_rate: float,
+    rac_cnt: int,
+    days_since_last: float,
+    duration_days: int,
+) -> tuple[float, dict[str, float | int]]:
+    """Compute transparent 0-100 risk score and exact component breakdown."""
+    w_vol = round(min(1.0, total_cnt / max(max_vol, 1)) * RISK_WEIGHTS["volume_max"], 2)
+    w_reopen = round(min(1.0, reopen_rate / 0.6) * RISK_WEIGHTS["reopen_rate_max"], 2)
+    w_rac = round(
+        min(1.0, (rac_cnt / max(total_cnt, 1)) / 0.5) * RISK_WEIGHTS["repeat_after_closure_max"],
+        2,
+    )
+    w_recency = round(max(0.0, 1.0 - days_since_last / 30.0) * RISK_WEIGHTS["recency_max"], 2)
+    w_dur = round(min(1.0, duration_days / 180.0) * RISK_WEIGHTS["duration_max"], 2)
+    total = round(w_vol + w_reopen + w_rac + w_recency + w_dur, 1)
+    breakdown: dict[str, float | int] = {
+        "volume": w_vol,
+        "reopen_rate": w_reopen,
+        "repeat_after_closure": w_rac,
+        "recency": w_recency,
+        "duration": w_dur,
+        "duration_days": duration_days,
+    }
+    return total, breakdown
 
 
 def load_settings(overrides: dict[str, Any] | None = None) -> dict[str, float]:
@@ -35,10 +62,12 @@ def load_settings(overrides: dict[str, Any] | None = None) -> dict[str, float]:
             sb = create_client(url, key)
             res = sb.table("settings").select("key,value").execute()
             for row in res.data or []:
-                if row["key"] in settings:
-                    settings[row["key"]] = float(row["value"])
-        except Exception:
-            pass
+                if isinstance(row, dict):
+                    row_key = str(row.get("key", ""))
+                    if row_key in settings and row.get("value") is not None:
+                        settings[row_key] = float(str(row["value"]))
+        except (ImportError, OSError, ValueError) as exc:
+            logger.warning("Failed reading Supabase settings override; using defaults: %s", exc)
     if overrides:
         for k, v in overrides.items():
             if k in settings and v is not None:
@@ -72,13 +101,15 @@ def run_clustering(
     complaints_path: Path = DATA_DIR / "complaints_classified.csv",
     embeddings_path: Path = DATA_DIR / "embeddings.npy",
     settings_overrides: dict[str, Any] | None = None,
-    ref_date_str: str = "2026-11-30",
+    ref_date_str: str = FIXED_DEMO_REF_DATE,
 ) -> dict[str, Any]:
     settings = load_settings(settings_overrides)
     sim_thresh = settings["similarity_threshold"]
     dup_thresh = settings["duplicate_threshold"]
     repeat_window_days = settings["repeat_window_days"]
-    cell_step_radius = 0 if settings["matching_radius_km"] <= 1.0 else int(round(settings["matching_radius_km"]))
+    cell_step_radius = (
+        0 if settings["matching_radius_km"] <= 1.0 else int(round(settings["matching_radius_km"]))
+    )
 
     df = pd.read_csv(complaints_path)
     emb = np.load(embeddings_path)
@@ -104,7 +135,7 @@ def run_clustering(
     for idx, cat in enumerate(cats):
         cat_indices[cat].append(idx)
 
-    for cat, idxs in cat_indices.items():
+    for _cat, idxs in cat_indices.items():
         # Sort chronologically within category
         idxs.sort(key=lambda i: created_ts.iloc[i])
         m = len(idxs)
@@ -125,7 +156,10 @@ def run_clustering(
                 if dt_days > repeat_window_days:
                     break
                 cj_lat, cj_lng = cells[j]
-                if abs(ci_lat - cj_lat) > cell_step_radius or abs(ci_lng - cj_lng) > cell_step_radius:
+                if (
+                    abs(ci_lat - cj_lat) > cell_step_radius
+                    or abs(ci_lng - cj_lng) > cell_step_radius
+                ):
                     continue
 
                 sim = float(sim_mat[a_pos, b_pos])
@@ -138,7 +172,11 @@ def run_clustering(
                     rep_uf.union(i, j)
                     is_repeat[j] = True
                     ci_closed = closed_ts.iloc[i]
-                    if pd.notna(ci_closed) and tj > ci_closed and (tj - ci_closed).total_seconds() / 86400.0 <= 30.0:
+                    if (
+                        pd.notna(ci_closed)
+                        and tj > ci_closed
+                        and (tj - ci_closed).total_seconds() / 86400.0 <= 30.0
+                    ):
                         repeat_after_closure[j] = True
                         if prior_complaint_id[j] is None:
                             prior_complaint_id[j] = str(df.iloc[i]["id"])
@@ -149,7 +187,7 @@ def run_clustering(
         dup_groups[dup_uf.find(i)].append(i)
     dup_group_id: list[str | None] = [None] * n
     dg_counter = 1
-    for root, members in dup_groups.items():
+    for _root, members in dup_groups.items():
         if len(members) > 1:
             gid = f"DUP-{dg_counter:04d}"
             dg_counter += 1
@@ -178,14 +216,14 @@ def run_clustering(
         sub = df.iloc[members]
         total_cnt = len(members)
         # Unique count: distinct duplicate_group_id + ungrouped complaints
-        seen_dups = set()
+        seen_dups: set[str] = set()
         unique_cnt = 0
         for m_idx in members:
-            gid = dup_group_id[m_idx]
-            if gid is None:
+            dup_gid = dup_group_id[m_idx]
+            if dup_gid is None:
                 unique_cnt += 1
-            elif gid not in seen_dups:
-                seen_dups.add(gid)
+            elif dup_gid not in seen_dups:
+                seen_dups.add(dup_gid)
                 unique_cnt += 1
 
         reopened_cnt = int((sub["reopened_count"] > 0).sum())
@@ -198,12 +236,14 @@ def run_clustering(
         days_since_last = max(0.0, (ref_date - t_max).total_seconds() / 86400.0)
 
         # Transparent risk score (0-100) with explicit breakdown
-        w_vol = round(min(1.0, total_cnt / max(max_vol, 1)) * 30.0, 2)
-        w_reopen = round(min(1.0, reopen_rate / 0.6) * 25.0, 2)
-        w_rac = round(min(1.0, (rac_cnt / total_cnt) / 0.5) * 20.0, 2)
-        w_recency = round(max(0.0, 1.0 - days_since_last / 30.0) * 15.0, 2)
-        w_dur = round(min(1.0, duration_days / 180.0) * 10.0, 2)
-        risk_score = round(w_vol + w_reopen + w_rac + w_recency + w_dur, 1)
+        risk_score, risk_breakdown = compute_risk_score(
+            total_cnt=total_cnt,
+            max_vol=max_vol,
+            reopen_rate=reopen_rate,
+            rac_cnt=rac_cnt,
+            days_since_last=days_since_last,
+            duration_days=duration_days,
+        )
 
         top_cat = str(sub["category"].mode().iloc[0])
         top_sub = str(sub["subcategory"].mode().iloc[0])
@@ -226,14 +266,7 @@ def run_clustering(
                 "first_seen": t_min.isoformat(),
                 "last_seen": t_max.isoformat(),
                 "risk_score": risk_score,
-                "risk_breakdown": {
-                    "volume": w_vol,
-                    "reopen_rate": w_reopen,
-                    "repeat_after_closure": w_rac,
-                    "recency": w_recency,
-                    "duration": w_dur,
-                    "duration_days": duration_days,
-                },
+                "risk_breakdown": risk_breakdown,
                 "status": "emerging" if duration_days <= 7 and days_since_last <= 5 else "active",
             }
         )

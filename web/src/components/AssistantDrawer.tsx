@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useModalAccessibility } from "@/hooks/useModalAccessibility";
 import {
   Bot,
   Send,
@@ -100,7 +101,7 @@ const PRESET_QUICK_REPLIES: Record<string, Omit<ChatMsg, "id" | "role" | "timest
       "1. **De-identification & Grid Bucketing:** Redacts names/phones and maps coordinates to ~1 km grid cells (`grid_cell_id`).",
       "2. **Multilingual Embeddings:** Encodes Hindi, Hinglish, and English complaints using `paraphrase-multilingual-MiniLM-L12-v2`.",
       "3. **Spatio-Temporal Clustering:** Groups semantically similar complaints within `1.0 km` and `30 days` (similarity threshold `0.75`).",
-      "4. **Hypothesis Generation:** Surfaces evidence-backed root-cause suggestions (`\"Hypothesis — suggestion only\"`) for officer review.",
+      '4. **Hypothesis Generation:** Surfaces evidence-backed root-cause suggestions (`"Hypothesis — suggestion only"`) for officer review.',
     ].join("\n"),
     mode: "general",
     data_sources: ["GRIP Pipeline Architecture"],
@@ -125,6 +126,7 @@ interface ChatMsg {
   timestamp: string;
   mode?: "grip_rag" | "general";
   model?: string;
+  template_mode?: boolean;
   data_sources?: string[];
   related_cluster_ids?: string[];
   related_complaint_ids?: string[];
@@ -172,6 +174,9 @@ export function AssistantDrawer({
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedEvidence, setExpandedEvidence] = useState<Record<string, boolean>>({});
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useModalAccessibility(open, onClose, dialogRef);
 
   const clusterMatch = pathname.match(/^\/clusters\/([^/]+)/);
   const activeClusterId = clusterMatch ? clusterMatch[1] : undefined;
@@ -194,15 +199,6 @@ export function AssistantDrawer({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialPrompt]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -296,9 +292,7 @@ export function AssistantDrawer({
   }
 
   async function sendFeedback(msgId: string, rating: "up" | "down") {
-    setMessages((prev) =>
-      prev.map((m) => (m.id === msgId ? { ...m, feedback: rating } : m))
-    );
+    setMessages((prev) => prev.map((m) => (m.id === msgId ? { ...m, feedback: rating } : m)));
     try {
       await fetch("/api/v1/ai/feedback", {
         method: "POST",
@@ -314,6 +308,7 @@ export function AssistantDrawer({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex justify-end bg-neutral-900/35"
       role="dialog"
       aria-modal="true"
@@ -323,14 +318,12 @@ export function AssistantDrawer({
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-[#E7E5E4] flex items-center justify-between bg-[#FFF7F0]">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[#D97732] text-white flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg bg-[#C2410C] text-white flex items-center justify-center">
               <Bot className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-[#252525]">
-                GRIP Intelligence
-              </div>
-              <div className="text-[11px] text-[#737373]">
+              <div className="text-sm font-semibold text-[#252525]">GRIP Intelligence</div>
+              <div className="text-[11px] text-[#525252]">
                 {activeClusterId
                   ? `Context: Cluster ${activeClusterId}`
                   : `Context: ${pathname === "/" ? "Overview" : pathname}`}
@@ -350,7 +343,7 @@ export function AssistantDrawer({
               type="button"
               onClick={clearAllConversations}
               title="Clear history"
-              className="p-1.5 rounded-lg hover:bg-[#FEF0E3] text-[#737373]"
+              className="p-1.5 rounded-lg hover:bg-[#FEF0E3] text-[#525252]"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -358,7 +351,7 @@ export function AssistantDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close assistant"
-              className="p-1.5 rounded-lg hover:bg-[#FEF0E3] text-[#737373]"
+              className="p-1.5 rounded-lg hover:bg-[#FEF0E3] text-[#525252]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -368,7 +361,7 @@ export function AssistantDrawer({
         {/* Saved Conversations Strip */}
         {conversations.length > 0 && (
           <div className="px-4 py-2 border-b border-[#E7E5E4] bg-[#FAFAF9] flex items-center gap-2 overflow-x-auto">
-            <span className="text-[10px] font-medium text-[#737373] shrink-0">History:</span>
+            <span className="text-[10px] font-medium text-[#525252] shrink-0">History:</span>
             {conversations.slice(0, 5).map((c) => (
               <button
                 key={c.id}
@@ -379,8 +372,8 @@ export function AssistantDrawer({
                 }}
                 className={`text-[11px] px-2 py-0.5 rounded border truncate max-w-[140px] shrink-0 ${
                   conversationId === c.id
-                    ? "bg-[#FEF0E3] border-[#D97732] text-[#252525]"
-                    : "bg-white border-[#E7E5E4] text-[#737373]"
+                    ? "bg-[#FEF0E3] border-[#C2410C] text-[#252525]"
+                    : "bg-white border-[#E7E5E4] text-[#525252]"
                 }`}
               >
                 {c.title}
@@ -391,7 +384,7 @@ export function AssistantDrawer({
 
         {/* Quick Prompts */}
         <div className="p-3 border-b border-[#E7E5E4] bg-[#FAFAF9] space-y-1.5">
-          <div className="text-[11px] font-medium text-[#737373]">Quick prompts:</div>
+          <div className="text-[11px] font-medium text-[#525252]">Quick prompts:</div>
           <div className="flex flex-wrap gap-1.5">
             {QUICK_PROMPTS.map((p) => (
               <button
@@ -407,27 +400,36 @@ export function AssistantDrawer({
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div
+          tabIndex={0}
+          aria-label="Conversation messages"
+          className="flex-1 overflow-y-auto p-4 space-y-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+        >
           {messages.map((m) => (
             <div
               key={m.id}
               className={`rounded-xl p-3.5 text-xs space-y-2 ${
                 m.role === "user"
-                  ? "bg-[#D97732] text-white ml-10"
+                  ? "bg-[#C2410C] text-white ml-10"
                   : "bg-[#FAFAF9] border border-[#E7E5E4] text-[#252525] mr-4"
               }`}
             >
               {m.role === "assistant" && m.id !== "welcome" && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#D97732] bg-[#FFF7F0] px-2 py-0.5 rounded border border-[#F5D0B5]">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    AI-generated ({m.mode === "grip_rag" ? "GRIP RAG" : "General AI"})
-                    {m.is_demo_data ? " • Demo data" : ""}
-                  </span>
-                  {m.timestamp && (
-                    <span className="text-[10px] text-[#737373]">
-                      {m.timestamp.slice(11, 19)}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#C2410C] bg-[#FFF7F0] px-2 py-0.5 rounded border border-[#F5D0B5]">
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      AI-generated ({m.mode === "grip_rag" ? "GRIP RAG" : "General AI"})
+                      {m.is_demo_data ? " • Demo data" : ""}
                     </span>
+                    {m.template_mode && (
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                        Template mode
+                      </span>
+                    )}
+                  </div>
+                  {m.timestamp && (
+                    <span className="text-[10px] text-[#525252]">{m.timestamp.slice(11, 19)}</span>
                   )}
                 </div>
               )}
@@ -444,7 +446,7 @@ export function AssistantDrawer({
                         key={cid}
                         href={`/clusters/${cid}`}
                         onClick={onClose}
-                        className="px-2 py-0.5 rounded bg-[#FFF7F0] border border-[#E89A5A] text-[#D97732] font-mono text-[10px] hover:bg-[#FEF0E3]"
+                        className="px-2 py-0.5 rounded bg-[#FFF7F0] border border-[#E89A5A] text-[#C2410C] font-mono text-[10px] hover:bg-[#FEF0E3]"
                       >
                         {cid}
                       </Link>
@@ -452,7 +454,7 @@ export function AssistantDrawer({
                     {m.related_complaint_ids?.slice(0, 5).map((cmp) => (
                       <span
                         key={cmp}
-                        className="px-1.5 py-0.5 rounded bg-white border border-[#E7E5E4] text-[#737373] font-mono text-[10px]"
+                        className="px-1.5 py-0.5 rounded bg-white border border-[#E7E5E4] text-[#525252] font-mono text-[10px]"
                       >
                         {cmp}
                       </span>
@@ -461,43 +463,41 @@ export function AssistantDrawer({
                 )}
 
               {/* Expandable "How did GRIP reach this conclusion?" */}
-              {m.role === "assistant" &&
-                m.evidence_snippets &&
-                m.evidence_snippets.length > 0 && (
-                  <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedEvidence((prev) => ({ ...prev, [m.id]: !prev[m.id] }))
-                      }
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#D97732] hover:underline"
-                    >
-                      {expandedEvidence[m.id] ? (
-                        <ChevronUp className="h-3 w-3" />
-                      ) : (
-                        <ChevronDown className="h-3 w-3" />
-                      )}
-                      How did GRIP reach this conclusion?
-                    </button>
-                    {expandedEvidence[m.id] && (
-                      <div className="mt-2 space-y-1.5 bg-white p-2.5 rounded-lg border border-[#E7E5E4]">
-                        <div className="text-[10px] text-[#737373]">
-                          Sources: {m.data_sources?.join(", ")}
-                        </div>
-                        {m.evidence_snippets.map((ev) => (
-                          <div key={ev.id} className="text-[11px] border-t border-[#E7E5E4] pt-1">
-                            <strong className="font-mono text-[#D97732]">{ev.id}</strong>:{" "}
-                            {ev.summary}
-                          </div>
-                        ))}
-                      </div>
+              {m.role === "assistant" && m.evidence_snippets && m.evidence_snippets.length > 0 && (
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedEvidence((prev) => ({ ...prev, [m.id]: !prev[m.id] }))
+                    }
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#C2410C] hover:underline"
+                  >
+                    {expandedEvidence[m.id] ? (
+                      <ChevronUp className="h-3 w-3" />
+                    ) : (
+                      <ChevronDown className="h-3 w-3" />
                     )}
-                  </div>
-                )}
+                    How did GRIP reach this conclusion?
+                  </button>
+                  {expandedEvidence[m.id] && (
+                    <div className="mt-2 space-y-1.5 bg-white p-2.5 rounded-lg border border-[#E7E5E4]">
+                      <div className="text-[10px] text-[#525252]">
+                        Sources: {m.data_sources?.join(", ")}
+                      </div>
+                      {m.evidence_snippets.map((ev) => (
+                        <div key={ev.id} className="text-[11px] border-t border-[#E7E5E4] pt-1">
+                          <strong className="font-mono text-[#C2410C]">{ev.id}</strong>:{" "}
+                          {ev.summary}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Actions: Copy, Regenerate, Feedback */}
               {m.role === "assistant" && m.id !== "welcome" && (
-                <div className="flex items-center justify-between pt-1.5 border-t border-[#E7E5E4] text-[#737373]">
+                <div className="flex items-center justify-between pt-1.5 border-t border-[#E7E5E4] text-[#525252]">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -505,7 +505,7 @@ export function AssistantDrawer({
                       className="inline-flex items-center gap-1 text-[10px] hover:text-[#252525]"
                     >
                       {copiedId === m.id ? (
-                        <Check className="h-3 w-3 text-[#16A34A]" />
+                        <Check className="h-3 w-3 text-[#15803D]" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}
@@ -528,7 +528,7 @@ export function AssistantDrawer({
                       onClick={() => sendFeedback(m.id, "up")}
                       aria-label="Rate helpful"
                       className={`p-1 rounded ${
-                        m.feedback === "up" ? "text-[#16A34A] bg-green-50" : "hover:text-[#252525]"
+                        m.feedback === "up" ? "text-[#15803D] bg-green-50" : "hover:text-[#252525]"
                       }`}
                     >
                       <ThumbsUp className="h-3 w-3" />
@@ -538,7 +538,7 @@ export function AssistantDrawer({
                       onClick={() => sendFeedback(m.id, "down")}
                       aria-label="Rate not helpful"
                       className={`p-1 rounded ${
-                        m.feedback === "down" ? "text-[#DC2626] bg-red-50" : "hover:text-[#252525]"
+                        m.feedback === "down" ? "text-[#B91C1C] bg-red-50" : "hover:text-[#252525]"
                       }`}
                     >
                       <ThumbsDown className="h-3 w-3" />
@@ -549,12 +549,16 @@ export function AssistantDrawer({
             </div>
           ))}
           {loading && (
-            <div className="text-xs text-[#737373] italic">
+            <div role="status" aria-live="polite" className="text-xs text-[#525252] italic">
               GRIP Intelligence is thinking...
             </div>
           )}
           {error && (
-            <div className="text-xs text-[#DC2626] bg-red-50 border border-red-200 rounded-lg p-2.5">
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="text-xs text-[#B91C1C] bg-red-50 border border-red-200 rounded-lg p-2.5"
+            >
               {error}
             </div>
           )}
@@ -574,13 +578,13 @@ export function AssistantDrawer({
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about GRIP data or any general question..."
             aria-label="Ask GRIP Intelligence"
-            className="flex-1 px-3 py-2 text-xs border border-[#E7E5E4] rounded-lg bg-[#FAFAF9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97732]"
+            className="flex-1 px-3 py-2 text-xs border border-[#E7E5E4] rounded-lg bg-[#FAFAF9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="Send message"
-            className="px-3.5 py-2 rounded-lg bg-[#D97732] text-white hover:bg-[#B85F22] disabled:opacity-40"
+            className="px-3.5 py-2 rounded-lg bg-[#C2410C] text-white hover:bg-[#B85F22] disabled:opacity-40"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>

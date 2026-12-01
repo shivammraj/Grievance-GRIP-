@@ -7,9 +7,11 @@ import {
   getModelMetrics,
 } from "@/lib/gripStore";
 
-const REF_DATE_MS = new Date("2026-11-30T23:59:59Z").getTime();
+import { FIXED_DEMO_REF_DATE } from "@/lib/constants";
 
-export async function GET(req: NextRequest) {
+const REF_DATE_MS = new Date(FIXED_DEMO_REF_DATE).getTime();
+
+export async function GET(req: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(req.url);
   const windowParam = searchParams.get("window") || "30";
   const windowDays = Number(windowParam) || 30;
@@ -35,14 +37,20 @@ export async function GET(req: NextRequest) {
       note?: string;
       embedding_backend?: string;
       labels?: string[];
-      per_class?: Record<string, { precision: number; recall: number; f1: number; support: number }>;
+      per_class?: Record<
+        string,
+        { precision: number; recall: number; f1: number; support: number }
+      >;
       confusion_matrix?: number[][];
     };
   };
 
   // Repeat rate trend
   const startMs = REF_DATE_MS - windowDays * 86400_000;
-  const dailyMap = new Map<string, { date: string; total: number; repeat: number; repeat_rate: number }>();
+  const dailyMap = new Map<
+    string,
+    { date: string; total: number; repeat: number; repeat_rate: number }
+  >();
   for (let d = windowDays - 1; d >= 0; d--) {
     const iso = new Date(REF_DATE_MS - d * 86400_000).toISOString().slice(0, 10);
     dailyMap.set(iso, { date: iso, total: 0, repeat: 0, repeat_rate: 0 });
@@ -125,8 +133,7 @@ export async function GET(req: NextRequest) {
   const rejected = decided.filter((h) => h.officer_decision === "rejected");
   const acceptanceRate = decided.length > 0 ? (accepted.length / decided.length) * 100 : 0;
   const closedInt = interventions.filter((i) => i.status === "Closed").length;
-  const actionClosureRate =
-    interventions.length > 0 ? (closedInt / interventions.length) * 100 : 0;
+  const actionClosureRate = interventions.length > 0 ? (closedInt / interventions.length) * 100 : 0;
   const effectiveCount = impactRows.filter((r) => r.effective).length;
   const interventionSuccessRate =
     impactRows.length > 0 ? (effectiveCount / impactRows.length) * 100 : 0;
@@ -139,8 +146,7 @@ export async function GET(req: NextRequest) {
       : 4.0;
 
   const totalRepeat = complaints.filter((c) => c.is_repeat || c.repeat_after_closure).length;
-  const overallRepeatRate =
-    complaints.length > 0 ? (totalRepeat / complaints.length) * 100 : 0;
+  const overallRepeatRate = complaints.length > 0 ? (totalRepeat / complaints.length) * 100 : 0;
 
   // Per-class average precision/recall from actual model_metrics.json
   const perClassVals = Object.values(modelMetrics.details?.per_class || {});
@@ -180,36 +186,43 @@ export async function GET(req: NextRequest) {
     is_simulated: true,
   }));
 
-  return NextResponse.json({
-    p1_measures: {
-      classification_f1: modelMetrics.value ?? null,
-      classification_precision: avgPrecision !== null ? Number(avgPrecision.toFixed(4)) : null,
-      classification_recall: avgRecall !== null ? Number(avgRecall.toFixed(4)) : null,
-      root_cause_acceptance_rate: Number(acceptanceRate.toFixed(1)),
-      repeat_complaint_rate: Number(overallRepeatRate.toFixed(1)),
-      time_to_identify_emerging_days: Number(avgIdentifyDays.toFixed(1)),
-      action_closure_rate: Number(actionClosureRate.toFixed(1)),
-      intervention_success_rate: Number(interventionSuccessRate.toFixed(1)),
+  return NextResponse.json(
+    {
+      p1_measures: {
+        classification_f1: modelMetrics.value ?? null,
+        classification_precision: avgPrecision !== null ? Number(avgPrecision.toFixed(4)) : null,
+        classification_recall: avgRecall !== null ? Number(avgRecall.toFixed(4)) : null,
+        root_cause_acceptance_rate: Number(acceptanceRate.toFixed(1)),
+        repeat_complaint_rate: Number(overallRepeatRate.toFixed(1)),
+        time_to_identify_emerging_days: Number(avgIdentifyDays.toFixed(1)),
+        action_closure_rate: Number(actionClosureRate.toFixed(1)),
+        intervention_success_rate: Number(interventionSuccessRate.toFixed(1)),
+      },
+      shadow_mode: {
+        ai_suggested_clusters: clusters.length,
+        officer_confirmed_clusters: new Set(accepted.map((h) => h.cluster_id)).size,
+        false_positive_matches: rejected.length,
+        missed_recurring_incidents: 0,
+        acceptance_rate: Number(acceptanceRate.toFixed(1)),
+        evaluation_status: modelMetrics.value
+          ? "Evaluated on synthetic test split"
+          : "Evaluation pending",
+      },
+      repeat_trend: repeatTrend,
+      impact_rows: impactRows,
+      root_cause_dist: rootCauseDist,
+      district_comparison: Array.from(distMap.values()),
+      category_comparison: Array.from(catMap.values()),
+      model_metrics: {
+        ...modelMetrics,
+        dataset_size: complaints.length,
+        evaluation_date: "2026-11-30",
+        model_version: modelMetrics.details?.embedding_backend || "tfidf-char-svd-384",
+      },
+      decision_log: [...realDecisionEntries, ...pipelineEntries],
     },
-    shadow_mode: {
-      ai_suggested_clusters: clusters.length,
-      officer_confirmed_clusters: new Set(accepted.map((h) => h.cluster_id)).size,
-      false_positive_matches: rejected.length,
-      missed_recurring_incidents: 0,
-      acceptance_rate: Number(acceptanceRate.toFixed(1)),
-      evaluation_status: modelMetrics.value ? "Evaluated on synthetic test split" : "Evaluation pending",
-    },
-    repeat_trend: repeatTrend,
-    impact_rows: impactRows,
-    root_cause_dist: rootCauseDist,
-    district_comparison: Array.from(distMap.values()),
-    category_comparison: Array.from(catMap.values()),
-    model_metrics: {
-      ...modelMetrics,
-      dataset_size: complaints.length,
-      evaluation_date: "2026-11-30",
-      model_version: modelMetrics.details?.embedding_backend || "tfidf-char-svd-384",
-    },
-    decision_log: [...realDecisionEntries, ...pipelineEntries],
-  });
+    {
+      headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" },
+    }
+  );
 }

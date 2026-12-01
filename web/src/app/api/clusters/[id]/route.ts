@@ -12,7 +12,7 @@ const GENERIC_REMARKS = new Set(["closed", "disposed", "निस्तारि
 export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
-) {
+): Promise<NextResponse> {
   const { id } = await context.params;
   const cluster = getClusters().find((c) => c.id === id);
   if (!cluster) {
@@ -27,7 +27,10 @@ export async function GET(
   const settings = getSettings();
   const jurisdiction = getJurisdiction() as {
     department?: string;
-    districts?: Record<string, { zone_office: string; escalation_path: string[]; blocks: Record<string, string> }>;
+    districts?: Record<
+      string,
+      { zone_office: string; escalation_path: string[]; blocks: Record<string, string> }
+    >;
   };
 
   // Resolution quality metrics ("closed != solved" check)
@@ -51,7 +54,8 @@ export async function GET(
 
   const distJurisdiction = jurisdiction.districts?.[cluster.district] || null;
   const firstBlock = complaints[0]?.block || "";
-  const fieldUnit = distJurisdiction?.blocks?.[firstBlock] || `Field Operations Unit — ${cluster.district}`;
+  const fieldUnit =
+    distJurisdiction?.blocks?.[firstBlock] || `Field Operations Unit — ${cluster.district}`;
 
   return NextResponse.json({
     cluster,
@@ -69,8 +73,7 @@ export async function GET(
       repeat_after_closure_pct: Number(racPct.toFixed(1)),
       generic_closure_pct: Number(genericPct.toFixed(1)),
       median_close_days: Number(medianCloseDays.toFixed(1)),
-      closed_not_solved_flag:
-        cluster.reopen_rate >= 0.25 || racPct >= 20 || genericPct >= 50,
+      closed_not_solved_flag: cluster.reopen_rate >= 0.25 || racPct >= 20 || genericPct >= 50,
     },
     responsible_chain: {
       department: "Urban Administration",

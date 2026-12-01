@@ -16,18 +16,38 @@ import { DICT } from "@/lib/i18n";
 
 const TARGET_FIELDS = [
   { key: "complaint_id", required: true, desc: "Unique complaint ticket ID (e.g. GR-1001)" },
-  { key: "description", required: true, desc: "Complaint text in Hindi, Hinglish, or English (PII auto-redacted)" },
-  { key: "category", required: false, desc: "Service category (Garbage, Water, Drainage, Streetlight)" },
+  {
+    key: "description",
+    required: true,
+    desc: "Complaint text in Hindi, Hinglish, or English (PII auto-redacted)",
+  },
+  {
+    key: "category",
+    required: false,
+    desc: "Service category (Garbage, Water, Drainage, Streetlight)",
+  },
   { key: "department", required: false, desc: "Department name (e.g. Urban Administration)" },
   { key: "ward", required: false, desc: "Ward number or zone identifier" },
   { key: "district", required: true, desc: "District name (e.g. Bhopal, Indore)" },
-  { key: "latitude", required: false, desc: "Latitude (converted to ~1 km grid cell; raw value dropped)" },
-  { key: "longitude", required: false, desc: "Longitude (converted to ~1 km grid cell; raw value dropped)" },
+  {
+    key: "latitude",
+    required: false,
+    desc: "Latitude (converted to ~1 km grid cell; raw value dropped)",
+  },
+  {
+    key: "longitude",
+    required: false,
+    desc: "Longitude (converted to ~1 km grid cell; raw value dropped)",
+  },
   { key: "submitted_at", required: false, desc: "Submission timestamp (YYYY-MM-DD HH:MM)" },
   { key: "status", required: false, desc: "Ticket status (Open / Closed)" },
   { key: "closed_at", required: false, desc: "Closure timestamp if closed" },
   { key: "reopened_count", required: false, desc: "Number of times reopened" },
-  { key: "citizen_reference", required: false, desc: "Pseudonymous citizen reference (hashed with salt)" },
+  {
+    key: "citizen_reference",
+    required: false,
+    desc: "Pseudonymous citizen reference (hashed with salt)",
+  },
 ];
 
 const SAMPLE_CSV = [
@@ -121,9 +141,7 @@ export default function UploadPage() {
       // Auto-map matching headers
       const autoMap: Record<string, string> = {};
       TARGET_FIELDS.forEach((tf) => {
-        const match = parsed.headers.find(
-          (h) => h.toLowerCase() === tf.key.toLowerCase()
-        );
+        const match = parsed.headers.find((h) => h.toLowerCase() === tf.key.toLowerCase());
         autoMap[tf.key] = match || "";
       });
       setMapping(autoMap);
@@ -171,9 +189,9 @@ export default function UploadPage() {
       return obj;
     });
 
-    const missingRequiredCols = TARGET_FIELDS.filter(
-      (tf) => tf.required && !mapping[tf.key]
-    ).map((tf) => tf.key);
+    const missingRequiredCols = TARGET_FIELDS.filter((tf) => tf.required && !mapping[tf.key]).map(
+      (tf) => tf.key
+    );
 
     if (missingRequiredCols.length > 0) {
       warnings.push(`Unmapped required columns: ${missingRequiredCols.join(", ")}`);
@@ -226,20 +244,18 @@ export default function UploadPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1 max-w-2xl">
           <div className="flex items-center gap-2">
-            <FileSpreadsheet className="h-5 w-5 text-[#D97732]" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-[#252525]">
-              {t.uploadTitle}
-            </h2>
+            <FileSpreadsheet className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+            <h2 className="text-base font-semibold text-[#252525]">{t.uploadTitle}</h2>
           </div>
-          <p className="text-xs text-[#737373]">{t.uploadDesc}</p>
+          <p className="text-xs text-[#525252]">{t.uploadDesc}</p>
         </div>
 
         <button
           type="button"
           onClick={downloadSampleCsv}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-orange-200 bg-[#FFF7F0] text-[#D97732] hover:bg-orange-100"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-orange-200 bg-[#FFF7F0] text-[#C2410C] hover:bg-orange-100"
         >
-          <Download className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+          <Download className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
           <span>{t.downloadSample}</span>
         </button>
       </div>
@@ -254,15 +270,15 @@ export default function UploadPage() {
         }}
         className="bg-white rounded-xl border-2 border-dashed border-orange-300 p-8 text-center space-y-3 hover:bg-[#FFF7F0]/40 transition-colors"
       >
-        <UploadCloud className="h-8 w-8 text-[#D97732] mx-auto" aria-hidden="true" />
+        <UploadCloud className="h-8 w-8 text-[#C2410C] mx-auto" aria-hidden="true" />
         <div className="text-sm font-medium text-[#252525]">
           Step 1: Drag &amp; drop a <code>.csv</code> file here, or click to select
         </div>
-        <div className="text-xs text-[#737373]">
+        <div className="text-xs text-[#525252]">
           Only validated CSV files are accepted. Phone numbers, names, and exact GPS are never
           stored raw.
         </div>
-        <label className="inline-block px-4 py-2 text-xs font-medium rounded-lg bg-[#D97732] text-white hover:bg-[#D97732] cursor-pointer">
+        <label className="inline-block px-4 py-2 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C] cursor-pointer">
           <span>Select CSV File</span>
           <input
             type="file"
@@ -275,13 +291,11 @@ export default function UploadPage() {
           />
         </label>
         {filename && (
-          <div className="text-xs font-medium text-[#16A34A]">
+          <div className="text-xs font-medium text-[#15803D]">
             Loaded: {filename} ({rawRows.length} rows)
           </div>
         )}
-        {fileError && (
-          <div className="text-xs text-[#DC2626] font-medium">{fileError}</div>
-        )}
+        {fileError && <div className="text-xs text-[#B91C1C] font-medium">{fileError}</div>}
       </div>
 
       {/* Steps 2-7: Preview, Column Mapping, Validation, Confirm */}
@@ -296,13 +310,11 @@ export default function UploadPage() {
               {TARGET_FIELDS.map((tf) => (
                 <label key={tf.key} className="space-y-1">
                   <span className="font-medium text-[#252525]">
-                    {tf.key} {tf.required && <span className="text-[#DC2626]">*</span>}
+                    {tf.key} {tf.required && <span className="text-[#B91C1C]">*</span>}
                   </span>
                   <select
                     value={mapping[tf.key] || ""}
-                    onChange={(e) =>
-                      setMapping((prev) => ({ ...prev, [tf.key]: e.target.value }))
-                    }
+                    onChange={(e) => setMapping((prev) => ({ ...prev, [tf.key]: e.target.value }))}
                     className="w-full px-2 py-1.5 border border-slate-200 rounded-lg bg-white"
                   >
                     <option value="">(unmapped)</option>
@@ -320,13 +332,13 @@ export default function UploadPage() {
             {(validation.warnings.length > 0 || validation.errors.length > 0) && (
               <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs space-y-1">
                 {validation.warnings.map((w, i) => (
-                  <div key={i} className="flex items-center gap-1.5 text-[#D97706]">
+                  <div key={i} className="flex items-center gap-1.5 text-[#B45309]">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                     <span>{w}</span>
                   </div>
                 ))}
                 {validation.errors.length > 0 && (
-                  <div className="flex items-center justify-between text-[#DC2626]">
+                  <div className="flex items-center justify-between text-[#B91C1C]">
                     <span>{validation.errors.length} row(s) have validation errors.</span>
                     <button
                       type="button"
@@ -347,7 +359,7 @@ export default function UploadPage() {
               Step 2: Preview Records (first 5 rows)
             </h3>
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-[#737373]">
+              <thead className="border-b border-slate-200 text-[#525252]">
                 <tr>
                   <th className="py-2 pr-3">complaint_id</th>
                   <th className="py-2 pr-3">description</th>
@@ -376,7 +388,7 @@ export default function UploadPage() {
                 type="button"
                 disabled={importing || validation.missingRequiredCols.length > 0}
                 onClick={confirmImport}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#D97732] text-white hover:bg-[#D97732] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C] disabled:opacity-40"
               >
                 <span>
                   {importing
@@ -395,13 +407,13 @@ export default function UploadPage() {
         <div className="space-y-6">
           <div className="bg-white rounded-xl border border-green-200 shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[#16A34A] font-semibold text-sm">
+              <div className="flex items-center gap-2 text-[#15803D] font-semibold text-sm">
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 <span>Step 8: Import Summary ({importResult.summary.filename})</span>
               </div>
               <Link
                 href="/repeat-intelligence"
-                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#D97732] text-white hover:bg-[#D97732]"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#C2410C] text-white hover:bg-[#C2410C]"
               >
                 View Updated Clusters &rarr;
               </Link>
@@ -409,32 +421,32 @@ export default function UploadPage() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[#737373]">Total Records</div>
+                <div className="text-[#525252]">Total Records</div>
                 <div className="text-lg font-bold">{importResult.summary.total_records}</div>
               </div>
               <div className="p-3 rounded-lg bg-green-50 border border-green-200">
-                <div className="text-[#16A34A]">Imported</div>
-                <div className="text-lg font-bold text-[#16A34A]">
+                <div className="text-[#15803D]">Imported</div>
+                <div className="text-lg font-bold text-[#15803D]">
                   {importResult.summary.imported_count}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[#737373]">Rejected</div>
+                <div className="text-[#525252]">Rejected</div>
                 <div className="text-lg font-bold">{importResult.summary.rejected_count}</div>
               </div>
               <div className="p-3 rounded-lg bg-amber-50 border border-amber-200">
-                <div className="text-[#D97706]">Duplicates</div>
+                <div className="text-[#B45309]">Duplicates</div>
                 <div className="text-lg font-bold">{importResult.summary.duplicate_count}</div>
               </div>
               <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[#737373]">Missing Location</div>
+                <div className="text-[#525252]">Missing Location</div>
                 <div className="text-lg font-bold">
                   {importResult.summary.missing_location_count}
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-[#FFF7F0] border border-orange-200">
-                <div className="text-[#D97732]">Matched Clusters</div>
-                <div className="text-lg font-bold text-[#D97732]">
+                <div className="text-[#C2410C]">Matched Clusters</div>
+                <div className="text-lg font-bold text-[#15803D]">
                   {importResult.summary.new_or_matched_clusters}
                 </div>
               </div>
@@ -443,19 +455,34 @@ export default function UploadPage() {
 
           <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3 overflow-x-auto">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#252525]">
-              <Sparkles className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
               <span>AI Complaint Understanding Output</span>
             </div>
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-[#737373]">
+              <caption className="sr-only">AI Complaint Understanding Output</caption>
+              <thead className="border-b border-slate-200 text-[#525252]">
                 <tr>
-                  <th className="py-2 pr-3">ID</th>
-                  <th className="py-2 pr-3">Language</th>
-                  <th className="py-2 pr-3">Category</th>
-                  <th className="py-2 pr-3">Service</th>
-                  <th className="py-2 pr-3">Location Ref</th>
-                  <th className="py-2 pr-3">Duplicate?</th>
-                  <th className="py-2">Matched Cluster</th>
+                  <th scope="col" className="py-2 pr-3">
+                    ID
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    Language
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    Category
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    Service
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    Location Ref
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    Duplicate?
+                  </th>
+                  <th scope="col" className="py-2">
+                    Matched Cluster
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -467,7 +494,7 @@ export default function UploadPage() {
                     <td className="py-2 pr-3">{a.service}</td>
                     <td className="py-2 pr-3">{a.location_ref}</td>
                     <td className="py-2 pr-3">{a.is_duplicate ? "Yes" : "No"}</td>
-                    <td className="py-2 font-mono text-[#D97732]">
+                    <td className="py-2 font-mono text-[#C2410C]">
                       {a.matched_cluster ? (
                         <Link href={`/clusters/${a.matched_cluster}`} className="underline">
                           {a.matched_cluster}
@@ -490,9 +517,9 @@ export default function UploadPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
           {TARGET_FIELDS.map((tf) => (
             <div key={tf.key} className="p-2 rounded bg-slate-50 border border-slate-200">
-              <span className="font-mono font-semibold text-[#D97732]">{tf.key}</span>
-              {tf.required && <span className="text-[#DC2626] ml-1">*</span>}
-              <span className="text-[#737373]"> — {tf.desc}</span>
+              <span className="font-mono font-semibold text-[#C2410C]">{tf.key}</span>
+              {tf.required && <span className="text-[#B91C1C] ml-1">*</span>}
+              <span className="text-[#525252]"> — {tf.desc}</span>
             </div>
           ))}
         </div>

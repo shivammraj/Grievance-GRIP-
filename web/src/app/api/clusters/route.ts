@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getClusters, getComplaints, getHypotheses } from "@/lib/gripStore";
 
-export async function GET(req: NextRequest) {
+export async function GET(req: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(req.url);
   const district = searchParams.get("district") || "all";
   const category = searchParams.get("category") || "all";
@@ -9,6 +9,8 @@ export async function GET(req: NextRequest) {
   const status = searchParams.get("status") || "all";
   const review = searchParams.get("review") || "all";
   const search = (searchParams.get("search") || "").trim().toLowerCase();
+  const pageParam = Number(searchParams.get("page") || 0);
+  const limitParam = Number(searchParams.get("limit") || 0);
 
   const hyps = getHypotheses();
   const complaints = getComplaints();
@@ -57,7 +59,10 @@ export async function GET(req: NextRequest) {
         const wardMatch = meta
           ? Array.from(meta.wards).some((w) => w.toLowerCase().includes(search))
           : false;
-        const cidMatch = meta ? meta.complaintIds.has(search) || Array.from(meta.complaintIds).some((id) => id.includes(search)) : false;
+        const cidMatch = meta
+          ? meta.complaintIds.has(search) ||
+            Array.from(meta.complaintIds).some((id) => id.includes(search))
+          : false;
         const textMatch = meta ? meta.snippets.some((s) => s.includes(search)) : false;
         const basicMatch =
           cl.title.toLowerCase().includes(search) ||
@@ -90,9 +95,7 @@ export async function GET(req: NextRequest) {
     });
 
   const clusterIds = new Set(clusters.map((c) => c.id));
-  const filteredComplaints = complaints.filter(
-    (c) => c.cluster_id && clusterIds.has(c.cluster_id)
-  );
+  const filteredComplaints = complaints.filter((c) => c.cluster_id && clusterIds.has(c.cluster_id));
   const byDay = new Map<string, number>();
   for (const c of filteredComplaints) {
     const dk = c.created_at.slice(0, 10);
@@ -103,6 +106,14 @@ export async function GET(req: NextRequest) {
     .slice(-30)
     .map(([date, count]) => ({ date, count }));
 
+  const sortedClusters = [...clusters].sort((a, b) => b.risk_score - a.risk_score);
+  const usePagination = pageParam > 0 && limitParam > 0;
+  const safeLimit = usePagination ? Math.min(Math.max(limitParam, 1), 100) : sortedClusters.length;
+  const safePage = usePagination ? Math.max(pageParam, 1) : 1;
+  const pagedClusters = usePagination
+    ? sortedClusters.slice((safePage - 1) * safeLimit, safePage * safeLimit)
+    : sortedClusters;
+
   return NextResponse.json({
     summary: {
       total_clusters: allClusters.length,
@@ -110,7 +121,13 @@ export async function GET(req: NextRequest) {
       recurring_incidents: filteredComplaints.length,
       requiring_review: clusters.filter((c) => c.needs_review).length,
     },
-    clusters,
+    pagination: {
+      page: safePage,
+      limit: safeLimit,
+      total: sortedClusters.length,
+      total_pages: Math.max(1, Math.ceil(sortedClusters.length / Math.max(safeLimit, 1))),
+    },
+    clusters: pagedClusters,
     trend,
   });
 }

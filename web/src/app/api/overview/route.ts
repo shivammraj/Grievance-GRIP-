@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getClusters,
-  getComplaints,
-  getHypotheses,
-  getInterventions,
-} from "@/lib/gripStore";
+import { getClusters, getComplaints, getHypotheses, getInterventions } from "@/lib/gripStore";
 
-const REF_DATE_MS = new Date("2026-11-30T23:59:59Z").getTime();
+import { FIXED_DEMO_REF_DATE } from "@/lib/constants";
+
+const REF_DATE_MS = new Date(FIXED_DEMO_REF_DATE).getTime();
 
 function parseCellCoords(cellId: string): { lat: number; lng: number } | null {
   const parts = cellId.split("_");
@@ -24,7 +21,7 @@ const SERVICE_LABEL: Record<string, string> = {
   Streetlight: "Street Lighting",
 };
 
-export async function GET(req: NextRequest) {
+export async function GET(req: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(req.url);
   const district = searchParams.get("district") || "all";
   const service = searchParams.get("service") || "all";
@@ -74,7 +71,11 @@ export async function GET(req: NextRequest) {
   const clusters = getClusters().filter((cl) => {
     if (district !== "all" && cl.district !== district) return false;
     if (service !== "all" && cl.category !== service) return false;
-    if (search && !cl.title.toLowerCase().includes(search) && !cl.id.toLowerCase().includes(search)) {
+    if (
+      search &&
+      !cl.title.toLowerCase().includes(search) &&
+      !cl.id.toLowerCase().includes(search)
+    ) {
       return false;
     }
     return true;
@@ -245,7 +246,10 @@ export async function GET(req: NextRequest) {
   const departmentPerformance = Array.from(catCounts.values()).map((c) => {
     const repeatPct = c.total > 0 ? (c.repeat / c.total) * 100 : 0;
     const resolutionPct = c.total > 0 ? (c.closed / c.total) * 100 : 0;
-    const score = Math.max(0, Math.min(100, Math.round(resolutionPct * 0.6 + (100 - repeatPct) * 0.4)));
+    const score = Math.max(
+      0,
+      Math.min(100, Math.round(resolutionPct * 0.6 + (100 - repeatPct) * 0.4))
+    );
     return {
       ...c,
       repeat_pct: Number(repeatPct.toFixed(1)),
@@ -257,48 +261,52 @@ export async function GET(req: NextRequest) {
   const overallPerfScore =
     departmentPerformance.length > 0
       ? Math.round(
-          departmentPerformance.reduce((s, d) => s + d.score, 0) /
-            departmentPerformance.length
+          departmentPerformance.reduce((s, d) => s + d.score, 0) / departmentPerformance.length
         )
       : 0;
 
-  return NextResponse.json({
-    kpis: {
-      total_grievances: rangedComplaints.length,
-      active_repeat_incidents: activeRepeatIncidents,
-      high_risk_clusters: highRiskClusters,
-      pending_interventions: pendingInterventions,
-      verified_resolutions: verifiedResolutions,
-      repeat_rate_30d: Number(repeatRate30.toFixed(1)),
-      repeat_rate_prev_30d: Number(repeatRatePrev30.toFixed(1)),
-      repeat_rate_delta: Number((repeatRate30 - repeatRatePrev30).toFixed(1)),
-      active_clusters: clusters.length,
-      emerging_issues_7d: alerts.length,
-      action_closure_rate: Number(actionClosureRate.toFixed(1)),
-      root_cause_acceptance_rate: Number(acceptanceRate.toFixed(1)),
-      decided_hypotheses: decidedHyps.length,
-      total_hypotheses: hypotheses.length,
-      department_performance_score: overallPerfScore,
+  return NextResponse.json(
+    {
+      kpis: {
+        total_grievances: rangedComplaints.length,
+        active_repeat_incidents: activeRepeatIncidents,
+        high_risk_clusters: highRiskClusters,
+        pending_interventions: pendingInterventions,
+        verified_resolutions: verifiedResolutions,
+        repeat_rate_30d: Number(repeatRate30.toFixed(1)),
+        repeat_rate_prev_30d: Number(repeatRatePrev30.toFixed(1)),
+        repeat_rate_delta: Number((repeatRate30 - repeatRatePrev30).toFixed(1)),
+        active_clusters: clusters.length,
+        emerging_issues_7d: alerts.length,
+        action_closure_rate: Number(actionClosureRate.toFixed(1)),
+        root_cause_acceptance_rate: Number(acceptanceRate.toFixed(1)),
+        decided_hypotheses: decidedHyps.length,
+        total_hypotheses: hypotheses.length,
+        department_performance_score: overallPerfScore,
+      },
+      work_queue: {
+        new_incidents_review: newIncidentsReview,
+        hypotheses_pending: hypothesesPending,
+        interventions_to_assign: interventionsToAssign,
+        delayed_actions: delayedActions,
+        resolutions_awaiting_verification: resolutionsAwaitingVerification,
+      },
+      intervention_stages: stageCounts,
+      department_performance: departmentPerformance,
+      trend_90d: Array.from(dailyMap.values()),
+      intervention_markers: interventions.map((i) => ({
+        id: i.id,
+        date: (i.monitoring_start || i.created_at).slice(0, 10),
+        label: i.action,
+      })),
+      emerging_alerts: alerts.slice(0, 6),
+      top_clusters: [...clusters].sort((a, b) => b.risk_score - a.risk_score).slice(0, 8),
+      map_cells: Array.from(cellMap.values()),
+      category_bars: Array.from(catCounts.values()),
+      district_bars: Array.from(distCounts.values()),
     },
-    work_queue: {
-      new_incidents_review: newIncidentsReview,
-      hypotheses_pending: hypothesesPending,
-      interventions_to_assign: interventionsToAssign,
-      delayed_actions: delayedActions,
-      resolutions_awaiting_verification: resolutionsAwaitingVerification,
-    },
-    intervention_stages: stageCounts,
-    department_performance: departmentPerformance,
-    trend_90d: Array.from(dailyMap.values()),
-    intervention_markers: interventions.map((i) => ({
-      id: i.id,
-      date: (i.monitoring_start || i.created_at).slice(0, 10),
-      label: i.action,
-    })),
-    emerging_alerts: alerts.slice(0, 6),
-    top_clusters: [...clusters].sort((a, b) => b.risk_score - a.risk_score).slice(0, 8),
-    map_cells: Array.from(cellMap.values()),
-    category_bars: Array.from(catCounts.values()),
-    district_bars: Array.from(distCounts.values()),
-  });
+    {
+      headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" },
+    }
+  );
 }

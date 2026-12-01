@@ -40,9 +40,18 @@ HONORIFIC_NAME_RE = re.compile(
 )
 
 COMMON_NAMES = [
-    "Ramesh Sharma", "Sunita Verma", "Anil Patel", "Priya Tiwari",
-    "Rajesh Dubey", "Meena Joshi", "Suresh Yadav", "Kavita Gupta",
-    "मोहन लाल", "रेखा देवी", "दिनेश कुमार", "आशा सिंह",
+    "Ramesh Sharma",
+    "Sunita Verma",
+    "Anil Patel",
+    "Priya Tiwari",
+    "Rajesh Dubey",
+    "Meena Joshi",
+    "Suresh Yadav",
+    "Kavita Gupta",
+    "मोहन लाल",
+    "रेखा देवी",
+    "दिनेश कुमार",
+    "आशा सिंह",
 ]
 COMMON_NAMES_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(n) for n in COMMON_NAMES) + r")\b",
@@ -50,9 +59,30 @@ COMMON_NAMES_RE = re.compile(
 )
 
 HINGLISH_MARKERS = {
-    "nahi", "paani", "pani", "gadi", "gaadi", "kachra", "naali", "gali",
-    "raha", "rahi", "hai", "hain", "mein", "kar", "band", "pichle",
-    "din", "se", "bahut", "baarish", "kharab", "ganda", "safai", "paas",
+    "nahi",
+    "paani",
+    "pani",
+    "gadi",
+    "gaadi",
+    "kachra",
+    "naali",
+    "gali",
+    "raha",
+    "rahi",
+    "hai",
+    "hain",
+    "mein",
+    "kar",
+    "band",
+    "pichle",
+    "din",
+    "se",
+    "bahut",
+    "baarish",
+    "kharab",
+    "ganda",
+    "safai",
+    "paas",
 }
 
 SPELLING_VARIANTS = {
@@ -95,7 +125,7 @@ def redact_pii(text: str) -> tuple[str, dict[str, int]]:
 def detect_language(text: str) -> str:
     if not text:
         return "en"
-    dev_chars = sum(1 for ch in text if "\u0900" <= ch <= "\u097F")
+    dev_chars = sum(1 for ch in text if "\u0900" <= ch <= "\u097f")
     alpha_chars = sum(1 for ch in text if ch.isalpha())
     if alpha_chars > 0 and (dev_chars / alpha_chars) >= 0.25:
         return "hi"
@@ -116,7 +146,7 @@ def normalize_text(text: str) -> str:
 
 def hash_citizen(citizen_id: str, salt: str | None = None) -> str:
     effective_salt = salt or os.getenv("CITIZEN_HASH_SALT", "grip-demo-salt-change-me")
-    digest = hashlib.sha256(f"{effective_salt}:{citizen_id}".encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(f"{effective_salt}:{citizen_id}".encode()).hexdigest()
     return digest[:16]
 
 
@@ -128,12 +158,14 @@ def to_grid_cell(lat: float, lng: float) -> str:
 
 
 def ingest_csv(
-    csv_path: Path | str = DATA_DIR / "complaints.csv",
-    output_path: Path | str = DATA_DIR / "complaints_clean.csv",
+    csv_path: Path | str | None = None,
+    output_path: Path | str | None = None,
 ) -> dict[str, Any]:
-    csv_path = Path(csv_path)
-    output_path = Path(output_path)
-    df = pd.read_csv(csv_path)
+    resolved_csv = Path(csv_path) if csv_path is not None else DATA_DIR / "complaints.csv"
+    resolved_out = (
+        Path(output_path) if output_path is not None else DATA_DIR / "complaints_clean.csv"
+    )
+    df = pd.read_csv(resolved_csv)
 
     missing_cols = REQUIRED_COLUMNS - set(df.columns)
     if missing_cols:
@@ -158,7 +190,9 @@ def ingest_csv(
                 reason = "non_numeric_coordinates"
 
         if reason:
-            rejected_rows.append({"row_index": int(idx), "id": str(row.get("id", "")), "reason": reason})
+            rejected_rows.append(
+                {"row_index": int(idx), "id": str(row.get("id", "")), "reason": reason}
+            )
             continue
 
         raw_text = str(row["text"])
@@ -172,7 +206,9 @@ def ingest_csv(
         citizen_hash = hash_citizen(str(row["citizen_id"]))
 
         if len(samples) < 5 and sum(counts.values()) > 0:
-            samples.append({"id": str(row["id"]), "before": raw_text, "after": normalized, "language": lang})
+            samples.append(
+                {"id": str(row["id"]), "before": raw_text, "after": normalized, "language": lang}
+            )
 
         clean_rows.append(
             {
@@ -180,17 +216,27 @@ def ingest_csv(
                 "text_redacted": normalized,
                 "language": lang,
                 "category": str(row["category"]) if pd.notna(row.get("category")) else None,
-                "subcategory": str(row["subcategory"]) if pd.notna(row.get("subcategory")) else None,
+                "subcategory": (
+                    str(row["subcategory"]) if pd.notna(row.get("subcategory")) else None
+                ),
                 "department": str(row.get("department") or "Urban Administration"),
                 "district": str(row["district"]),
                 "block": str(row["block"]) if pd.notna(row.get("block")) else "",
                 "area_name": str(row["area_name"]) if pd.notna(row.get("area_name")) else "",
                 "grid_cell_id": grid_cell,
                 "created_at": str(row["created_at"]),
-                "closed_at": str(row["closed_at"]) if pd.notna(row.get("closed_at")) and str(row["closed_at"]).strip() else None,
+                "closed_at": (
+                    str(row["closed_at"])
+                    if pd.notna(row.get("closed_at")) and str(row["closed_at"]).strip()
+                    else None
+                ),
                 "status": str(row["status"]),
-                "closure_remark": str(row["closure_remark"]) if pd.notna(row.get("closure_remark")) else "",
-                "reopened_count": int(row["reopened_count"]) if pd.notna(row.get("reopened_count")) else 0,
+                "closure_remark": (
+                    str(row["closure_remark"]) if pd.notna(row.get("closure_remark")) else ""
+                ),
+                "reopened_count": (
+                    int(row["reopened_count"]) if pd.notna(row.get("reopened_count")) else 0
+                ),
                 "reopened_at": None,
                 "citizen_hash": citizen_hash,
                 "is_duplicate": False,
@@ -203,8 +249,8 @@ def ingest_csv(
         )
 
     clean_df = pd.DataFrame(clean_rows)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    clean_df.to_csv(output_path, index=False)
+    resolved_out.parent.mkdir(parents=True, exist_ok=True)
+    clean_df.to_csv(resolved_out, index=False)
 
     report = {
         "total_rows": len(df),
@@ -212,16 +258,22 @@ def ingest_csv(
         "rejected_count": len(rejected_rows),
         "rejected_rows": rejected_rows[:50],
         "redaction_counts": redaction_totals,
-        "language_counts": clean_df["language"].value_counts().to_dict() if not clean_df.empty else {},
+        "language_counts": (
+            clean_df["language"].value_counts().to_dict() if not clean_df.empty else {}
+        ),
         "samples": samples,
     }
-    (DATA_DIR / "ingest_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    (DATA_DIR / "ingest_report.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     return report
 
 
 if __name__ == "__main__":
     res = ingest_csv()
-    print(f"Accepted: {res['accepted_rows']} / {res['total_rows']}, Rejected: {res['rejected_count']}")
+    print(
+        f"Accepted: {res['accepted_rows']} / {res['total_rows']}, Rejected: {res['rejected_count']}"
+    )
     print("Redaction counts:", res["redaction_counts"])
     print("Language counts:", res["language_counts"])
     for s in res["samples"]:

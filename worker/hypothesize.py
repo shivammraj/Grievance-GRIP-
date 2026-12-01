@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 from collections import Counter
 from pathlib import Path
@@ -12,21 +13,20 @@ import pandas as pd
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from constants import FIXED_DEMO_REF_DATE, GENERIC_CLOSURE_REMARKS, RAIN_DATES
+
 load_dotenv()
 
+logger = logging.getLogger("grip-worker.hypothesize")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
-GENERIC_REMARKS = {"closed", "disposed", "निस्तारित", "resolved", "done", ""}
-
-RAIN_DATES = {
-    "2026-07-03", "2026-07-04", "2026-07-31", "2026-08-01",
-    "2026-08-27", "2026-09-21", "2026-09-22", "2026-10-17",
-    "2026-11-10", "2026-11-11", "2026-11-22",
-}
+GENERIC_REMARKS = set(GENERIC_CLOSURE_REMARKS)
 
 
-def extract_signals(sub: pd.DataFrame, ref_date_str: str = "2026-11-30") -> list[dict[str, Any]]:
+def extract_signals(
+    sub: pd.DataFrame, ref_date_str: str = FIXED_DEMO_REF_DATE
+) -> list[dict[str, Any]]:
     signals: list[dict[str, Any]] = []
     n = len(sub)
     if n == 0:
@@ -73,7 +73,9 @@ def extract_signals(sub: pd.DataFrame, ref_date_str: str = "2026-11-30") -> list
 
     # 6. wide_spread_in_area: multiple grid cells or sustained >= 14 days
     if sub["grid_cell_id"].nunique() >= 2 or dur_days >= 14:
-        signals.append({"tag": "wide_spread_in_area", "complaint_ids": sub["id"].astype(str).tolist()})
+        signals.append(
+            {"tag": "wide_spread_in_area", "complaint_ids": sub["id"].astype(str).tolist()}
+        )
 
     # 7. sudden_onset: all complaints in last 7 days
     if (ref_dt - dt.min()).days <= 7:
@@ -85,7 +87,9 @@ def extract_signals(sub: pd.DataFrame, ref_date_str: str = "2026-11-30") -> list
     return signals
 
 
-def template_hypotheses(cluster: dict[str, Any], signals: list[dict[str, Any]], sub: pd.DataFrame) -> list[dict[str, Any]]:
+def template_hypotheses(
+    cluster: dict[str, Any], signals: list[dict[str, Any]], sub: pd.DataFrame
+) -> list[dict[str, Any]]:
     cat = cluster["category"]
     total = int(cluster["complaint_count"])
     sig_map = {s["tag"]: s["complaint_ids"] for s in signals}
@@ -98,7 +102,8 @@ def template_hypotheses(cluster: dict[str, Any], signals: list[dict[str, Any]], 
         hyps.append(
             {
                 "label": "Missed scheduled collection beat on specific weekdays",
-                "evidence_tags": [t for t in ("weekday_gap", "generic_closure") if t in sig_map] or ["weekday_gap"],
+                "evidence_tags": [t for t in ("weekday_gap", "generic_closure") if t in sig_map]
+                or ["weekday_gap"],
                 "supporting_count": len(ids),
                 "total_count": total,
                 "cited_complaint_ids": ids[:10],
@@ -146,7 +151,8 @@ def template_hypotheses(cluster: dict[str, Any], signals: list[dict[str, Any]], 
         hyps.append(
             {
                 "label": "Stormwater runoff bottleneck or silted drain chamber",
-                "evidence_tags": [t for t in ("rain_spike", "wide_spread_in_area") if t in sig_map] or ["rain_spike"],
+                "evidence_tags": [t for t in ("rain_spike", "wide_spread_in_area") if t in sig_map]
+                or ["rain_spike"],
                 "supporting_count": len(ids),
                 "total_count": total,
                 "cited_complaint_ids": ids[:10],
@@ -216,7 +222,9 @@ def template_hypotheses(cluster: dict[str, Any], signals: list[dict[str, Any]], 
     return hyps[:3]
 
 
-def call_coarena_llm(cluster: dict[str, Any], signals: list[dict[str, Any]], samples: list[dict[str, str]]) -> dict[str, Any] | None:
+def call_coarena_llm(
+    cluster: dict[str, Any], signals: list[dict[str, Any]], samples: list[dict[str, str]]
+) -> dict[str, Any] | None:
     base_url = os.getenv("LLM_BASE_URL", "https://coarena.ai/api/v1")
     api_key = os.getenv("LLM_API_KEY", "coa_4f7910ce")
     model = os.getenv("LLM_MODEL", "gemini-3-8-flash")
@@ -252,6 +260,7 @@ def call_coarena_llm(cluster: dict[str, Any], signals: list[dict[str, Any]], sam
             ],
             temperature=0.2,
             max_tokens=600,
+            timeout=10.0,
         )
         raw = (resp.choices[0].message.content or "").strip()
         if raw.startswith("```"):
@@ -259,7 +268,8 @@ def call_coarena_llm(cluster: dict[str, Any], signals: list[dict[str, Any]], sam
         parsed = json.loads(raw)
         if all(k in parsed for k in ("title", "summary_en", "summary_hi", "verify_checklist")):
             return parsed
-    except Exception:
+    except (OSError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        logger.warning("LLM hypothesis enrichment failed, using template fallback: %s", exc)
         return None
     return None
 

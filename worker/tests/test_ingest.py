@@ -17,7 +17,9 @@ def test_hindi_names_and_honorifics_redacted():
 
 
 def test_english_honorific_and_phone_formats():
-    text = "Caller Mr Ramesh Sharma mob +91 9876543210 and 88776 65544, ID 2345 6789 0123, pin 462016."
+    text = (
+        "Caller Mr Ramesh Sharma mob +91 9876543210 and 88776 65544, ID 2345 6789 0123, pin 462016."
+    )
     redacted, counts = redact_pii(text)
     assert "Ramesh Sharma" not in redacted
     assert "9876543210" not in redacted

@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
 
   if (loading && !data) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-[#737373]">
+      <div className="bg-white rounded-xl border border-slate-200 p-8 min-h-[700px] text-center text-sm text-[#525252]">
         Loading analytics...
       </div>
     );
@@ -240,7 +240,7 @@ export default function AnalyticsPage() {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[#737373]">{t.trendWindow}</span>
+          <span className="text-xs font-medium text-[#525252]">{t.trendWindow}</span>
           {["7", "30", "90"].map((w) => (
             <button
               key={w}
@@ -248,7 +248,7 @@ export default function AnalyticsPage() {
               onClick={() => setWindowDays(w)}
               className={`px-3 py-1 text-xs font-medium rounded-lg border ${
                 windowDays === w
-                  ? "bg-[#D97732] text-white border-[#D97732]"
+                  ? "bg-[#C2410C] text-white border-[#C2410C]"
                   : "bg-white text-[#252525] border-slate-200"
               }`}
             >
@@ -262,7 +262,7 @@ export default function AnalyticsPage() {
             type="button"
             disabled={simulating}
             onClick={handleSimulate2W}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#16A34A] text-white hover:bg-green-700"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#15803D] text-white hover:bg-green-700"
           >
             <FastForward className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{simulating ? "..." : t.simulate2w}</span>
@@ -272,7 +272,7 @@ export default function AnalyticsPage() {
             onClick={openAuditDrawer}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-[#FFF7F0]"
           >
-            <History className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
+            <History className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
             <span>{t.auditLogsBtn}</span>
           </button>
           <button
@@ -301,12 +301,10 @@ export default function AnalyticsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-[#D97732]" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
             <div>
-              <h2 className="text-sm font-semibold text-[#252525]">
-                {t.shadowModeTitle}
-              </h2>
-              <p className="text-xs text-[#737373]">
+              <h2 className="text-sm font-semibold text-[#252525]">{t.shadowModeTitle}</h2>
+              <p className="text-xs text-[#525252]">
                 Shadow Mode allows GRIP to analyse grievance data and generate recommendations
                 without changing official records or triggering administrative actions.
               </p>
@@ -321,7 +319,7 @@ export default function AnalyticsPage() {
                   "Explain the current repeat complaint trends, compare departments, and summarize Shadow Mode performance."
                 )
               }
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E7E5E4] bg-[#FFF7F0] text-[#D97732] hover:bg-[#FEF0E3]"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E7E5E4] bg-[#FFF7F0] text-[#C2410C] hover:bg-[#FEF0E3]"
             >
               Ask GRIP AI
             </button>
@@ -331,7 +329,7 @@ export default function AnalyticsPage() {
               onClick={handleToggleShadowMode}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                 shadowMode
-                  ? "bg-[#D97732] text-white border-[#D97732] hover:bg-[#B85F22]"
+                  ? "bg-[#C2410C] text-white border-[#C2410C] hover:bg-[#B85F22]"
                   : "bg-slate-100 text-[#252525] border-[#E7E5E4] hover:bg-slate-200"
               }`}
             >
@@ -346,10 +344,11 @@ export default function AnalyticsPage() {
         {shadowToast && (
           <div
             role="status"
+            aria-live="polite"
             className={`text-xs px-3 py-2 rounded-lg border ${
               shadowToast.type === "ok"
-                ? "bg-green-50 border-green-200 text-[#16A34A]"
-                : "bg-red-50 border-red-200 text-[#DC2626]"
+                ? "bg-green-50 border-green-200 text-[#15803D]"
+                : "bg-red-50 border-red-200 text-[#B91C1C]"
             }`}
           >
             {shadowToast.text}
@@ -358,30 +357,30 @@ export default function AnalyticsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-[#FFF7F0] border border-orange-200">
-            <div className="font-semibold text-[#D97732]">
+            <div className="font-semibold text-[#C2410C]">
               {lang === "hi" ? "1. विश्लेषण (Analyse)" : "1. Analyse"}
             </div>
-            <div className="text-[#737373] mt-0.5">
+            <div className="text-[#525252] mt-0.5">
               {lang === "hi"
                 ? "AI 5 जिलों के गोपनीय शिकायत रिकॉर्ड की जांच करता है।"
                 : "AI examines redacted grievance records across 5 districts."}
             </div>
           </div>
           <div className="p-3 rounded-lg bg-[#FFF7F0] border border-orange-200">
-            <div className="font-semibold text-[#D97732]">
+            <div className="font-semibold text-[#C2410C]">
               {lang === "hi" ? "2. सुझाव (Recommend)" : "2. Recommend"}
             </div>
-            <div className="text-[#737373] mt-0.5">
+            <div className="text-[#525252] mt-0.5">
               {lang === "hi"
                 ? `AI (${sm.ai_suggested_clusters}) क्लस्टर और मूल-कारण परिकल्पनाएं सुझाता है।`
                 : `AI proposes repeat clusters (${sm.ai_suggested_clusters}) and root-cause hypotheses.`}
             </div>
           </div>
           <div className="p-3 rounded-lg bg-[#FFF7F0] border border-orange-200">
-            <div className="font-semibold text-[#D97732]">
+            <div className="font-semibold text-[#C2410C]">
               {lang === "hi" ? "3. तुलना (Compare)" : "3. Compare"}
             </div>
-            <div className="text-[#737373] mt-0.5">
+            <div className="text-[#525252] mt-0.5">
               {lang === "hi"
                 ? "अधिकारी सत्यापित परिणामों के आधार पर AI सुझावों की समीक्षा करते हैं।"
                 : "Officers review AI suggestions against verified field outcomes."}
@@ -391,41 +390,35 @@ export default function AnalyticsPage() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
+            <div className="text-[#525252]">
               {lang === "hi" ? "AI-सुझाए गए क्लस्टर" : "AI-Suggested Clusters"}
             </div>
             <div className="text-lg font-bold">{sm.ai_suggested_clusters}</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
+            <div className="text-[#525252]">
               {lang === "hi" ? "अधिकारी द्वारा पुष्ट" : "Officer-Confirmed"}
             </div>
-            <div className="text-lg font-bold text-[#16A34A]">
-              {sm.officer_confirmed_clusters}
-            </div>
+            <div className="text-lg font-bold text-[#15803D]">{sm.officer_confirmed_clusters}</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
+            <div className="text-[#525252]">
               {lang === "hi" ? "गलत मिलान" : "False-Positive Matches"}
             </div>
-            <div className="text-lg font-bold text-[#DC2626]">
-              {sm.false_positive_matches}
-            </div>
+            <div className="text-lg font-bold text-[#B91C1C]">{sm.false_positive_matches}</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
+            <div className="text-[#525252]">
               {lang === "hi" ? "छूटी हुई घटनाएं" : "Missed Incidents"}
             </div>
             <div className="text-lg font-bold">{sm.missed_recurring_incidents}</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
-              {lang === "hi" ? "स्वीकृति दर" : "Acceptance Rate"}
-            </div>
-            <div className="text-lg font-bold text-[#D97732]">{sm.acceptance_rate}%</div>
+            <div className="text-[#525252]">{lang === "hi" ? "स्वीकृति दर" : "Acceptance Rate"}</div>
+            <div className="text-lg font-bold text-[#C2410C]">{sm.acceptance_rate}%</div>
           </div>
           <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div className="text-[#737373]">
+            <div className="text-[#525252]">
               {lang === "hi" ? "मूल्यांकन स्थिति" : "Evaluation Status"}
             </div>
             <div className="text-xs font-semibold mt-1">{sm.evaluation_status}</div>
@@ -437,10 +430,8 @@ export default function AnalyticsPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-[#252525]">
-              {t.modelQualityTitle}
-            </h2>
-            <p className="text-xs text-[#737373]">
+            <h2 className="text-sm font-semibold text-[#252525]">{t.modelQualityTitle}</h2>
+            <p className="text-xs text-[#525252]">
               Model: <strong>{data.model_metrics.model_version}</strong> • Dataset:{" "}
               <strong>{data.model_metrics.dataset_size}</strong> records • Evaluated:{" "}
               <strong>{data.model_metrics.evaluation_date}</strong> (
@@ -450,59 +441,59 @@ export default function AnalyticsPage() {
         </div>
 
         {m.classification_f1 === null ? (
-          <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 text-xs text-[#D97706]">
+          <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 text-xs text-[#B45309]">
             Evaluation pending — upload labelled test data to measure model performance.
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-[#737373]">Macro F1 Score</span>
+                <span className="font-medium text-[#525252]">Macro F1 Score</span>
                 <span
                   title="Macro F1 measures classification performance across all service categories equally, regardless of how common each category is."
-                  className="text-[#D97732] cursor-help"
+                  className="text-[#C2410C] cursor-help"
                 >
                   <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <div className="text-xl font-bold text-[#D97732]">
+              <div className="text-xl font-bold text-[#C2410C]">
                 {(m.classification_f1 * 100).toFixed(1)}%
               </div>
-              <div className="text-[11px] text-[#737373]">
+              <div className="text-[11px] text-[#525252]">
                 Balanced score across all 11 subcategories equally.
               </div>
             </div>
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-medium text-[#737373]">Precision (Correctness)</div>
+              <div className="font-medium text-[#525252]">Precision (Correctness)</div>
               <div className="text-xl font-bold text-[#252525]">
                 {m.classification_precision !== null
                   ? `${(m.classification_precision * 100).toFixed(1)}%`
                   : "Pending"}
               </div>
-              <div className="text-[11px] text-[#737373]">
+              <div className="text-[11px] text-[#525252]">
                 Share of AI category predictions that are actually right.
               </div>
             </div>
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-medium text-[#737373]">Recall (Coverage)</div>
+              <div className="font-medium text-[#525252]">Recall (Coverage)</div>
               <div className="text-xl font-bold text-[#252525]">
                 {m.classification_recall !== null
                   ? `${(m.classification_recall * 100).toFixed(1)}%`
                   : "Pending"}
               </div>
-              <div className="text-[11px] text-[#737373]">
+              <div className="text-[11px] text-[#525252]">
                 Share of real complaints correctly caught by the classifier.
               </div>
             </div>
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-medium text-[#737373]">Human Review Acceptance</div>
-              <div className="text-xl font-bold text-[#16A34A]">
+              <div className="font-medium text-[#525252]">Human Review Acceptance</div>
+              <div className="text-xl font-bold text-[#C2410C]">
                 {m.root_cause_acceptance_rate}%
               </div>
-              <div className="text-[11px] text-[#737373]">
+              <div className="text-[11px] text-[#525252]">
                 Rate at which officers accept or refine AI hypotheses.
               </div>
             </div>
@@ -514,12 +505,12 @@ export default function AnalyticsPage() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+            <Sliders className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-[#252525]">
               Interactive Analytics Simulator (What-If Projection)
             </h2>
           </div>
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-[#D97706] border border-amber-200">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-[#B45309] border border-amber-200">
             Hypothetical simulation — not actual measured impact
           </span>
         </div>
@@ -527,7 +518,7 @@ export default function AnalyticsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
           <div className="space-y-3 text-xs">
             <label className="block space-y-1">
-              <span className="font-medium text-[#737373]">Service Category</span>
+              <span className="font-medium text-[#525252]">Service Category</span>
               <select
                 value={simCategory}
                 onChange={(e) => setSimCategory(e.target.value)}
@@ -541,7 +532,7 @@ export default function AnalyticsPage() {
             </label>
 
             <label className="block space-y-1">
-              <span className="font-medium text-[#737373]">
+              <span className="font-medium text-[#525252]">
                 Intervention Coverage / Frequency: <strong>{simCoveragePct}%</strong>
               </span>
               <input
@@ -556,7 +547,7 @@ export default function AnalyticsPage() {
             </label>
 
             <label className="block space-y-1">
-              <span className="font-medium text-[#737373]">
+              <span className="font-medium text-[#525252]">
                 Assumed Fix Effectiveness: <strong>{simEffectivenessPct}%</strong>
               </span>
               <input
@@ -573,26 +564,20 @@ export default function AnalyticsPage() {
 
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-[11px] text-[#737373]">Baseline Repeat</div>
-              <div className="text-xl font-bold text-[#252525]">
-                {simResult.baselineRepeat}
-              </div>
+              <div className="text-[11px] text-[#525252]">Baseline Repeat</div>
+              <div className="text-xl font-bold text-[#252525]">{simResult.baselineRepeat}</div>
             </div>
             <div className="p-3 rounded-lg bg-[#FFF7F0] border border-orange-200">
-              <div className="text-[11px] text-[#D97732]">Simulated Future</div>
-              <div className="text-xl font-bold text-[#D97732]">
-                {simResult.projectedRepeat}
-              </div>
+              <div className="text-[11px] text-[#C2410C]">Simulated Future</div>
+              <div className="text-xl font-bold text-[#C2410C]">{simResult.projectedRepeat}</div>
             </div>
             <div className="p-3 rounded-lg bg-green-50 border border-green-200">
-              <div className="text-[11px] text-[#16A34A]">Est. Reduction</div>
-              <div className="text-xl font-bold text-[#16A34A]">
-                -{simResult.reductionPct}%
-              </div>
+              <div className="text-[11px] text-[#15803D]">Est. Reduction</div>
+              <div className="text-xl font-bold text-[#15803D]">-{simResult.reductionPct}%</div>
             </div>
           </div>
 
-          <div className="text-xs text-[#737373] bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-1">
+          <div className="text-xs text-[#525252] bg-slate-50 p-3.5 rounded-lg border border-slate-200 space-y-1">
             <div className="font-semibold text-[#252525]">Simulation Assumptions</div>
             <p>
               Projected future repeat complaints = Baseline &times; (1 &minus; Coverage &times;
@@ -609,7 +594,7 @@ export default function AnalyticsPage() {
             <h2 className="text-sm font-semibold text-[#252525]">
               Measured Intervention Impact (28d Before vs After)
             </h2>
-            <span className="text-[11px] text-[#737373]">small samples, demo data</span>
+            <span className="text-[11px] text-[#525252]">small samples, demo data</span>
           </div>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
@@ -619,7 +604,12 @@ export default function AnalyticsPage() {
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="before_28d" name="Before (28d)" fill="#94A3B8" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="before_28d"
+                  name="Before (28d)"
+                  fill="#94A3B8"
+                  radius={[4, 4, 0, 0]}
+                />
                 <Bar dataKey="after_28d" name="After (28d)" fill="#D97732" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -657,42 +647,51 @@ export default function AnalyticsPage() {
           <h2 className="text-sm font-semibold text-[#252525]">
             AI Decision Log ({data.decision_log.length} entries)
           </h2>
-          <span className="text-[11px] text-[#737373]">
+          <span className="text-[11px] text-[#525252]">
             Simulated demo events are explicitly labelled
           </span>
         </div>
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-200 text-[#737373]">
+          <caption className="sr-only">AI Decision Log</caption>
+          <thead className="border-b border-slate-200 text-[#525252]">
             <tr>
-              <th className="py-2 pr-3 font-medium">Decision ID</th>
-              <th className="py-2 pr-3 font-medium">Operation &amp; Model</th>
-              <th className="py-2 pr-3 font-medium">Target</th>
-              <th className="py-2 pr-3 font-medium">AI Output &amp; Evidence</th>
-              <th className="py-2 pr-3 font-medium">Status</th>
-              <th className="py-2 font-medium">Officer Note</th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Decision ID
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Operation &amp; Model
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Target
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                AI Output &amp; Evidence
+              </th>
+              <th scope="col" className="py-2 pr-3 font-medium">
+                Status
+              </th>
+              <th scope="col" className="py-2 font-medium">
+                Officer Note
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {data.decision_log.map((d) => (
               <tr key={d.id}>
-                <td className="py-2.5 pr-3 font-mono text-[11px] text-[#D97732]">
-                  {d.id}
-                </td>
+                <td className="py-2.5 pr-3 font-mono text-[11px] text-[#C2410C]">{d.id}</td>
                 <td className="py-2.5 pr-3">
                   <div className="font-medium">{d.operation}</div>
-                  <div className="text-[10px] text-[#737373]">{d.model_version}</div>
+                  <div className="text-[10px] text-[#525252]">{d.model_version}</div>
                 </td>
                 <td className="py-2.5 pr-3 font-mono">{d.target_id}</td>
                 <td className="py-2.5 pr-3 max-w-[260px]">
                   <div className="truncate font-medium">{d.ai_output}</div>
-                  <div className="text-[10px] text-[#737373]">{d.evidence}</div>
+                  <div className="text-[10px] text-[#525252]">{d.evidence}</div>
                 </td>
                 <td className="py-2.5 pr-3">
                   <StatusBadge status={d.review_status} />
                 </td>
-                <td className="py-2.5 text-[#737373] max-w-[200px] truncate">
-                  {d.officer_note}
-                </td>
+                <td className="py-2.5 text-[#525252] max-w-[200px] truncate">{d.officer_note}</td>
               </tr>
             ))}
           </tbody>
@@ -724,7 +723,7 @@ export default function AnalyticsPage() {
 
             <div className="flex flex-wrap gap-2">
               <div className="relative flex-1">
-                <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="h-3.5 w-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   placeholder="Search audit actions or IDs..."
@@ -748,7 +747,7 @@ export default function AnalyticsPage() {
             </div>
 
             {filteredAudit.length === 0 ? (
-              <div className="text-xs text-[#737373] py-6 text-center">
+              <div className="text-xs text-[#525252] py-6 text-center">
                 No matching audit entries recorded yet.
               </div>
             ) : (
@@ -759,13 +758,13 @@ export default function AnalyticsPage() {
                     className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-xs space-y-1"
                   >
                     <div className="flex justify-between font-semibold">
-                      <span className="text-[#D97732]">{a.action}</span>
-                      <span className="font-mono text-[#737373]">
+                      <span className="text-[#C2410C]">{a.action}</span>
+                      <span className="font-mono text-[#525252]">
                         {a.entity}:{a.entity_id}
                       </span>
                     </div>
-                    <div className="text-[#737373]">{a.actor_role}</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[#525252]">{a.actor_role}</div>
+                    <div className="text-[10px] text-slate-600">
                       {a.created_at.slice(0, 19).replace("T", " ")}
                     </div>
                   </div>

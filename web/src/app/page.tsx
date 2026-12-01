@@ -5,22 +5,6 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-  ReferenceLine,
-  BarChart,
-  Bar,
-  Legend,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
-import {
   FileText,
   Repeat,
   AlertTriangle,
@@ -36,16 +20,34 @@ import { SettingsDrawer } from "@/components/SettingsDrawer";
 import { DICT } from "@/lib/i18n";
 import type { MapCell } from "@/components/GridMap";
 
+const OverviewTrendAndDonut = dynamic(
+  () => import("@/components/OverviewCharts").then((m) => m.OverviewTrendAndDonut),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-72 rounded-xl border border-[#E7E5E4] bg-white animate-pulse" />
+    ),
+  }
+);
+
+const OverviewDistrictBarChart = dynamic(
+  () => import("@/components/OverviewCharts").then((m) => m.OverviewDistrictBarChart),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-64 rounded-xl border border-[#E7E5E4] bg-white animate-pulse" />
+    ),
+  }
+);
+
 const GridMap = dynamic(() => import("@/components/GridMap"), {
   ssr: false,
   loading: () => (
-    <div className="h-[300px] rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-sm text-[#737373]">
+    <div className="h-[300px] rounded-lg border border-slate-200 bg-slate-100 flex items-center justify-center text-sm text-[#525252]">
       Loading map...
     </div>
   ),
 });
-
-const DONUT_COLORS = ["#D97732", "#E89A5A", "#F59E0B", "#78716C", "#16A34A"];
 
 interface OverviewData {
   kpis: {
@@ -142,7 +144,7 @@ export default function OverviewPage() {
 
   if (loading && !data) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-[#737373]">
+      <div className="bg-white rounded-xl border border-slate-200 p-8 min-h-[700px] text-center text-sm text-[#525252]">
         {t.loading}
       </div>
     );
@@ -150,7 +152,7 @@ export default function OverviewPage() {
 
   if (error || !data) {
     return (
-      <div className="bg-red-50 rounded-xl border border-red-200 p-6 text-sm text-[#DC2626]">
+      <div className="bg-red-50 rounded-xl border border-red-200 p-6 text-sm text-[#B91C1C]">
         {error || "Unable to load overview data."}
       </div>
     );
@@ -163,7 +165,7 @@ export default function OverviewPage() {
     <div className="space-y-6">
       {/* Scope & Reset Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-[#737373]">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-[#525252]">
           <span>
             {t.urbanAdmin} •{" "}
             <strong className="text-[#252525]">
@@ -183,7 +185,7 @@ export default function OverviewPage() {
                 setService("all");
                 setSearch("");
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-full bg-[#FFF7F0] text-[#D97732] border border-orange-200 hover:bg-orange-100"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-full bg-[#FFF7F0] text-[#C2410C] border border-orange-200 hover:bg-orange-100"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               {t.resetFilters}
@@ -195,7 +197,7 @@ export default function OverviewPage() {
           onClick={() => setSettingsOpen(true)}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-[#FFF7F0] hover:border-orange-200"
         >
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#D97732]" aria-hidden="true" />
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
           <span>{t.thresholdsBtn}</span>
         </button>
       </div>
@@ -205,16 +207,16 @@ export default function OverviewPage() {
         <button
           type="button"
           onClick={() => router.push("/repeat-intelligence")}
-          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#D97732] hover:shadow-md transition-all cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#C2410C] hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#737373]">{t.totalGrievances}</span>
-            <FileText className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#525252]">{t.totalGrievances}</span>
+            <FileText className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
           </div>
           <div className="mt-2 text-2xl font-bold text-[#252525]">
             {kpis.total_grievances.toLocaleString()}
           </div>
-          <div className="mt-1 text-[11px] text-[#D97732] group-hover:underline flex items-center gap-1">
+          <div className="mt-1 text-[11px] text-[#C2410C] group-hover:underline flex items-center gap-1">
             <span>{t.viewAllRecords}</span>
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </div>
@@ -223,16 +225,16 @@ export default function OverviewPage() {
         <button
           type="button"
           onClick={() => router.push("/repeat-intelligence?status=active")}
-          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#D97732] hover:shadow-md transition-all cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#C2410C] hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#737373]">{t.activeRepeatIncidents}</span>
-            <Repeat className="h-4 w-4 text-[#D97706]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#525252]">{t.activeRepeatIncidents}</span>
+            <Repeat className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
           </div>
           <div className="mt-2 text-2xl font-bold text-[#252525]">
             {kpis.active_repeat_incidents.toLocaleString()}
           </div>
-          <div className="mt-1 text-[11px] text-[#737373]">
+          <div className="mt-1 text-[11px] text-[#525252]">
             {lang === "hi" ? "30 दिन दर:" : "30d rate:"}{" "}
             <strong className="text-[#252525]">{kpis.repeat_rate_30d}%</strong>
           </div>
@@ -244,13 +246,11 @@ export default function OverviewPage() {
           className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#DC2626] hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#737373]">{t.highRiskClusters}</span>
-            <AlertTriangle className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#525252]">{t.highRiskClusters}</span>
+            <AlertTriangle className="h-4 w-4 text-[#B91C1C]" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#DC2626]">
-            {kpis.high_risk_clusters}
-          </div>
-          <div className="mt-1 text-[11px] text-[#DC2626] group-hover:underline flex items-center gap-1">
+          <div className="mt-2 text-2xl font-bold text-[#B91C1C]">{kpis.high_risk_clusters}</div>
+          <div className="mt-1 text-[11px] text-[#B91C1C] group-hover:underline flex items-center gap-1">
             <span>{t.filterCritical}</span>
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </div>
@@ -259,16 +259,14 @@ export default function OverviewPage() {
         <button
           type="button"
           onClick={() => router.push("/interventions")}
-          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#D97732] hover:shadow-md transition-all cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#C2410C] hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#737373]">{t.pendingInterventions}</span>
-            <Clock className="h-4 w-4 text-[#D97732]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#525252]">{t.pendingInterventions}</span>
+            <Clock className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#252525]">
-            {kpis.pending_interventions}
-          </div>
-          <div className="mt-1 text-[11px] text-[#D97732] group-hover:underline flex items-center gap-1">
+          <div className="mt-2 text-2xl font-bold text-[#252525]">{kpis.pending_interventions}</div>
+          <div className="mt-1 text-[11px] text-[#C2410C] group-hover:underline flex items-center gap-1">
             <span>{t.openActionBoard}</span>
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </div>
@@ -280,13 +278,11 @@ export default function OverviewPage() {
           className="text-left bg-white rounded-xl border border-[#E7E5E4] p-4 shadow-xs hover:border-[#16A34A] hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#737373]">{t.verifiedResolutions}</span>
-            <CheckCircle2 className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
+            <span className="text-xs font-medium text-[#525252]">{t.verifiedResolutions}</span>
+            <CheckCircle2 className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-[#16A34A]">
-            {kpis.verified_resolutions}
-          </div>
-          <div className="mt-1 text-[11px] text-[#737373]">
+          <div className="mt-2 text-2xl font-bold text-[#15803D]">{kpis.verified_resolutions}</div>
+          <div className="mt-1 text-[11px] text-[#525252]">
             {lang === "hi" ? "स्कोर:" : "Perf score:"}{" "}
             <strong>{kpis.department_performance_score}/100</strong>
           </div>
@@ -297,7 +293,7 @@ export default function OverviewPage() {
       <div className="bg-white rounded-xl border border-[#E7E5E4] shadow-xs p-5">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-semibold text-[#252525]">{t.workQueueTitle}</h2>
-          <span className="text-xs text-[#737373]">{t.workQueueSub}</span>
+          <span className="text-xs text-[#525252]">{t.workQueueSub}</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {[
@@ -336,12 +332,12 @@ export default function OverviewPage() {
               key={item.label}
               className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 flex flex-col justify-between gap-2"
             >
-              <div className="text-xs text-[#737373]">{item.label}</div>
+              <div className="text-xs text-[#525252]">{item.label}</div>
               <div className="flex items-center justify-between">
                 <span className="text-xl font-bold text-[#252525]">{item.count}</span>
                 <Link
                   href={item.href}
-                  className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#D97732] text-white hover:bg-[#D97732]"
+                  className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#C2410C] text-white hover:bg-[#C2410C]"
                 >
                   {item.cta}
                 </Link>
@@ -351,126 +347,57 @@ export default function OverviewPage() {
         </div>
       </div>
 
-      {/* 90-day Line Chart + Intervention Status Donut + Emerging Alerts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs p-5">
-          <h2 className="text-sm font-semibold text-[#252525] mb-4">{t.trend90}</h2>
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.trend_90d}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={24} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend />
-                <Line
-                  type="monotone"
-                  dataKey="total"
-                  name="Total complaints"
-                  stroke="#D97732"
-                  strokeWidth={2}
-                  dot={false}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="repeat"
-                  name="Repeat complaints"
-                  stroke="#DC2626"
-                  strokeWidth={2}
-                  dot={false}
-                />
-                {data.intervention_markers.map((m) => (
-                  <ReferenceLine
-                    key={m.id}
-                    x={m.date}
-                    stroke="#16A34A"
-                    strokeDasharray="4 4"
-                    label={{ value: m.id, position: "top", fontSize: 10, fill: "#16A34A" }}
-                  />
-                ))}
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-xl border border-[#E7E5E4] shadow-xs p-5 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#252525]">
-                {t.interventionBreakdown}
-              </h2>
-              <Link href="/interventions" className="text-xs text-[#D97732] hover:underline">
-                {t.openActionBoard} &rarr;
-              </Link>
-            </div>
-            <p className="text-[11px] text-[#737373] mt-1">
-              {t.interventionBreakdownDesc}
-            </p>
-          </div>
-          <div className="h-44 cursor-pointer" onClick={() => router.push("/interventions")}>
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={data.intervention_stages}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={42}
-                  outerRadius={68}
-                  paddingAngle={3}
-                >
-                  {data.intervention_stages.map((_, i) => (
-                    <Cell key={i} fill={DONUT_COLORS[i % DONUT_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="flex flex-wrap gap-2 text-[11px] justify-center">
-            {data.intervention_stages.map((s, i) => (
-              <Link
-                key={s.name}
-                href="/interventions"
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: DONUT_COLORS[i % DONUT_COLORS.length] }}
-                />
-                {s.name}: <strong>{s.value}</strong>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* 90-day Line Chart + Intervention Status Donut */}
+      <OverviewTrendAndDonut
+        trendTitle={t.trend90}
+        breakdownTitle={t.interventionBreakdown}
+        breakdownDesc={t.interventionBreakdownDesc}
+        openActionBoardLabel={t.openActionBoard}
+        trend90d={data.trend_90d}
+        interventionMarkers={data.intervention_markers}
+        interventionStages={data.intervention_stages}
+      />
 
       {/* High-Priority Clusters + Map */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-xs p-5 overflow-x-auto">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-[#252525]">
-              {t.highPriorityClusters}
-            </h2>
+            <h2 className="text-sm font-semibold text-[#252525]">{t.highPriorityClusters}</h2>
             <Link
               href="/repeat-intelligence"
-              className="text-xs font-medium text-[#D97732] hover:underline"
+              className="text-xs font-medium text-[#C2410C] hover:underline"
             >
               View all &rarr;
             </Link>
           </div>
           {data.top_clusters.length === 0 ? (
-            <div className="text-sm text-[#737373] py-8 text-center">{t.empty}</div>
+            <div className="text-sm text-[#525252] py-8 text-center">{t.empty}</div>
           ) : (
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-[#737373]">
+              <caption className="sr-only">{t.highPriorityClusters}</caption>
+              <thead className="border-b border-slate-200 text-[#525252]">
                 <tr>
-                  <th className="py-2 pr-3 font-medium">ID</th>
-                  <th className="py-2 pr-3 font-medium">Issue</th>
-                  <th className="py-2 pr-3 font-medium">District</th>
-                  <th className="py-2 pr-3 font-medium">Complaints</th>
-                  <th className="py-2 pr-3 font-medium">Reopen</th>
-                  <th className="py-2 pr-3 font-medium">Risk</th>
-                  <th className="py-2 font-medium">Status</th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    ID
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    Issue
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    District
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    Complaints
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    Reopen
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    Risk
+                  </th>
+                  <th scope="col" className="py-2 font-medium">
+                    Status
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -480,8 +407,13 @@ export default function OverviewPage() {
                     onClick={() => router.push(`/clusters/${cl.id}`)}
                     className="hover:bg-[#FFF7F0] cursor-pointer"
                   >
-                    <td className="py-2.5 pr-3 font-mono font-semibold text-[#D97732]">
-                      {cl.id}
+                    <td className="py-2.5 pr-3 font-mono font-semibold text-[#C2410C]">
+                      <Link
+                        href={`/clusters/${cl.id}`}
+                        className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] rounded"
+                      >
+                        {cl.id}
+                      </Link>
                     </td>
                     <td className="py-2.5 pr-3 max-w-[220px] truncate">{cl.title}</td>
                     <td className="py-2.5 pr-3">{cl.district}</td>
@@ -507,21 +439,20 @@ export default function OverviewPage() {
       {/* Department Performance Comparison + District Comparison */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#252525]">
-            {t.servicePerf}
-          </h2>
+          <h2 className="text-sm font-semibold text-[#252525]">{t.servicePerf}</h2>
           <div className="space-y-3">
             {data.department_performance.map((d) => (
               <div key={d.name} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-[#252525]">{d.service}</span>
-                  <span className="text-[#737373]">
-                    Score <strong>{d.score}/100</strong> • Repeat {d.repeat_pct}% • {d.total} complaints
+                  <span className="text-[#525252]">
+                    Score <strong>{d.score}/100</strong> • Repeat {d.repeat_pct}% • {d.total}{" "}
+                    complaints
                   </span>
                 </div>
                 <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#D97732] rounded-full"
+                    className="h-full bg-[#C2410C] rounded-full"
                     style={{ width: `${d.score}%` }}
                   />
                 </div>
@@ -530,24 +461,7 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
-          <h2 className="text-sm font-semibold text-[#252525] mb-3">
-            {t.districtComp}
-          </h2>
-          <div className="h-56">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.district_bars}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="total" name="Total" fill="#D97732" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="repeat" name="Repeat" fill="#DC2626" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+        <OverviewDistrictBarChart title={t.districtComp} districtBars={data.district_bars} />
       </div>
 
       <SettingsDrawer

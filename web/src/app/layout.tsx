@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
 });
 
 export const metadata: Metadata = {
@@ -21,7 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${notoDevanagari.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full bg-[#F8FAFC] text-[#252525]" suppressHydrationWarning>
         <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" />}>
           <AppShell>{children}</AppShell>

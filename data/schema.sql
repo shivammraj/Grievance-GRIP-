@@ -36,6 +36,8 @@ create index if not exists idx_complaints_category on complaints(category);
 create index if not exists idx_complaints_grid_cell on complaints(grid_cell_id);
 create index if not exists idx_complaints_cluster_id on complaints(cluster_id);
 create index if not exists idx_complaints_created_at on complaints(created_at);
+create index if not exists idx_complaints_cluster_created_dist_cat on complaints(cluster_id, created_at, district, category);
+create index if not exists idx_complaints_status on complaints(status);
 
 -- 2. clusters
 create table if not exists clusters (
@@ -79,6 +81,7 @@ create table if not exists hypotheses (
 );
 
 create index if not exists idx_hypotheses_cluster_id on hypotheses(cluster_id);
+create index if not exists idx_hypotheses_decision on hypotheses(officer_decision);
 
 -- 4. interventions
 create table if not exists interventions (
@@ -105,6 +108,8 @@ create table if not exists work_log (
   note text not null,
   created_at timestamptz not null default now()
 );
+
+create index if not exists idx_work_log_intervention_id on work_log(intervention_id);
 
 -- 6. audit_log
 create table if not exists audit_log (

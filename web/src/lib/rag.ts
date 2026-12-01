@@ -104,9 +104,7 @@ export function retrieveGripContext(
   const audit = getAuditLog();
 
   const docs: RagDocument[] = [];
-  const hasUploadedData = complaints.some((c) =>
-    c.text_redacted.startsWith("[IMPORTED]")
-  );
+  const hasUploadedData = complaints.some((c) => c.text_redacted.startsWith("[IMPORTED]"));
 
   // 1. GRIP Architecture & Shadow Mode documentation
   docs.push({
@@ -121,9 +119,7 @@ export function retrieveGripContext(
   });
 
   // 2. Model quality & summary stats
-  const repeatCount = complaints.filter(
-    (c) => c.is_repeat || c.repeat_after_closure
-  ).length;
+  const repeatCount = complaints.filter((c) => c.is_repeat || c.repeat_after_closure).length;
   docs.push({
     id: "DOC-METRICS",
     source: "GRIP Analytics & Model Quality",
@@ -154,9 +150,7 @@ export function retrieveGripContext(
       if (!question.toLowerCase().includes(cl.id.toLowerCase())) continue;
     }
     const clHyps = hypotheses.filter((h) => h.cluster_id === cl.id);
-    const clComplaints = complaints
-      .filter((c) => c.cluster_id === cl.id)
-      .slice(0, 5);
+    const clComplaints = complaints.filter((c) => c.cluster_id === cl.id).slice(0, 5);
 
     const hypSummary = clHyps
       .map(
@@ -177,7 +171,9 @@ export function retrieveGripContext(
       complaint_ids: clComplaints.map((c) => c.id),
       content: `Cluster ${cl.id} in ${cl.district} (${cl.category}): ${cl.complaint_count} total, ${cl.unique_count} unique, reopened ${cl.reopened_count}, repeat<=30d ${cl.repeat_after_closure_count}, reopen_rate ${(
         cl.reopen_rate * 100
-      ).toFixed(0)}%, risk_score ${cl.risk_score}, status ${cl.status}. Hypotheses: ${hypSummary}. Sample redacted complaints: ${cmpSummary}`,
+      ).toFixed(
+        0
+      )}%, risk_score ${cl.risk_score}, status ${cl.status}. Hypotheses: ${hypSummary}. Sample redacted complaints: ${cmpSummary}`,
       is_demo: !clComplaints.some((c) => c.text_redacted.startsWith("[IMPORTED]")),
     });
   }

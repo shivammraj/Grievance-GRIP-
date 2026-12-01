@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { FIXED_SIMULATION_BASE_DATE } from "@/lib/constants";
 import {
   appendAuditLog,
   appendSimulatedComplaints,
@@ -6,12 +7,16 @@ import {
   getClusters,
   getInterventions,
 } from "@/lib/gripStore";
+import { checkApiRateLimit } from "@/lib/security";
 
-export async function POST() {
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  const limited = checkApiRateLimit(req, "simulate", 20);
+  if (limited) return limited;
+
   const interventions = getInterventions();
   const clusters = new Map(getClusters().map((c) => [c.id, c]));
   const simulated: ComplaintRow[] = [];
-  const baseTime = new Date("2026-12-01T10:00:00Z").getTime();
+  const baseTime = new Date(FIXED_SIMULATION_BASE_DATE).getTime();
 
   // Add synthetic post-intervention complaints: strong drop (only 1-2) for Monitoring,
   // higher volume (5) for non-effective/In Progress to demonstrate live before/after delta.

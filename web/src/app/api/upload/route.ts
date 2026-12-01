@@ -7,6 +7,8 @@ import {
   getClusters,
   getComplaints,
 } from "@/lib/gripStore";
+import { UploadPayloadSchema } from "@/lib/schemas";
+import { checkApiRateLimit, safeErrorResponse, sanitizeFormulaPrefix } from "@/lib/security";
 
 const PHONE_RE = /(?:\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
 const AADHAAR_RE = /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g;
@@ -46,7 +48,10 @@ function detectLang(text: string): string {
   return "en";
 }
 
-function classifyText(text: string, providedCategory?: string): {
+function classifyText(
+  text: string,
+  providedCategory?: string
+): {
   category: string;
   subcategory: string;
   service: string;
@@ -67,7 +72,11 @@ function classifyText(text: string, providedCategory?: string): {
   };
   const subMap: Record<string, string> = {
     Garbage: /bin|overflow/.test(t) ? "overflowing bin" : "missed collection",
-    Water: /leak/.test(t) ? "leakage" : /dirty|ganda|contam/.test(t) ? "contamination" : "no supply",
+    Water: /leak/.test(t)
+      ? "leakage"
+      : /dirty|ganda|contam/.test(t)
+        ? "contamination"
+        : "no supply",
     Drainage: /overflow/.test(t) ? "overflow" : "blocked",
     Streetlight: /flicker/.test(t) ? "flickering" : "not working",
   };
@@ -97,19 +106,16 @@ export interface IncomingCsvRow {
   citizen_reference?: string;
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  const limited = checkApiRateLimit(req, "csv-upload", 20);
+  if (limited) return limited;
+
   try {
-    const body = (await req.json()) as {
-      rows: IncomingCsvRow[];
-      filename?: string;
-    };
-    const rows = body.rows || [];
-    if (!Array.isArray(rows) || rows.length === 0) {
-      return NextResponse.json({ error: "No CSV rows provided." }, { status: 400 });
+    const parsed = UploadPayloadSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return safeErrorResponse("Invalid CSV rows payload (1 to 5000 rows required).", 400);
     }
-    if (rows.length > 5000) {
-      return NextResponse.json({ error: "Maximum 5000 rows per upload." }, { status: 413 });
-    }
+    const { rows, filename } = parsed.data;
 
     const existing = getComplaints();
     const existingIds = new Set(existing.map((c) => c.id));
@@ -135,18 +141,21 @@ export async function POST(req: NextRequest) {
       const cid = (r.complaint_id || "").trim();
       const desc = (r.description || "").trim();
       if (!cid || !desc) {
-        rejected.push({ row: idx + 1, complaint_id: cid, reason: "Missing complaint_id or description" });
+        rejected.push({
+          row: idx + 1,
+          complaint_id: cid,
+          reason: "Missing complaint_id or description",
+        });
         return;
       }
 
       const lat = Number(r.latitude);
       const lng = Number(r.longitude);
-      const hasCoords = !Number.isNaN(lat) && !Number.isNaN(lng) && r.latitude !== "" && r.longitude !== "";
+      const hasCoords =
+        !Number.isNaN(lat) && !Number.isNaN(lng) && r.latitude !== "" && r.longitude !== "";
       if (!hasCoords) missingLocationCount++;
 
-      const gridCell = hasCoords
-        ? `CELL_${lat.toFixed(2)}_${lng.toFixed(2)}`
-        : "CELL_23.26_77.41";
+      const gridCell = hasCoords ? `CELL_${lat.toFixed(2)}_${lng.toFixed(2)}` : "CELL_23.26_77.41";
 
       const { clean, redactedCount } = redact(desc);
       totalRedactions += redactedCount;
@@ -162,7 +171,8 @@ export async function POST(req: NextRequest) {
 
       // Match existing cluster by district + category
       const matchedCluster = clusters.find(
-        (cl) => cl.district.toLowerCase() === district.toLowerCase() && cl.category === aiClass.category
+        (cl) =>
+          cl.district.toLowerCase() === district.toLowerCase() && cl.category === aiClass.category
       );
 
       const salt = process.env.CITIZEN_HASH_SALT || "grip-demo-salt-change-me";
@@ -174,7 +184,7 @@ export async function POST(req: NextRequest) {
 
       const newRow: ComplaintRow = {
         id: isDuplicate ? `${cid}-DUP-${Date.now()}` : cid,
-        text_redacted: `[IMPORTED] ${clean}`,
+        text_redacted: sanitizeFormulaPrefix(`[IMPORTED] ${clean}`),
         language: lang,
         category: aiClass.category,
         subcategory: aiClass.subcategory,
@@ -183,7 +193,9 @@ export async function POST(req: NextRequest) {
         block: `${district} Urban`,
         area_name: areaName,
         grid_cell_id: gridCell,
-        created_at: r.submitted_at ? new Date(r.submitted_at).toISOString() : new Date().toISOString(),
+        created_at: r.submitted_at
+          ? new Date(r.submitted_at).toISOString()
+          : new Date().toISOString(),
         closed_at: r.closed_at ? new Date(r.closed_at).toISOString() : null,
         status: (r.status || "open").toLowerCase(),
         closure_remark: "",
@@ -214,14 +226,16 @@ export async function POST(req: NextRequest) {
     }
 
     const summary = {
-      filename: body.filename || "uploaded.csv",
+      filename: filename || "uploaded.csv",
       total_records: rows.length,
       imported_count: accepted.length,
       rejected_count: rejected.length,
       duplicate_count: duplicateCount,
       missing_location_count: missingLocationCount,
       pii_redactions: totalRedactions,
-      new_or_matched_clusters: new Set(aiUnderstanding.map((a) => a.matched_cluster).filter(Boolean)).size,
+      new_or_matched_clusters: new Set(
+        aiUnderstanding.map((a) => a.matched_cluster).filter(Boolean)
+      ).size,
     };
 
     appendAuditLog("csv_import", "complaints", summary.filename, null, summary);
@@ -232,6 +246,6 @@ export async function POST(req: NextRequest) {
       ai_understanding: aiUnderstanding,
     });
   } catch {
-    return NextResponse.json({ error: "Failed to process CSV import." }, { status: 500 });
+    return safeErrorResponse("Failed to process CSV import.", 500);
   }
 }

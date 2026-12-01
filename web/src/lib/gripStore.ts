@@ -1,7 +1,11 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
+import { DEFAULT_THRESHOLDS, OFFICER_ROLE } from "@/lib/constants";
+import { logWarn } from "@/lib/logger";
 
 export const DATA_DIR = path.resolve(process.cwd(), "..", "data");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "grip-data");
 
 export interface ComplaintRow {
   id: string;
@@ -110,15 +114,36 @@ export interface SettingsMap {
   shadow_mode_enabled?: boolean;
 }
 
+function resolveReadablePath(filename: string): string {
+  const tmpPath = path.join(TMP_DATA_DIR, filename);
+  if (fs.existsSync(tmpPath)) return tmpPath;
+  return path.join(DATA_DIR, filename);
+}
+
 function readJsonFile<T>(filename: string, fallback: T): T {
-  const fpath = path.join(DATA_DIR, filename);
+  const fpath = resolveReadablePath(filename);
   if (!fs.existsSync(fpath)) return fallback;
   return JSON.parse(fs.readFileSync(fpath, "utf-8")) as T;
 }
 
 function writeJsonFile(filename: string, data: unknown): void {
+  const serialized = JSON.stringify(data, null, 2);
   const fpath = path.join(DATA_DIR, filename);
-  fs.writeFileSync(fpath, JSON.stringify(data, null, 2), "utf-8");
+  try {
+    fs.writeFileSync(fpath, serialized, "utf-8");
+    const tmpPath = path.join(TMP_DATA_DIR, filename);
+    if (fs.existsSync(tmpPath)) {
+      fs.writeFileSync(tmpPath, serialized, "utf-8");
+    }
+  } catch (err) {
+    // Fall back to OS temp directory in read-only serverless containers (Vercel/Cloud Run)
+    logWarn("readonly_fs_fallback", {
+      filename,
+      reason: err instanceof Error ? err.message : "write_failed",
+    });
+    fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+    fs.writeFileSync(path.join(TMP_DATA_DIR, filename), serialized, "utf-8");
+  }
 }
 
 function parseCsvLine(line: string): string[] {
@@ -149,7 +174,7 @@ let cachedComplaints: ComplaintRow[] | null = null;
 let cachedMtime = 0;
 
 export function getComplaints(): ComplaintRow[] {
-  const fpath = path.join(DATA_DIR, "complaints_clustered.csv");
+  const fpath = resolveReadablePath("complaints_clustered.csv");
   if (!fs.existsSync(fpath)) return [];
   const stat = fs.statSync(fpath);
   if (cachedComplaints && stat.mtimeMs === cachedMtime) {
@@ -197,9 +222,9 @@ export function getComplaints(): ComplaintRow[] {
 }
 
 export function appendSimulatedComplaints(newRows: ComplaintRow[]): void {
-  const fpath = path.join(DATA_DIR, "complaints_clustered.csv");
-  if (!fs.existsSync(fpath)) return;
-  const headerLine = fs.readFileSync(fpath, "utf-8").split(/\r?\n/)[0];
+  const srcPath = resolveReadablePath("complaints_clustered.csv");
+  if (!fs.existsSync(srcPath)) return;
+  const headerLine = fs.readFileSync(srcPath, "utf-8").split(/\r?\n/)[0];
   const headers = parseCsvLine(headerLine);
   const esc = (v: string | number | boolean | null) => {
     const s = v === null || v === undefined ? "" : String(v);
@@ -216,7 +241,21 @@ export function appendSimulatedComplaints(newRows: ComplaintRow[]): void {
         .join(",")
     )
     .join("\n");
-  fs.appendFileSync(fpath, "\n" + appended, "utf-8");
+
+  const primaryPath = path.join(DATA_DIR, "complaints_clustered.csv");
+  try {
+    fs.appendFileSync(primaryPath, "\n" + appended, "utf-8");
+  } catch (err) {
+    logWarn("readonly_csv_append_fallback", {
+      reason: err instanceof Error ? err.message : "append_failed",
+    });
+    fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+    const tmpCsv = path.join(TMP_DATA_DIR, "complaints_clustered.csv");
+    if (!fs.existsSync(tmpCsv)) {
+      fs.copyFileSync(srcPath, tmpCsv);
+    }
+    fs.appendFileSync(tmpCsv, "\n" + appended, "utf-8");
+  }
   cachedComplaints = null;
 }
 
@@ -271,7 +310,7 @@ export function appendAuditLog(
   const logs = getAuditLog();
   const entry: AuditLogRecord = {
     id: logs.length + 1,
-    actor_role: "Department Officer, Urban Administration",
+    actor_role: OFFICER_ROLE,
     action,
     entity,
     entity_id: entityId,
@@ -285,13 +324,7 @@ export function appendAuditLog(
 }
 
 export function getSettings(): SettingsMap {
-  return readJsonFile<SettingsMap>("settings.json", {
-    similarity_threshold: 0.75,
-    duplicate_threshold: 0.92,
-    repeat_window_days: 30,
-    matching_radius_km: 1.0,
-    shadow_mode_enabled: true,
-  });
+  return readJsonFile<SettingsMap>("settings.json", { ...DEFAULT_THRESHOLDS });
 }
 
 export function saveSettings(s: SettingsMap): void {
